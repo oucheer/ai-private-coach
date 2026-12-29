@@ -107,8 +107,8 @@ const seats = computed(() =>
 <style scoped>
 .team-section {
   background:
-    radial-gradient(900px 560px at 50% 34%, rgba(207, 164, 88, 0.11), transparent 68%),
-    var(--bg-void);
+    radial-gradient(980px 600px at 50% 36%, rgba(207, 164, 88, 0.11), transparent 68%),
+    linear-gradient(180deg, rgba(8, 9, 11, 0.62), rgba(8, 9, 11, 0.48));
   scroll-margin-top: calc(var(--header-h) + 12px);
 }
 
@@ -126,11 +126,13 @@ const seats = computed(() =>
   position: relative;
   max-width: 780px;
   margin: 0 auto;
-  background: linear-gradient(165deg, rgba(46, 41, 32, 0.88), rgba(28, 27, 30, 0.95));
-  border: 1px solid var(--gold-line-strong);
+  background:
+    radial-gradient(520px 320px at 50% 22%, rgba(207, 164, 88, 0.08), transparent 72%),
+    linear-gradient(165deg, rgba(36, 33, 27, 0.9), rgba(14, 14, 17, 0.95));
+  border: 1px solid rgba(207, 164, 88, 0.3);
   border-radius: 8px 32px 32px 32px;
   padding: 26px 32px 30px;
-  box-shadow: 0 36px 90px -40px rgba(0, 0, 0, 0.78), 0 0 80px -40px rgba(207, 164, 88, 0.24), inset 0 1px 0 rgba(247, 227, 182, 0.13);
+  box-shadow: 0 44px 100px -44px rgba(0, 0, 0, 0.86), 0 0 90px -48px rgba(207, 164, 88, 0.26), inset 0 1px 0 rgba(233, 208, 154, 0.14);
 }
 
 .orbit-head {
@@ -250,25 +252,27 @@ const seats = computed(() =>
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  padding: 14px 12px 16px;
-  background: rgba(36, 33, 28, 0.92);
-  border: 1px solid rgba(198, 161, 91, 0.24);
+  padding: 15px 12px 17px;
+  background: linear-gradient(150deg, rgba(40, 36, 29, 0.92), rgba(22, 21, 20, 0.95));
+  border: 1px solid rgba(207, 164, 88, 0.22);
   border-radius: 6px 16px 16px 16px;
+  box-shadow: inset 0 1px 0 rgba(233, 208, 154, 0.08);
   color: var(--text-body);
   text-align: center;
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-out);
+  transition: border-color 0.24s ease, background-color 0.24s ease, transform 0.28s var(--ease-out), box-shadow 0.28s ease;
 }
 
 .seat-card:hover {
-  border-color: var(--gold-line-strong);
-  transform: translateY(-2px);
+  border-color: rgba(233, 208, 154, 0.42);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.85);
 }
 
 .seat-card.is-active {
-  background: linear-gradient(150deg, rgba(223, 185, 110, 0.28), rgba(52, 43, 27, 0.96));
+  background: linear-gradient(150deg, rgba(223, 185, 110, 0.26), rgba(44, 35, 21, 0.96));
   border-color: var(--gold-400);
   color: var(--text-main);
-  box-shadow: 0 12px 28px -18px rgba(198, 161, 91, 0.35);
+  box-shadow: 0 16px 34px -20px rgba(207, 164, 88, 0.4), inset 0 1px 0 rgba(255, 238, 196, 0.2);
 }
 
 .sc-top {

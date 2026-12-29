@@ -1,0 +1,92 @@
+/* ==========================================================================
+   AISTEP · 动效规范（motion.css）
+   Balanced 动效强度：关键视觉丰富、正文阅读轻量；全部遵循 prefers-reduced-motion。
+   ========================================================================== */
+
+:root {
+  --dur-fast: 0.2s;
+  --dur-med: 0.36s;
+  --dur-slow: 0.8s;
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 页面内部进入过渡遮罩（纯装饰，pointer-events:none，绝不拦截链接点击与跳转） */
+.page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1995;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 38%, rgba(17, 17, 20, 0.92), rgba(8, 9, 11, 0.98));
+  animation: pageVeilOut 0.72s var(--ease-glide) forwards;
+}
+
+.page-veil::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(233, 208, 154, 0.85), transparent);
+  box-shadow: 0 0 24px rgba(207, 164, 88, 0.5);
+  transform: translateY(0);
+  animation: pageVeilLine 0.68s var(--ease-glide) forwards;
+}
+
+@keyframes pageVeilOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes pageVeilLine {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* reveal 曲线微调（保持 .motion-reveal / .is-revealed 原有契约与类名不变） */
+.motion-reveal {
+  transform: translateY(22px);
+  transition: opacity 0.78s var(--ease-silk), transform 0.78s var(--ease-silk);
+}
+
+/* 通用轻量视差包装元素（由 useParallax 驱动 CSS 变量，仅 transform） */
+.parallax-item {
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+  will-change: transform;
+}
+
+/* 装饰性轨道虚线慢转 */
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ambientDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
+  50% { transform: translate3d(-3%, 2%, 0) scale(1.06); opacity: 1; }
+}
+
+/* 章节标题细节：标题后细金线呼吸强调（仅视觉） */
+.section-title {
+  text-wrap: balance;
+}
+
+/* 减少动态模式：关闭全部新增过渡、视差与遮罩动画 */
+@media (prefers-reduced-motion: reduce) {
+  .page-veil,
+  .page-veil::after {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .parallax-item,
+  .btn {
+    transform: none !important;
+  }
+
+  .btn::after {
+    display: none !important;
+  }
+}

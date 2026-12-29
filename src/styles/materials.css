@@ -1,0 +1,255 @@
+/* ==========================================================================
+   AISTEP · Champagne Aurum 材质系统（materials.css）
+   分级材质：浮层玻璃 / 标准金属卡 / 重点金属卡；统一金属按钮光线扫过与磁吸位移。
+   仅定义视觉样式，不改变任何交互结构。
+   ========================================================================== */
+
+:root {
+  --surface-glass: linear-gradient(155deg, rgba(34, 32, 27, 0.74), rgba(16, 16, 19, 0.86));
+  --surface-metal: linear-gradient(158deg, rgba(44, 39, 29, 0.86), rgba(20, 20, 23, 0.94) 58%);
+  --surface-metal-hover: linear-gradient(155deg, rgba(62, 52, 33, 0.9), rgba(26, 25, 28, 0.96) 62%);
+  --shadow-card: 0 30px 70px -38px rgba(0, 0, 0, 0.78), 0 2px 10px -4px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 36px 86px -36px rgba(0, 0, 0, 0.85), 0 14px 42px -26px rgba(207, 164, 88, 0.22);
+  --inner-sheen: inset 0 1px 0 rgba(233, 208, 154, 0.11), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  --radius-card: 6px 20px 20px 20px;
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 标准材质卡片 ---------- */
+.gold-card {
+  background: var(--surface-glass);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card), var(--inner-sheen);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* 顶部发丝级金属高光线（克制、随悬停微亮） */
+.gold-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(233, 208, 154, 0.36), transparent);
+  opacity: 0.55;
+  transition: opacity 0.35s ease;
+  z-index: 2;
+}
+
+.gold-card--hover {
+  transition: border-color 0.32s ease, transform 0.42s var(--ease-silk), box-shadow 0.42s var(--ease-silk);
+}
+
+.gold-card--hover:hover {
+  background: var(--surface-metal);
+  border-color: var(--gold-line-strong);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover), var(--inner-sheen);
+}
+
+.gold-card--hover:hover::before {
+  opacity: 1;
+}
+
+/* 鼠标追光：克制金色微光，不做霓虹外发光 */
+.has-spotlight::after {
+  background: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(207, 164, 88, 0.11), rgba(233, 208, 154, 0.03) 42%, transparent 70%);
+  transition: opacity 0.4s ease;
+}
+
+/* 标签胶囊 */
+.tag-gold {
+  background: linear-gradient(120deg, rgba(207, 164, 88, 0.13), rgba(207, 164, 88, 0.04));
+  border-color: rgba(207, 164, 88, 0.24);
+  color: var(--gold-200);
+  box-shadow: inset 0 1px 0 rgba(255, 238, 196, 0.06);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ---------- 按钮系统：金属主按钮 / 深色玻璃次级 / 金属描边辅助 ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --mag-x: 0px;
+  --mag-y: 0px;
+  --btn-lift: 0px;
+  --btn-scale: 1;
+  transform: translate3d(var(--mag-x), calc(var(--mag-y) + var(--btn-lift)), 0) scale(var(--btn-scale));
+  transition: transform 0.32s var(--ease-silk), background 0.28s var(--ease-standard),
+    color 0.22s var(--ease-standard), border-color 0.24s var(--ease-standard), box-shadow 0.32s ease;
+}
+
+.btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 光线扫过层 */
+.btn::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -55%;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 248, 228, 0.38) 48%, transparent 100%);
+  transform: translateX(0) skewX(-22deg);
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.2s ease;
+  z-index: 2;
+}
+
+.btn:hover::after {
+  transform: translateX(420%) skewX(-22deg);
+  opacity: 1;
+}
+
+.btn:active {
+  --btn-scale: 0.975;
+  transition-duration: 0.12s;
+}
+
+.btn-gold {
+  background: linear-gradient(112deg, #f2dca6 0%, #d9b166 42%, #c49544 100%);
+  color: #1c1508;
+  border-color: rgba(255, 236, 190, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 240, 0.85),
+    inset 0 -1px 0 rgba(120, 84, 24, 0.28),
+    0 14px 34px -14px rgba(207, 164, 88, 0.5);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(112deg, #fae9c4 0%, #e8c47b 45%, #cfa252 100%);
+  --btn-lift: -2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 246, 0.95),
+    0 20px 42px -14px rgba(223, 185, 110, 0.55);
+}
+
+.btn-outline {
+  background: linear-gradient(145deg, rgba(34, 32, 27, 0.78), rgba(16, 16, 19, 0.72));
+  color: var(--gold-200);
+  border-color: rgba(207, 164, 88, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 238, 196, 0.08);
+}
+
+.btn-outline:hover {
+  background: linear-gradient(145deg, rgba(58, 49, 31, 0.86), rgba(26, 24, 20, 0.88));
+  border-color: var(--gold-400);
+  color: var(--gold-100);
+  --btn-lift: -1px;
+  box-shadow: 0 14px 32px -16px rgba(207, 164, 88, 0.38), inset 0 1px 0 rgba(255, 238, 196, 0.14);
+}
+
+.btn-ghost {
+  background: rgba(17, 17, 20, 0.48);
+  color: var(--text-body);
+  border-color: rgba(232, 229, 223, 0.15);
+}
+
+.btn-ghost:hover {
+  color: var(--text-main);
+  border-color: var(--gold-line-strong);
+  background: rgba(40, 37, 31, 0.62);
+}
+
+/* ---------- 清单与手风琴材质 ---------- */
+.check-box {
+  background: linear-gradient(155deg, rgba(30, 29, 25, 0.8), rgba(17, 17, 20, 0.86));
+  border-color: var(--gold-line);
+}
+
+.check-item {
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.026), rgba(255, 255, 255, 0.012));
+  border-color: rgba(207, 164, 88, 0.14);
+  transition: background-color 0.24s ease, border-color 0.24s ease, transform 0.24s var(--ease-silk);
+}
+
+.check-item:hover {
+  border-color: rgba(233, 208, 154, 0.34);
+  background: rgba(207, 164, 88, 0.05);
+}
+
+.check-item.is-done {
+  background: linear-gradient(120deg, rgba(207, 164, 88, 0.14), rgba(207, 164, 88, 0.05));
+  border-color: var(--gold-line-strong);
+}
+
+details.gold-details {
+  background: linear-gradient(155deg, rgba(30, 29, 25, 0.82), rgba(17, 17, 20, 0.9));
+  border-color: rgba(207, 164, 88, 0.17);
+  border-radius: 6px 18px 18px 18px;
+  transition: border-color 0.28s ease, box-shadow 0.32s ease, background 0.28s ease;
+}
+
+details.gold-details:hover {
+  border-color: rgba(233, 208, 154, 0.34);
+}
+
+details.gold-details[open] {
+  background: linear-gradient(155deg, rgba(42, 36, 25, 0.88), rgba(19, 19, 22, 0.94));
+  border-color: var(--gold-line-strong);
+  box-shadow: 0 22px 48px -30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(233, 208, 154, 0.14);
+}
+
+details.gold-details summary {
+  transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+details.gold-details summary:hover {
+  background: linear-gradient(90deg, rgba(207, 164, 88, 0.07), transparent 80%);
+}
+
+.table-scroll {
+  background: rgba(15, 15, 18, 0.86);
+  border-color: var(--gold-line);
+  box-shadow: var(--shadow-card);
+}
+
+.gold-table th {
+  background: linear-gradient(180deg, rgba(207, 164, 88, 0.16), rgba(207, 164, 88, 0.1));
+}
+
+.gold-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.gold-table tbody tr:hover {
+  background: rgba(207, 164, 88, 0.04);
+}
+
+/* 文本链接金属箭头过渡 */
+.text-link {
+  transition: color 0.22s ease, transform 0.25s var(--ease-silk);
+}
+
+.text-link:hover {
+  color: var(--gold-200);
+}
+
+/* ---------- 打印保护：装饰层全部隐藏 ---------- */
+@media print {
+  .space-backdrop,
+  .gold-light,
+  .page-veil,
+  .particle-field {
+    display: none !important;
+  }
+
+  .gold-card::before,
+  .btn::after {
+    display: none !important;
+  }
+
+  .btn {
+    transform: none !important;
+  }
+}

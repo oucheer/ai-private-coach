@@ -15,7 +15,7 @@ const props = withDefaults(
 
 const links = computed(() => (props.mode === 'home' ? HOME_NAV : SUBPAGE_NAV))
 const navOpen = shallowRef(false)
-const { scrolled } = useScrollProgress()
+const { scrolled, progress } = useScrollProgress()
 
 const homeSectionIds = HOME_NAV.map((l) => l.href.replace('#', ''))
 const { activeId } = useActiveSection(() => homeSectionIds)
@@ -45,6 +45,9 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 
 <template>
   <header class="site-header" :class="{ 'is-scrolled': scrolled, 'is-menu-open': navOpen }">
+    <div class="scroll-progress-line" aria-hidden="true">
+      <span :style="{ transform: `scaleX(${progress})` }"></span>
+    </div>
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="返回网站首页" @click="closeNav">
         <span class="brand-seal" aria-hidden="true">
@@ -97,17 +100,37 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
   inset: 0 0 auto;
   z-index: 1000;
   height: var(--header-h);
-  background: rgba(23, 23, 26, 0.7);
-  backdrop-filter: blur(22px) saturate(135%);
-  -webkit-backdrop-filter: blur(22px) saturate(135%);
-  border-bottom: 1px solid rgba(217, 177, 99, 0.14);
-  transition: background-color 0.28s ease, border-color 0.28s ease;
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0.72), rgba(8, 9, 11, 0.42));
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  border-bottom: 1px solid rgba(207, 164, 88, 0.1);
+  transition: background-color 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
 }
 
 .site-header.is-scrolled,
 .site-header.is-menu-open {
-  background: rgba(23, 23, 26, 0.92);
-  border-bottom-color: var(--gold-line);
+  background: rgba(10, 11, 13, 0.9);
+  border-bottom-color: rgba(207, 164, 88, 0.2);
+  box-shadow: 0 14px 40px -26px rgba(0, 0, 0, 0.85);
+}
+
+.scroll-progress-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-progress-line span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(207, 164, 88, 0.15), var(--gold-300));
+  transition: transform 0.1s linear;
 }
 
 .header-inner {
@@ -231,7 +254,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 @media (max-width: 960px) {
   .site-nav {
     position: absolute;
-    top: var(--header-h);
+    top: calc(var(--header-h) + 8px);
     left: 18px;
     right: 18px;
     display: none;
@@ -239,14 +262,22 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
     align-items: stretch;
     gap: 4px;
     padding: 18px;
-    background: rgba(30, 29, 32, 0.98);
+    background: linear-gradient(160deg, rgba(28, 27, 23, 0.98), rgba(12, 12, 15, 0.98));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--gold-line-strong);
     border-radius: 6px 18px 18px 18px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(233, 208, 154, 0.1);
   }
 
   .site-nav.is-open {
     display: flex;
+    animation: navDrop 0.28s var(--ease-out) both;
+  }
+
+  @keyframes navDrop {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   .site-nav > a:not(.btn) {

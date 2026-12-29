@@ -9,31 +9,40 @@
         汉字自动落到 Noto Serif SC / Noto Sans SC。
    ========================================================================== */
 :root {
-  /* 提亮后的暖调炭曜石色板（非近纯黑） */
-  --bg-void: #17171a;
-  --bg-surface: #1d1c20;
-  --bg-warm: #1f1d1a;
-  --bg-elevated: #2b2823;
-  --bg-card: rgba(41, 39, 34, 0.78);
+  /* Champagne Aurum 品牌原始色板（深空黑 + 香槟金 + 铂银） */
+  --aurum-space: #08090b;
+  --aurum-bg: #111114;
+  --aurum-coal: #28251f;
+  --aurum-gold: #cfa458;
+  --aurum-gold-hi: #e9d09a;
+  --aurum-platinum: #e8e5df;
+  --aurum-muted: #99958c;
 
-  /* 香槟金金属色阶 */
+  /* 语义背景层级（深空纵深） */
+  --bg-void: #08090b;
+  --bg-surface: #0d0e11;
+  --bg-warm: #111114;
+  --bg-elevated: #28251f;
+  --bg-card: rgba(22, 21, 19, 0.74);
+
+  /* 香槟金金属色阶（明暗层次，克制的光效） */
   --gold-500: #cfa458;
   --gold-400: #dfb96e;
-  --gold-300: #ecd093;
-  --gold-200: #f7e3b6;
+  --gold-300: #e9d09a;
+  --gold-200: #f5e2b7;
   --gold-100: #fcf1d7;
-  --gold-deep: #a37c38;
-  --gold-line: rgba(217, 177, 99, 0.22);
-  --gold-line-strong: rgba(229, 197, 126, 0.46);
-  --gold-soft: rgba(217, 177, 99, 0.09);
-  --gold-glow: rgba(229, 197, 126, 0.18);
-  --gradient-gold-text: linear-gradient(108deg, #fbf0d4 0%, #e8c87e 26%, #cda04c 50%, #f7e6bd 74%, #d7ae5e 100%);
-  --gradient-gold-btn: linear-gradient(115deg, #f8e8c2 0%, #deb86b 48%, #c29543 100%);
+  --gold-deep: #9c7532;
+  --gold-line: rgba(207, 164, 88, 0.18);
+  --gold-line-strong: rgba(233, 208, 154, 0.4);
+  --gold-soft: rgba(207, 164, 88, 0.08);
+  --gold-glow: rgba(207, 164, 88, 0.13);
+  --gradient-gold-text: linear-gradient(112deg, #f6e5bd 0%, #e9d09a 20%, #cfa458 44%, #f9eed2 62%, #d6ad58 84%, #ecd093 100%);
+  --gradient-gold-btn: linear-gradient(115deg, #f4dfae 0%, #dfb96e 46%, #c29543 100%);
 
-  --text-main: #f5f1e8;
-  --text-body: #d1cabc;
-  --text-muted: #aca393;
-  --text-dim: #8b8375;
+  --text-main: #e8e5df;
+  --text-body: #cbc6bb;
+  --text-muted: #99958c;
+  --text-dim: #747067;
   --bronze-warn: #e2bc98;
 
   --font-en-brand: "Playfair Display Variable", "Playfair Display", Georgia, serif;
@@ -67,9 +76,7 @@ body {
   font-size: 16px;
   line-height: 1.8;
   color: var(--text-body);
-  background:
-    radial-gradient(1200px 700px at 86% -4%, rgba(207, 164, 88, 0.07), transparent 62%),
-    var(--bg-void);
+  background: var(--bg-void);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
@@ -82,11 +89,13 @@ body::after {
   inset: 0;
   z-index: 1990;
   pointer-events: none;
-  opacity: 0.026;
+  opacity: 0.022;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 main {
+  position: relative;
+  z-index: 1;
   animation: pageFadeIn 0.55s var(--ease-out) both;
 }
 
@@ -716,8 +725,18 @@ details.gold-details summary::-webkit-details-marker {
   .gold-card p,
   .section-lead,
   .text-body,
-  .gold-card li {
-    color: #333 !important;
+  .gold-card li,
+  main p,
+  main li,
+  details summary {
+    color: #222 !important;
+  }
+
+  main h2,
+  main h3,
+  main strong,
+  main b {
+    color: #111 !important;
   }
 
   .todo {

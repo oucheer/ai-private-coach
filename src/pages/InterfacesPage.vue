@@ -253,11 +253,19 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .iface-hero {
-  padding: calc(var(--header-h) + 56px) 0 54px;
+  padding: calc(var(--header-h) + 64px) 0 62px;
   background:
-    radial-gradient(920px 440px at 82% 8%, rgba(207, 164, 88, 0.18), transparent 66%),
-    linear-gradient(180deg, #232125 0%, #17171a 100%);
-  border-bottom: 1px solid var(--gold-line);
+    radial-gradient(980px 480px at 82% 12%, rgba(207, 164, 88, 0.14), transparent 66%),
+    linear-gradient(180deg, rgba(10, 11, 14, 0.88) 0%, rgba(8, 9, 11, 0.66) 100%);
+  border-bottom: 1px solid rgba(207, 164, 88, 0.18);
+}
+
+.iface-hero h1 {
+  animation: heroRise 0.8s var(--ease-out) both;
+}
+
+.iface-body {
+  background: linear-gradient(180deg, rgba(13, 14, 17, 0.62), rgba(8, 9, 11, 0.78));
 }
 
 .crumb {
@@ -421,10 +429,11 @@ onBeforeUnmount(() => {
 }
 
 .viewer-image-wrap {
-  border: 1px solid var(--gold-line-strong);
-  border-radius: 10px;
+  border: 1px solid rgba(207, 164, 88, 0.36);
+  border-radius: 12px;
   overflow: hidden;
-  background: #1b1a1d;
+  background: #0d0e11;
+  box-shadow: 0 24px 60px -34px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(233, 208, 154, 0.12);
 }
 
 .viewer-full-img {
@@ -432,6 +441,11 @@ onBeforeUnmount(() => {
   width: 100%;
   height: auto;
   cursor: zoom-in;
+  transition: transform 0.5s var(--ease-out), filter 0.35s ease;
+}
+
+.viewer-image-wrap:hover .viewer-full-img {
+  filter: brightness(1.03);
 }
 
 .viewer-tip {
@@ -502,13 +516,21 @@ onBeforeUnmount(() => {
 
 .all-card {
   padding: 0;
-  background: rgba(17, 16, 14, 0.92);
+  background: linear-gradient(165deg, rgba(28, 26, 22, 0.96), rgba(13, 13, 16, 0.96));
   border: 1px solid var(--gold-line);
   border-radius: 10px;
   overflow: hidden;
   text-align: left;
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.28s var(--ease-out), border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.all-card:hover {
+  box-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.85);
+}
+
+.all-card.is-active {
+  box-shadow: 0 0 0 1px rgba(233, 208, 154, 0.4), 0 18px 40px -24px rgba(207, 164, 88, 0.3);
 }
 
 .all-card:hover,
