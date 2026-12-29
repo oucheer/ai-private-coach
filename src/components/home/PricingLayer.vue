@@ -45,7 +45,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             <div class="pf-actions">
               <div class="pf-secondary">
                 <a class="btn btn-outline case-btn" href="interfaces.html">
-                  <GoldIcon name="library" :size="17" /> 成果演示
+                  <GoldIcon name="library" :size="17" /> 过往教学案例
                 </a>
               </div>
               <button type="button" class="btn btn-gold pf-cta" @click="qrOpen = true">

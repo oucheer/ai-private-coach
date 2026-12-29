@@ -49,7 +49,7 @@ import GoldIcon from '../GoldIcon.vue'
       <!-- 课程安排 -->
       <div class="sub-block course-block hairline-top">
         <h2 class="section-title">我们将手把手带您打造您的专属AI工作台</h2>
-        <p class="section-lead">1 次深度访谈 + 4 次上门教学 + 2 次线上专项辅导 + 90 天陪跑服务，每一步都有明确的学习动作与阶段成果</p>
+        <p class="section-lead">1 次深度访谈 + 4 次上门教学 + 2 次线上专项辅导 + 90 天线上陪跑服务，每一步都有明确的学习动作与阶段成果</p>
 
         <ol class="step-list">
           <li v-for="(item, idx) in COURSE_STEPS" :key="item.step" v-reveal="{ delay: idx * 45 }" class="step-card gold-card" :class="{ 'is-highlight': item.step === 1 || item.step === 7 }">

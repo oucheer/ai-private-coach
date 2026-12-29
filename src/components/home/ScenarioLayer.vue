@@ -34,7 +34,7 @@ function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
 
       <div class="sc-links" v-reveal>
         <a class="btn btn-outline pill-link" href="course-carousel.html">
-          <GoldIcon name="compass" :size="17" /> 课程轮播
+          <GoldIcon name="compass" :size="17" /> 真实应用场景展示
         </a>
       </div>
 
