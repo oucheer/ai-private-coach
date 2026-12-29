@@ -4,6 +4,7 @@ import { useActiveSection } from '../composables/useActiveSection'
 import AppHeader from './AppHeader.vue'
 import FloatingActions from './FloatingActions.vue'
 import GoldIcon from './GoldIcon.vue'
+import GoldLight from './effects/GoldLight.vue'
 
 const props = defineProps<{
   pageKey: string
@@ -24,6 +25,8 @@ const { activeId } = useActiveSection(tocIds)
   <AppHeader mode="sub" :page-key="pageKey" />
   <main>
     <section class="detail-hero">
+      <div class="detail-hero-gridlines" aria-hidden="true"></div>
+      <GoldLight :angle="-16" :intensity="0.75" :box-style="{ top: '-34%', right: '-4%' }" />
       <div class="container detail-hero-grid">
         <div>
           <nav class="breadcrumb" aria-label="面包屑导航">
@@ -76,14 +79,31 @@ const { activeId } = useActiveSection(tocIds)
 
 <style scoped>
 .detail-hero {
-  padding: calc(var(--header-h) + 64px) 0 68px;
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--header-h) + 76px) 0 78px;
   background:
-    radial-gradient(900px 440px at 84% 10%, rgba(207, 164, 88, 0.17), transparent 66%),
-    linear-gradient(180deg, #232125 0%, #17171a 100%);
-  border-bottom: 1px solid var(--gold-line);
+    radial-gradient(980px 480px at 82% 12%, rgba(207, 164, 88, 0.13), transparent 66%),
+    radial-gradient(680px 380px at 8% 90%, rgba(207, 164, 88, 0.05), transparent 68%),
+    linear-gradient(180deg, rgba(10, 11, 14, 0.86) 0%, rgba(8, 9, 11, 0.62) 100%);
+  border-bottom: 1px solid rgba(207, 164, 88, 0.16);
+}
+
+.detail-hero-gridlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(207, 164, 88, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(207, 164, 88, 0.035) 1px, transparent 1px);
+  background-size: 84px 84px;
+  mask-image: radial-gradient(ellipse at 70% 35%, #000 0%, transparent 68%);
+  -webkit-mask-image: radial-gradient(ellipse at 70% 35%, #000 0%, transparent 68%);
 }
 
 .detail-hero-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 40px;
@@ -109,14 +129,18 @@ const { activeId } = useActiveSection(tocIds)
 }
 
 .detail-hero h1 {
-  font-size: clamp(34px, 4.8vw, 56px);
-  margin-bottom: 18px;
+  font-size: clamp(34px, 4.8vw, 58px);
+  line-height: 1.22;
+  margin-bottom: 20px;
   letter-spacing: 0.03em;
+  color: var(--text-main);
+  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  animation: heroRise 0.85s var(--ease-out) both;
 }
 
 .hero-lead {
   font-size: 17px;
-  line-height: 1.85;
+  line-height: 1.88;
   color: var(--text-body);
   max-width: 760px;
 }
@@ -131,16 +155,21 @@ const { activeId } = useActiveSection(tocIds)
 .ghost-mark {
   font-family: var(--font-en-brand);
   font-weight: 500;
-  font-size: clamp(90px, 11vw, 150px);
+  font-size: clamp(90px, 11vw, 160px);
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(229, 197, 126, 0.32);
+  -webkit-text-stroke: 1px rgba(233, 208, 154, 0.28);
+  background: linear-gradient(180deg, rgba(233, 208, 154, 0.07), transparent 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
   user-select: none;
+  pointer-events: none;
 }
 
 .detail-body {
-  padding-top: 56px;
-  padding-bottom: 96px;
+  padding-top: 64px;
+  padding-bottom: 104px;
+  background: linear-gradient(180deg, rgba(13, 14, 17, 0.64), rgba(8, 9, 11, 0.72));
 }
 
 .detail-layout {
@@ -152,17 +181,19 @@ const { activeId } = useActiveSection(tocIds)
 
 .detail-sidebar {
   position: sticky;
-  top: calc(var(--header-h) + 22px);
+  top: calc(var(--header-h) + 24px);
   display: grid;
   gap: 16px;
 }
 
 .side-card {
-  background: rgba(38, 35, 30, 0.86);
+  background: linear-gradient(155deg, rgba(32, 30, 26, 0.8), rgba(17, 17, 20, 0.88));
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--gold-line);
-  border-radius: 4px 16px 16px 16px;
+  border-radius: 6px 18px 18px 18px;
   padding: 20px;
+  box-shadow: inset 0 1px 0 rgba(233, 208, 154, 0.08), 0 24px 50px -34px rgba(0, 0, 0, 0.8);
 }
 
 .side-card h4 {
@@ -187,18 +218,26 @@ const { activeId } = useActiveSection(tocIds)
   font-size: 13px;
   border-radius: 8px;
   color: var(--text-body);
-  transition: background-color 0.2s, color 0.2s;
+  border-left: 2px solid transparent;
+  transition: background-color 0.22s, color 0.22s, border-color 0.22s;
 }
 
-.toc-card a:hover,
-.toc-card a.is-active {
-  background: rgba(198, 161, 91, 0.1);
+.toc-card a:hover {
+  background: rgba(207, 164, 88, 0.08);
   color: var(--gold-200);
 }
 
+.toc-card a.is-active {
+  background: linear-gradient(90deg, rgba(207, 164, 88, 0.14), rgba(207, 164, 88, 0.03));
+  color: var(--gold-200);
+  border-left-color: var(--gold-400);
+}
+
 .price-card {
-  background: linear-gradient(160deg, rgba(207, 164, 88, 0.18), rgba(38, 33, 25, 0.96));
-  border-color: var(--gold-line-strong);
+  background:
+    radial-gradient(280px 160px at 90% 0%, rgba(233, 208, 154, 0.16), transparent 72%),
+    linear-gradient(160deg, rgba(52, 43, 27, 0.88), rgba(20, 19, 18, 0.96));
+  border-color: rgba(207, 164, 88, 0.36);
 }
 
 .pc-label {
@@ -242,11 +281,12 @@ const { activeId } = useActiveSection(tocIds)
 
 /* 供插槽内子页面统一使用的局部样式（非 scoped 隔离由 :deep 控制） */
 .detail-content :deep(.panel) {
-  background: linear-gradient(162deg, rgba(44, 41, 35, 0.88), rgba(29, 28, 31, 0.94));
-  border: 1px solid var(--gold-line);
-  box-shadow: 0 28px 70px -42px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 238, 196, 0.09);
+  position: relative;
+  background: linear-gradient(158deg, rgba(34, 32, 27, 0.84), rgba(15, 15, 18, 0.92));
+  border: 1px solid rgba(207, 164, 88, 0.18);
+  box-shadow: 0 32px 76px -44px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(233, 208, 154, 0.09);
   border-radius: 6px 22px 22px 22px;
-  padding: 36px;
+  padding: 38px;
   margin-bottom: 28px;
   scroll-margin-top: 104px;
 }
@@ -254,6 +294,7 @@ const { activeId } = useActiveSection(tocIds)
 .detail-content :deep(.panel > h2) {
   font-size: 26px;
   margin-bottom: 12px;
+  color: var(--text-main);
 }
 
 .detail-content :deep(.panel-lead) {
@@ -275,10 +316,19 @@ const { activeId } = useActiveSection(tocIds)
 }
 
 .detail-content :deep(.sub-card) {
-  background: rgba(255, 255, 255, 0.022);
-  border: 1px solid rgba(198, 161, 91, 0.16);
+  position: relative;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.032), rgba(255, 255, 255, 0.012));
+  border: 1px solid rgba(207, 164, 88, 0.15);
   border-radius: 12px;
   padding: 22px;
+  transition: border-color 0.28s ease, background-color 0.28s ease, transform 0.32s var(--ease-out), box-shadow 0.32s ease;
+}
+
+.detail-content :deep(.sub-card:hover) {
+  border-color: rgba(233, 208, 154, 0.34);
+  background: linear-gradient(150deg, rgba(207, 164, 88, 0.08), rgba(255, 255, 255, 0.016));
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -28px rgba(0, 0, 0, 0.75);
 }
 
 .detail-content :deep(.sub-card h3) {
@@ -303,7 +353,7 @@ const { activeId } = useActiveSection(tocIds)
 .detail-content :deep(.callout) {
   margin-top: 20px;
   padding: 16px 20px;
-  background: rgba(198, 161, 91, 0.07);
+  background: linear-gradient(90deg, rgba(207, 164, 88, 0.12), rgba(207, 164, 88, 0.03));
   border-left: 2px solid var(--gold-400);
   border-radius: 0 10px 10px 0;
   font-size: 14px;
@@ -320,11 +370,17 @@ const { activeId } = useActiveSection(tocIds)
 
 .detail-content :deep(.kv-list li) {
   padding: 15px 18px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(198, 161, 91, 0.14);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.012));
+  border: 1px solid rgba(207, 164, 88, 0.15);
   border-radius: 10px;
   font-size: 14px;
   color: var(--text-body);
+  transition: border-color 0.24s ease, background-color 0.24s ease;
+}
+
+.detail-content :deep(.kv-list li:hover) {
+  border-color: rgba(233, 208, 154, 0.3);
+  background: rgba(207, 164, 88, 0.05);
 }
 
 .detail-content :deep(.kv-list b) {

@@ -61,13 +61,17 @@ onMounted(() => {
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100)
     camera.position.set(0, 0, 11)
 
-    const keyLight = new THREE.PointLight(0xffdca0, 60, 40)
+    const keyLight = new THREE.PointLight(0xffd28a, 62, 40)
     keyLight.position.set(6, 5, 6)
     scene.add(keyLight)
-    const rimLight = new THREE.DirectionalLight(0xfff3d6, 2.4)
+    // 冷铂银轮廓光 + 暖香槟主光形成金属明暗与冷暖层次，避免单色黄铜感
+    const rimLight = new THREE.DirectionalLight(0xfff3d6, 2.2)
     rimLight.position.set(-4, 3, -5)
     scene.add(rimLight)
-    const underLight = new THREE.PointLight(0xc48d35, 25, 30)
+    const coolRim = new THREE.DirectionalLight(0xd9e6ff, 1.15)
+    coolRim.position.set(5, -2, -4)
+    scene.add(coolRim)
+    const underLight = new THREE.PointLight(0xc48d35, 24, 30)
     underLight.position.set(2, -5, 3)
     scene.add(underLight)
 
@@ -77,19 +81,41 @@ onMounted(() => {
     const goldPhysical = new THREE.MeshPhysicalMaterial({
       color: 0xd8b263,
       metalness: 1.0,
-      roughness: 0.17,
-      clearcoat: 0.75,
-      clearcoatRoughness: 0.16,
+      roughness: 0.16,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.12,
       reflectivity: 1,
+      envMapIntensity: 1.12,
     })
     const paleGold = new THREE.MeshPhysicalMaterial({
       color: 0xf0d598,
       metalness: 1.0,
-      roughness: 0.22,
+      roughness: 0.2,
+      clearcoat: 0.6,
+      envMapIntensity: 1.05,
+    })
+    const deepGold = new THREE.MeshPhysicalMaterial({
+      color: 0xb8893d,
+      metalness: 1.0,
+      roughness: 0.24,
+      envMapIntensity: 0.95,
+    })
+    const glowGold = new THREE.MeshBasicMaterial({
+      color: 0xffe3a3,
+      transparent: true,
+      opacity: 0.85,
     })
 
     const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.12, 0.235, isMobile ? 200 : 320, 48, 2, 3), goldPhysical)
     heroGroup.add(knot)
+
+    // 三颗悬浮小金属球（丰富空间前后纵深层次）
+    const floatBalls = [
+      { mesh: new THREE.Mesh(new THREE.SphereGeometry(0.15, 40, 40), paleGold), radius: 2.05, speed: 0.23, phase: 0.4, yAmp: 1.25 },
+      { mesh: new THREE.Mesh(new THREE.SphereGeometry(0.095, 32, 32), deepGold), radius: 1.68, speed: -0.31, phase: 2.5, yAmp: -1.45 },
+      { mesh: new THREE.Mesh(new THREE.SphereGeometry(0.075, 28, 28), goldPhysical), radius: 2.75, speed: 0.17, phase: 4.3, yAmp: 1.85 },
+    ]
+    floatBalls.forEach((b) => heroGroup.add(b.mesh))
 
     // 主轨道环 + 6 颗金属卫星球（呼应 6 位 AI 员工席位）
     const ringOrbitGroup = new THREE.Group()
@@ -113,6 +139,42 @@ onMounted(() => {
     const ring3 = new THREE.Mesh(new THREE.TorusGeometry(2.85, 0.006, 14, 180), paleGold)
     ring3.rotation.set(Math.PI * 0.56, Math.PI * 0.34, 0)
     heroGroup.add(ring3)
+
+    // 沿主轨道的细碎微光粒子流（克制的局部粒子，非全屏密集）
+    const dustCount = isMobile ? 110 : 240
+    const dustPos = new Float32Array(dustCount * 3)
+    for (let i = 0; i < dustCount; i++) {
+      const a = (i / dustCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.06
+      const rr = 2.08 + (Math.random() - 0.5) * 0.09
+      dustPos[i * 3] = Math.cos(a) * rr
+      dustPos[i * 3 + 1] = Math.sin(a) * rr
+      dustPos[i * 3 + 2] = (Math.random() - 0.5) * 0.04
+    }
+    const dustGeo = new THREE.BufferGeometry()
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3))
+    const dustMat = new THREE.PointsMaterial({
+      size: 0.045,
+      color: 0xf7dca0,
+      transparent: true,
+      opacity: 0.55,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    })
+    const orbitDust = new THREE.Points(dustGeo, dustMat)
+    ringOrbitGroup.add(orbitDust)
+
+    // 沿不同轨道掠过的短弧流光（模拟动态光带，不做大面积发光）
+    const streak1 = new THREE.Mesh(new THREE.TorusGeometry(2.52, 0.011, 12, 96, 1.15), glowGold)
+    const streakGroup1 = new THREE.Group()
+    streakGroup1.rotation.copy(ring2.rotation)
+    streakGroup1.add(streak1)
+    heroGroup.add(streakGroup1)
+
+    const streak2 = new THREE.Mesh(new THREE.TorusGeometry(2.85, 0.007, 12, 80, 0.85), glowGold)
+    const streakGroup2 = new THREE.Group()
+    streakGroup2.rotation.copy(ring3.rotation)
+    streakGroup2.add(streak2)
+    heroGroup.add(streakGroup2)
 
     function makeRadialTexture(size: number, stops: [number, string][]) {
       const c = document.createElement('canvas')
@@ -152,6 +214,8 @@ onMounted(() => {
       [0.3, 'rgba(240,205,130,0.85)'],
       [1, 'rgba(240,205,130,0)'],
     ])
+    orbitDust.material.map = pTex
+    orbitDust.material.needsUpdate = true
     const count = isMobile ? 700 : 1700
     const positions = new Float32Array(count * 3)
     const colors = new Float32Array(count * 3)
@@ -210,6 +274,23 @@ onMounted(() => {
     }
     scene.add(bokehGroup)
 
+    // 6 颗卫星之间的极细空间几何连线（随卫星位置每帧更新顶点，克制低透明）
+    const linkPairs: [number, number][] = [[0, 2], [1, 4], [3, 5], [0, 5]]
+    const linkPos = new Float32Array(linkPairs.length * 6)
+    const linkGeo = new THREE.BufferGeometry()
+    linkGeo.setAttribute('position', new THREE.BufferAttribute(linkPos, 3))
+    const linkLines = new THREE.LineSegments(
+      linkGeo,
+      new THREE.LineBasicMaterial({
+        color: 0xe9d09a,
+        transparent: true,
+        opacity: 0.14,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    )
+    ringOrbitGroup.add(linkLines)
+
     const basePos = { x: 3.65, y: 0.05, z: 0, scale: 0.88 }
     function layout() {
       if (!wrap || !canvas) return
@@ -220,16 +301,16 @@ onMounted(() => {
       camera.updateProjectionMatrix()
       if (w < 900) {
         basePos.x = 0.75
-        basePos.y = -2.45
+        basePos.y = -2.5
         basePos.z = -2.1
-        basePos.scale = 0.86
-        heroGroup.scale.setScalar(0.86)
+        basePos.scale = 0.82
+        heroGroup.scale.setScalar(0.82)
       } else {
-        basePos.x = 3.65
+        basePos.x = 3.55
         basePos.y = 0.05
         basePos.z = 0
-        basePos.scale = 0.88
-        heroGroup.scale.setScalar(0.88)
+        basePos.scale = 0.94
+        heroGroup.scale.setScalar(0.94)
       }
     }
     layout()
@@ -262,24 +343,51 @@ onMounted(() => {
       smoothX += (mouseX - smoothX) * 0.05
       smoothY += (mouseY - smoothY) * 0.05
 
-      knot.rotation.y = t * 0.22 + 0.6 + progress * 0.8
-      knot.rotation.x = Math.sin(t * 0.3) * 0.25 + 0.35
-      ring1.rotation.z = t * 0.14
-      ring2.rotation.z = -t * 0.11
-      ring3.rotation.z = t * 0.08
+      knot.rotation.y = t * 0.19 + 0.6 + progress * 1.15
+      knot.rotation.x = Math.sin(t * 0.28) * 0.22 + 0.35 + progress * 0.25
+      ring1.rotation.z = t * 0.12
+      ring2.rotation.z = -t * 0.09
+      ring3.rotation.z = t * 0.07
 
       satellites.forEach((s) => {
         const a = s.phase + t * 0.2
         s.mesh.position.set(Math.cos(a) * 2.08, Math.sin(a) * 2.08, 0)
       })
 
+      const linkAttr = linkGeo.getAttribute('position') as InstanceType<typeof THREE.BufferAttribute>
+      linkPairs.forEach(([i, j], idx) => {
+        const a = satellites[i].mesh.position
+        const b = satellites[j].mesh.position
+        linkAttr.setXYZ(idx * 2, a.x, a.y, a.z)
+        linkAttr.setXYZ(idx * 2 + 1, b.x, b.y, b.z)
+      })
+      linkAttr.needsUpdate = true
+
+      floatBalls.forEach((b) => {
+        const a = b.phase + t * b.speed
+        b.mesh.position.set(
+          Math.cos(a) * b.radius,
+          b.yAmp * 0.72 + Math.sin(a * 1.3) * 0.42,
+          Math.sin(a) * (b.radius * 0.65) + 0.4,
+        )
+      })
+
+      // 流光沿轨道掠过，随鼠标交互轻微加速
+      streak1.rotation.z = t * 0.62 + smoothX * 0.5
+      streak2.rotation.z = -t * 0.45 + smoothY * 0.5
+      orbitDust.rotation.z = -t * 0.05
+
+      // 主光源随鼠标微移，金属表面高光随之流动
+      keyLight.position.x += ((6 + smoothX * 3.2) - keyLight.position.x) * 0.06
+      keyLight.position.y += ((5 - smoothY * 2.4) - keyLight.position.y) * 0.06
+
       heroGroup.position.set(
-        basePos.x - smoothX * 0.18,
-        basePos.y + Math.sin(t * 0.75) * 0.1 + progress * 0.75,
-        basePos.z - progress * 2.6,
+        basePos.x - smoothX * 0.24,
+        basePos.y + Math.sin(t * 0.7) * 0.1 + progress * 0.85,
+        basePos.z - progress * 2.9,
       )
-      heroGroup.rotation.y = smoothX * 0.16 + progress * 0.85
-      heroGroup.rotation.x = smoothY * 0.1 + progress * 0.2
+      heroGroup.rotation.y = smoothX * 0.2 + progress * 1.05
+      heroGroup.rotation.x = smoothY * 0.12 + progress * 0.24
 
       particles.rotation.y = t * 0.018 + scrollY * 0.00025
       particles.position.x = -smoothX * 0.25

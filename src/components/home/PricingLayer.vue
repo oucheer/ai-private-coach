@@ -31,7 +31,7 @@ const inclusions = [
       </div>
 
       <div class="price-grid">
-        <article class="price-founder gold-card">
+        <article v-reveal v-spotlight class="price-founder gold-card">
           <div class="pf-content">
             <div class="pf-top">
               <span class="tag-gold">2027 专属 AI 私教课</span>
@@ -57,10 +57,10 @@ const inclusions = [
 
 <style scoped>
 .pricing-section {
-  padding-bottom: 104px;
+  padding-bottom: 112px;
   background:
-    radial-gradient(900px 480px at 50% 8%, rgba(198, 161, 91, 0.1), transparent 65%),
-    var(--bg-warm);
+    radial-gradient(980px 560px at 50% 12%, rgba(207, 164, 88, 0.13), transparent 66%),
+    linear-gradient(180deg, rgba(17, 17, 20, 0.84), rgba(8, 9, 11, 0.9));
   border-top: 1px solid var(--gold-line);
 }
 
@@ -99,13 +99,16 @@ const inclusions = [
 
 .price-founder {
   position: relative;
-  border-color: var(--gold-400);
+  border-color: rgba(207, 164, 88, 0.46);
   background:
-    radial-gradient(620px 320px at 88% 0%, rgba(223, 185, 110, 0.24), transparent 70%),
-    linear-gradient(150deg, #32291c, #1f1d1c 62%);
+    linear-gradient(90deg, transparent 5%, rgba(245, 226, 183, 0.85) 35%, rgba(207, 164, 88, 0.9) 65%, transparent 95%) top / 100% 2px no-repeat,
+    radial-gradient(680px 340px at 88% 0%, rgba(233, 208, 154, 0.2), transparent 68%),
+    radial-gradient(460px 260px at 0% 100%, rgba(207, 164, 88, 0.08), transparent 70%),
+    linear-gradient(152deg, #2b2418, #131316 62%);
   box-shadow:
-    0 32px 90px -36px rgba(207, 164, 88, 0.36),
-    inset 0 1px 0 rgba(255, 242, 210, 0.18);
+    0 40px 100px -42px rgba(207, 164, 88, 0.32),
+    0 30px 80px -40px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 242, 210, 0.2);
   overflow: hidden;
 }
 

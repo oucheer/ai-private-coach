@@ -384,11 +384,19 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .cc-hero {
-  padding: calc(var(--header-h) + 56px) 0 54px;
+  padding: calc(var(--header-h) + 64px) 0 62px;
   background:
-    radial-gradient(920px 440px at 82% 8%, rgba(207, 164, 88, 0.18), transparent 66%),
-    linear-gradient(180deg, #232125 0%, #17171a 100%);
-  border-bottom: 1px solid var(--gold-line);
+    radial-gradient(980px 480px at 82% 12%, rgba(207, 164, 88, 0.14), transparent 66%),
+    linear-gradient(180deg, rgba(10, 11, 14, 0.88) 0%, rgba(8, 9, 11, 0.66) 100%);
+  border-bottom: 1px solid rgba(207, 164, 88, 0.18);
+}
+
+.cc-hero h1 {
+  animation: heroRise 0.8s var(--ease-out) both;
+}
+
+.cc-body {
+  background: linear-gradient(180deg, rgba(13, 14, 17, 0.62), rgba(8, 9, 11, 0.78));
 }
 
 .crumb {
@@ -441,11 +449,12 @@ onBeforeUnmount(() => {
 }
 
 .carousel-box {
-  padding: 32px 36px 30px;
-  border-radius: 6px 22px 22px 22px;
+  padding: 34px 38px 32px;
+  border-radius: 6px 24px 24px 24px;
   background:
-    radial-gradient(760px 320px at 50% 0%, rgba(198, 161, 91, 0.09), transparent 70%),
-    linear-gradient(160deg, rgba(24, 22, 18, 0.95), rgba(13, 12, 11, 0.98));
+    radial-gradient(820px 340px at 50% 0%, rgba(207, 164, 88, 0.11), transparent 70%),
+    linear-gradient(160deg, rgba(28, 26, 22, 0.94), rgba(12, 12, 15, 0.97));
+  box-shadow: 0 40px 96px -44px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(233, 208, 154, 0.12);
 }
 
 .cc-head {
@@ -532,6 +541,7 @@ onBeforeUnmount(() => {
   touch-action: pan-y;
   user-select: none;
   cursor: grab;
+  perspective: 1400px;
 }
 
 .cc-stage.is-dragging {
@@ -541,22 +551,25 @@ onBeforeUnmount(() => {
 .cc-slide {
   position: relative;
   padding: 0;
-  background: #222024;
+  background: linear-gradient(160deg, #1c1b1f, #111114);
   border: 1px solid var(--gold-line);
   border-radius: 12px;
   overflow: hidden;
   text-align: center;
-  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: opacity 0.35s ease, transform 0.35s var(--ease-out), border-color 0.3s ease, box-shadow 0.35s ease, filter 0.35s ease;
 }
 
 .cc-slide.is-side {
-  opacity: 0.5;
-  transform: scale(0.92);
+  opacity: 0.54;
+  filter: saturate(0.8) brightness(0.82);
+  transform: scale(0.9);
   cursor: pointer;
+  box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.9);
 }
 
 .cc-slide.is-side:hover {
-  opacity: 0.85;
+  opacity: 0.88;
+  filter: saturate(0.95) brightness(0.95);
   border-color: var(--gold-400);
 }
 

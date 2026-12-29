@@ -21,8 +21,10 @@ function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
 
       <div class="sc-row-list" aria-label="AI 团队协同场景列表">
         <a
-          v-for="item in TEAM_SCENARIOS"
+          v-for="(item, idx) in TEAM_SCENARIOS"
           :key="item.id"
+          v-reveal="{ delay: idx * 60 }"
+          v-spotlight
           :href="scenarioHref(item)"
           class="sc-row"
         >
@@ -61,9 +63,9 @@ function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
 <style scoped>
 .scenario-section {
   background:
-    radial-gradient(860px 480px at 90% 12%, rgba(207, 164, 88, 0.08), transparent 66%),
-    var(--bg-warm);
-  border-top: 1px solid rgba(198, 161, 91, 0.12);
+    radial-gradient(920px 520px at 90% 12%, rgba(207, 164, 88, 0.09), transparent 66%),
+    linear-gradient(180deg, rgba(17, 17, 20, 0.82), rgba(12, 12, 15, 0.76));
+  border-top: 1px solid rgba(207, 164, 88, 0.12);
   scroll-margin-top: calc(var(--header-h) + 12px);
 }
 
@@ -74,29 +76,49 @@ function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
 .sc-row-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 14px;
 }
 
 .sc-row {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
   width: 100%;
-  padding: 24px 30px;
-  background: linear-gradient(120deg, rgba(44, 41, 35, 0.84), rgba(31, 30, 33, 0.88));
-  border: 1px solid rgba(217, 177, 99, 0.18);
-  border-radius: 6px 18px 18px 18px;
-  box-shadow: inset 0 1px 0 rgba(255, 238, 196, 0.06);
+  padding: 25px 32px;
+  background: linear-gradient(115deg, rgba(32, 30, 26, 0.86), rgba(17, 17, 20, 0.9));
+  border: 1px solid rgba(207, 164, 88, 0.18);
+  border-radius: 6px 20px 20px 20px;
+  box-shadow: inset 0 1px 0 rgba(233, 208, 154, 0.08), 0 22px 48px -36px rgba(0, 0, 0, 0.8);
   color: var(--text-body);
-  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-out), box-shadow 0.25s ease;
+  overflow: hidden;
+  transition: background 0.28s ease, border-color 0.28s ease, transform 0.32s var(--ease-out), box-shadow 0.32s ease;
+}
+
+.sc-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, transparent, var(--gold-300), transparent);
+  transform: scaleY(0.2);
+  opacity: 0;
+  transition: transform 0.35s var(--ease-out), opacity 0.3s ease;
 }
 
 .sc-row:hover {
-  background: linear-gradient(120deg, rgba(217, 177, 99, 0.2), rgba(48, 40, 27, 0.94));
-  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.65), 0 0 28px -14px rgba(223, 185, 110, 0.3);
-  border-color: var(--gold-400);
-  transform: translateX(4px);
+  background: linear-gradient(115deg, rgba(68, 54, 29, 0.88), rgba(24, 22, 20, 0.96));
+  box-shadow: 0 26px 56px -28px rgba(0, 0, 0, 0.82), 0 0 32px -18px rgba(207, 164, 88, 0.26);
+  border-color: rgba(233, 208, 154, 0.45);
+  transform: translateX(6px);
+}
+
+.sc-row:hover::before {
+  transform: scaleY(1);
+  opacity: 1;
 }
 
 .sc-row-title {

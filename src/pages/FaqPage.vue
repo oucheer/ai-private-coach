@@ -127,11 +127,21 @@ function selectTopic(key: string) {
 
 <style scoped>
 .faq-hero {
-  padding: calc(var(--header-h) + 56px) 0 54px;
+  padding: calc(var(--header-h) + 64px) 0 62px;
   background:
-    radial-gradient(920px 440px at 82% 8%, rgba(207, 164, 88, 0.18), transparent 66%),
-    linear-gradient(180deg, #232125 0%, #17171a 100%);
-  border-bottom: 1px solid var(--gold-line);
+    radial-gradient(980px 480px at 82% 12%, rgba(207, 164, 88, 0.14), transparent 66%),
+    linear-gradient(180deg, rgba(10, 11, 14, 0.88) 0%, rgba(8, 9, 11, 0.66) 100%);
+  border-bottom: 1px solid rgba(207, 164, 88, 0.18);
+}
+
+.faq-hero h1,
+.cc-hero h1,
+.iface-hero h1 {
+  animation: heroRise 0.8s var(--ease-out) both;
+}
+
+.faq-body {
+  background: linear-gradient(180deg, rgba(13, 14, 17, 0.62), rgba(8, 9, 11, 0.78));
 }
 
 .crumb {
@@ -205,14 +215,14 @@ function selectTopic(key: string) {
 }
 
 .topic-chip {
-  padding: 7px 14px;
+  padding: 8px 15px;
   border-radius: 999px;
   font-size: 12.5px;
-  background: rgba(198, 161, 91, 0.05);
+  background: rgba(207, 164, 88, 0.05);
   border: 1px solid var(--gold-line);
   color: var(--text-body);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .topic-chip:hover {
@@ -220,9 +230,10 @@ function selectTopic(key: string) {
 }
 
 .topic-chip.is-active {
-  background: rgba(198, 161, 91, 0.2);
+  background: linear-gradient(120deg, rgba(207, 164, 88, 0.24), rgba(207, 164, 88, 0.12));
   border-color: var(--gold-400);
-  color: var(--gold-200);
+  color: var(--gold-100);
+  box-shadow: 0 6px 20px -10px rgba(207, 164, 88, 0.45);
 }
 
 .expand-btns {
@@ -261,23 +272,45 @@ function selectTopic(key: string) {
   flex-shrink: 0;
 }
 
+.faq-list details.gold-details {
+  position: relative;
+}
+
+.faq-list details.gold-details[open] summary {
+  color: var(--gold-100);
+  background: linear-gradient(90deg, rgba(207, 164, 88, 0.09), transparent 85%);
+}
+
 .faq-answer {
-  padding: 0 24px 24px 64px;
+  padding: 16px 28px 24px 64px;
+  margin: 0 24px;
   font-size: 14.5px;
   line-height: 1.9;
   color: var(--text-body);
+  border-top: 1px solid rgba(207, 164, 88, 0.12);
+}
+
+details.gold-details[open] .faq-answer {
+  animation: faqAnswerIn 0.34s var(--ease-out) both;
+}
+
+@keyframes faqAnswerIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .faq-foot {
   margin-top: 40px;
-  padding: 30px 34px;
-  border-radius: 4px 20px 20px 20px;
+  padding: 32px 36px;
+  border-radius: 6px 20px 20px 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 22px;
-  background: linear-gradient(120deg, rgba(217, 177, 99, 0.16), rgba(40, 36, 28, 0.95));
+  background:
+    radial-gradient(420px 200px at 90% 0%, rgba(233, 208, 154, 0.14), transparent 70%),
+    linear-gradient(120deg, rgba(42, 35, 22, 0.92), rgba(17, 17, 20, 0.96));
 }
 
 .faq-foot h3 {
@@ -296,7 +329,8 @@ function selectTopic(key: string) {
     padding-bottom: 136px;
   }
   .faq-answer {
-    padding: 0 18px 20px;
+    margin: 0 18px;
+    padding: 14px 0 18px;
   }
   .faq-foot {
     padding: 24px 20px;

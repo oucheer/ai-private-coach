@@ -62,7 +62,7 @@ function roleById(id: string) {
       <Transition name="fade-swap" mode="out-in">
         <div :key="scenario.id">
           <div class="flow-grid">
-            <div v-for="(c, idx) in prepItems" :key="c.roleId" class="flow-card">
+            <div v-for="(c, idx) in prepItems" :key="c.roleId" v-reveal="{ delay: idx * 55 }" v-spotlight class="flow-card">
               <div class="fc-top">
                 <span class="fc-icon"><GoldIcon :name="roleById(c.roleId).icon" :size="18" /></span>
                 <span class="fc-role">{{ roleById(c.roleId).shortName }}</span>
@@ -125,22 +125,39 @@ function roleById(id: string) {
 }
 
 .flow-card {
-  padding: 20px;
-  background: rgba(255, 255, 255, 0.022);
-  border: 1px solid rgba(198, 161, 91, 0.14);
-  border-radius: 12px;
+  position: relative;
+  padding: 22px 22px 22px 24px;
+  background: linear-gradient(150deg, rgba(34, 32, 27, 0.84), rgba(15, 15, 18, 0.9));
+  border: 1px solid rgba(207, 164, 88, 0.16);
+  border-radius: 6px 14px 14px 14px;
+  box-shadow: inset 0 1px 0 rgba(233, 208, 154, 0.08), 0 20px 44px -32px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  transition: border-color 0.28s ease, transform 0.32s var(--ease-out), box-shadow 0.32s ease;
+}
+
+.flow-card:hover {
+  border-color: rgba(233, 208, 154, 0.38);
+  transform: translateY(-3px);
+  box-shadow: 0 26px 52px -30px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(233, 208, 154, 0.14);
 }
 
 .fc-top {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .fc-icon {
-  color: var(--gold-400);
+  color: var(--gold-300);
   display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(207, 164, 88, 0.1);
+  border: 1px solid rgba(207, 164, 88, 0.24);
 }
 
 .fc-role {
@@ -152,7 +169,8 @@ function roleById(id: string) {
 .fc-step {
   margin-left: auto;
   font-size: 11px;
-  color: var(--text-dim);
+  color: var(--gold-500);
+  letter-spacing: 0.1em;
 }
 
 .flow-card p {
@@ -162,12 +180,39 @@ function roleById(id: string) {
   color: var(--text-body);
 }
 
+/* 五位前置节点向最终输出汇聚的视觉光带（纯 CSS 伪元素，不改结构） */
 .flow-final {
-  margin-top: 16px;
-  padding: 22px 24px;
-  background: linear-gradient(120deg, rgba(198, 161, 91, 0.2), rgba(198, 161, 91, 0.08));
-  border: 1px solid var(--gold-500);
-  border-radius: 6px 16px 16px 16px;
+  position: relative;
+  margin-top: 44px;
+  padding: 24px 26px;
+  background:
+    radial-gradient(420px 160px at 8% 0%, rgba(233, 208, 154, 0.2), transparent 70%),
+    linear-gradient(120deg, rgba(60, 48, 26, 0.78), rgba(26, 22, 17, 0.92));
+  border: 1px solid rgba(207, 164, 88, 0.5);
+  border-radius: 6px 18px 18px 18px;
+  box-shadow: 0 28px 64px -34px rgba(207, 164, 88, 0.28), inset 0 1px 0 rgba(255, 242, 210, 0.18);
+}
+
+.flow-final::before {
+  content: "";
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(180deg, rgba(207, 164, 88, 0.1), rgba(233, 208, 154, 0.85));
+}
+
+.flow-final::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: var(--gold-200);
+  box-shadow: 0 0 14px rgba(233, 208, 154, 0.6);
 }
 
 .ff-badge {

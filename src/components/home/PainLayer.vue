@@ -16,8 +16,8 @@ import { PAIN_QUESTIONS } from '../../data/home'
           </div>
         </div>
 
-        <ol class="pain-list">
-          <li v-for="item in PAIN_QUESTIONS" :key="item.index" class="pain-item">
+        <ol class="pain-list" v-reveal>
+          <li v-for="(item, idx) in PAIN_QUESTIONS" :key="item.index" class="pain-item" v-reveal="{ delay: idx * 55 }">
             <span class="pain-index mono">{{ item.index }}</span>
             <p class="pain-text">{{ item.text }}</p>
           </li>
@@ -30,9 +30,9 @@ import { PAIN_QUESTIONS } from '../../data/home'
 <style scoped>
 .pain-section {
   background:
-    radial-gradient(780px 460px at 8% 18%, rgba(207, 164, 88, 0.09), transparent 66%),
-    var(--bg-surface);
-  border-top: 1px solid rgba(217, 177, 99, 0.14);
+    radial-gradient(820px 500px at 8% 18%, rgba(207, 164, 88, 0.09), transparent 66%),
+    linear-gradient(180deg, rgba(13, 14, 17, 0.86), rgba(11, 12, 15, 0.78));
+  border-top: 1px solid rgba(207, 164, 88, 0.14);
   scroll-margin-top: calc(var(--header-h) + 12px);
 }
 
@@ -78,29 +78,48 @@ import { PAIN_QUESTIONS } from '../../data/home'
   list-style: none;
   margin: 0;
   padding: 10px 26px;
-  background: linear-gradient(160deg, rgba(44, 40, 34, 0.74), rgba(29, 28, 31, 0.88));
+  background: linear-gradient(160deg, rgba(32, 30, 25, 0.78), rgba(14, 14, 17, 0.88));
   border: 1px solid var(--gold-line);
-  border-radius: 8px 24px 24px 24px;
+  border-radius: 6px 24px 24px 24px;
   box-shadow:
-    0 30px 80px -44px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 rgba(255, 236, 190, 0.1);
+    0 32px 80px -44px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(233, 208, 154, 0.1);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 .pain-item {
+  position: relative;
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
   align-items: start;
   gap: 18px;
-  padding: 19px 10px;
-  border-bottom: 1px solid rgba(217, 177, 99, 0.13);
+  padding: 20px 12px;
+  border-bottom: 1px solid rgba(207, 164, 88, 0.12);
   border-radius: 8px;
-  transition: background-color 0.25s ease;
+  transition: background-color 0.28s ease, transform 0.32s var(--ease-out);
+}
+
+.pain-item::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, transparent, var(--gold-300), transparent);
+  opacity: 0;
+  transition: opacity 0.28s ease;
 }
 
 .pain-item:hover {
-  background: linear-gradient(90deg, rgba(198, 161, 91, 0.08), transparent 85%);
+  background: linear-gradient(90deg, rgba(207, 164, 88, 0.1), transparent 85%);
+  transform: translateX(4px);
+}
+
+.pain-item:hover::before {
+  opacity: 1;
 }
 
 .pain-item:last-child {

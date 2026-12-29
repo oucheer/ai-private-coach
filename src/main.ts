@@ -1,12 +1,17 @@
 import { createApp, nextTick, type Component } from 'vue'
 import ScrollMoreHint from './components/ScrollMoreHint.vue'
+import SpaceBackdrop from './components/effects/SpaceBackdrop.vue'
+import PageTransition from './components/transitions/PageTransition.vue'
 import '@fontsource-variable/playfair-display/wght.css'
 import '@fontsource-variable/playfair-display/wght-italic.css'
 import '@fontsource-variable/noto-serif-sc/index.css'
 import '@fontsource-variable/noto-sans-sc/index.css'
 import './styles/fonts.css'
 import './styles/main.css'
+import './styles/materials.css'
+import './styles/motion.css'
 import { vReveal, vSpotlight } from './directives/motion'
+import { initMagneticButtons } from './composables/useMagnetic'
 import type { PageKey } from './types'
 
 const pageLoaders: Record<PageKey, () => Promise<{ default: Component }>> = {
@@ -38,6 +43,19 @@ async function bootstrap() {
   hintHost.id = 'scroll-more-hint-root'
   document.body.appendChild(hintHost)
   createApp(ScrollMoreHint).mount(hintHost)
+
+  // 全站统一深空星尘背景与 MPA 安全的页面内部进入过渡（纯装饰 aria-hidden，不含任何业务内容）
+  const backdropHost = document.createElement('div')
+  backdropHost.id = 'space-backdrop-root'
+  document.body.appendChild(backdropHost)
+  createApp(SpaceBackdrop).mount(backdropHost)
+
+  const transitionHost = document.createElement('div')
+  transitionHost.id = 'page-transition-root'
+  document.body.appendChild(transitionHost)
+  createApp(PageTransition).mount(transitionHost)
+
+  initMagneticButtons()
 
   await nextTick()
 

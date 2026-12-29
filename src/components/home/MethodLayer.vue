@@ -93,7 +93,7 @@ const currentPhase = computed(() => phases[activePhase.value])
         <p class="section-lead">1 次深度访谈 + 4 次上门教学 + 2 次线上专项辅导 + 90 天陪跑服务，每一步都有明确的学习动作与阶段成果。</p>
 
         <ol class="step-list">
-          <li v-for="item in COURSE_STEPS" :key="item.step" class="step-card gold-card" :class="{ 'is-highlight': item.step === 1 || item.step === 7 }">
+          <li v-for="(item, idx) in COURSE_STEPS" :key="item.step" v-reveal="{ delay: idx * 45 }" class="step-card gold-card" :class="{ 'is-highlight': item.step === 1 || item.step === 7 }">
             <div class="step-rail">
               <span class="step-num mono">0{{ item.step }}</span>
               <span class="step-connector" aria-hidden="true"></span>
@@ -128,7 +128,9 @@ const currentPhase = computed(() => phases[activePhase.value])
 
 <style scoped>
 .method-section {
-  background: var(--bg-void);
+  background:
+    radial-gradient(880px 520px at 10% 22%, rgba(207, 164, 88, 0.06), transparent 68%),
+    linear-gradient(180deg, rgba(8, 9, 11, 0.78), rgba(10, 10, 13, 0.82));
   scroll-margin-top: calc(var(--header-h) + 12px);
 }
 
@@ -185,25 +187,53 @@ const currentPhase = computed(() => phases[activePhase.value])
   gap: 14px;
 }
 
+.phase-track {
+  position: relative;
+}
+
 .phase-node {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   width: 100%;
   text-align: left;
-  padding: 24px 28px;
-  background: rgba(42, 39, 33, 0.82);
+  padding: 24px 28px 24px 34px;
+  background: linear-gradient(120deg, rgba(34, 32, 27, 0.86), rgba(16, 16, 19, 0.9));
   border: 1px solid var(--gold-line);
-  border-radius: 12px;
+  border-radius: 6px 16px 16px 16px;
+  box-shadow: inset 0 1px 0 rgba(233, 208, 154, 0.07);
   color: var(--text-body);
-  transition: border-color 0.2s, background-color 0.2s, transform 0.2s ease;
+  transition: border-color 0.24s ease, background 0.28s ease, transform 0.28s var(--ease-out), box-shadow 0.28s ease;
+}
+
+.phase-node::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateY(-50%) rotate(45deg);
+  background: rgba(207, 164, 88, 0.3);
+  transition: background-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.phase-node:hover {
+  transform: translateX(4px);
+  border-color: rgba(233, 208, 154, 0.36);
 }
 
 .phase-node:hover,
 .phase-node.is-active {
   border-color: var(--gold-400);
-  background: linear-gradient(120deg, rgba(223, 185, 110, 0.22), rgba(50, 41, 26, 0.95));
+  background: linear-gradient(120deg, rgba(207, 164, 88, 0.2), rgba(38, 31, 19, 0.94));
+}
+
+.phase-node.is-active::before {
+  background: var(--gold-200);
+  box-shadow: 0 0 12px rgba(233, 208, 154, 0.65);
 }
 
 .phase-node strong {

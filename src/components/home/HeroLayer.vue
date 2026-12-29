@@ -59,16 +59,16 @@ onBeforeUnmount(() => {
 <style scoped>
 .hero {
   position: relative;
-  min-height: min(960px, 100svh);
+  min-height: min(980px, 100svh);
   display: flex;
   align-items: center;
   overflow: hidden;
   padding: calc(var(--header-h) + 76px) 0 96px;
   background:
-    radial-gradient(980px 660px at 80% 44%, rgba(207, 164, 88, 0.15), transparent 68%),
-    radial-gradient(680px 460px at 12% 12%, rgba(223, 185, 110, 0.07), transparent 66%),
-    linear-gradient(180deg, #1c1b1f 0%, #17171a 100%);
-  border-bottom: 1px solid rgba(217, 177, 99, 0.14);
+    radial-gradient(1080px 700px at 78% 44%, rgba(207, 164, 88, 0.14), transparent 66%),
+    radial-gradient(680px 460px at 12% 12%, rgba(207, 164, 88, 0.05), transparent 66%),
+    linear-gradient(180deg, rgba(9, 10, 13, 0.88) 0%, rgba(8, 9, 11, 0.72) 100%);
+  border-bottom: 1px solid rgba(207, 164, 88, 0.14);
 }
 
 .hero-grid-overlay {
@@ -77,11 +77,11 @@ onBeforeUnmount(() => {
   z-index: 1;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(217, 177, 99, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(217, 177, 99, 0.04) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse at 40% 45%, #000 10%, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse at 40% 45%, #000 10%, transparent 70%);
+    linear-gradient(rgba(207, 164, 88, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(207, 164, 88, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse at 36% 45%, #000 8%, transparent 68%);
+  -webkit-mask-image: radial-gradient(ellipse at 36% 45%, #000 8%, transparent 68%);
 }
 
 .hero-vignette {
@@ -90,8 +90,8 @@ onBeforeUnmount(() => {
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(23, 23, 26, 0.94) 0%, rgba(23, 23, 26, 0.78) 38%, rgba(23, 23, 26, 0.1) 64%, rgba(23, 23, 26, 0.22) 100%),
-    linear-gradient(180deg, rgba(23, 23, 26, 0.42) 0%, transparent 22%, transparent 78%, #17171a 100%);
+    linear-gradient(90deg, rgba(8, 9, 11, 0.94) 0%, rgba(8, 9, 11, 0.78) 36%, rgba(8, 9, 11, 0.12) 62%, rgba(8, 9, 11, 0.18) 100%),
+    linear-gradient(180deg, rgba(8, 9, 11, 0.5) 0%, transparent 20%, transparent 76%, rgba(8, 9, 11, 0.96) 100%);
 }
 
 .hero-glow {
@@ -99,10 +99,10 @@ onBeforeUnmount(() => {
   left: 50%;
   bottom: -160px;
   transform: translate(-50%, var(--hero-glow-shift, 0px));
-  width: 760px;
-  height: 340px;
+  width: 820px;
+  height: 360px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(223, 185, 110, 0.14), transparent 70%);
+  background: radial-gradient(ellipse, rgba(207, 164, 88, 0.14), transparent 70%);
   pointer-events: none;
   z-index: 2;
 }
@@ -121,12 +121,12 @@ onBeforeUnmount(() => {
 .hero h1 {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(40px, 4.6vw, 66px);
-  line-height: 1.28;
+  font-size: clamp(42px, 4.7vw, 68px);
+  line-height: 1.26;
   letter-spacing: 0.035em;
-  margin-bottom: 26px;
+  margin-bottom: 28px;
   color: var(--text-main);
-  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 14px 48px rgba(0, 0, 0, 0.55);
 }
 
 .gold-word {
@@ -157,17 +157,17 @@ onBeforeUnmount(() => {
 .formula-card {
   display: inline-block;
   text-align: left;
-  padding: 18px 28px 18px 24px;
-  border: 1px solid rgba(217, 177, 99, 0.26);
+  padding: 20px 30px 20px 26px;
+  border: 1px solid rgba(207, 164, 88, 0.24);
   border-left: 2px solid var(--gold-300);
   border-radius: 4px 18px 18px 18px;
-  background: linear-gradient(125deg, rgba(52, 45, 32, 0.72), rgba(31, 29, 30, 0.62));
+  background: linear-gradient(125deg, rgba(40, 35, 24, 0.76), rgba(14, 14, 17, 0.72));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow:
-    0 24px 60px -28px rgba(0, 0, 0, 0.75),
-    inset 0 1px 0 rgba(255, 236, 190, 0.14);
-  margin-bottom: 30px;
+    0 28px 70px -30px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(233, 208, 154, 0.12);
+  margin-bottom: 32px;
 }
 
 .formula-line {
@@ -238,7 +238,7 @@ onBeforeUnmount(() => {
 
   .hero-vignette {
     background:
-      linear-gradient(180deg, rgba(23, 23, 26, 0.72) 0%, rgba(23, 23, 26, 0.9) 36%, rgba(23, 23, 26, 0.78) 68%, rgba(23, 23, 26, 0.45) 100%);
+      linear-gradient(180deg, rgba(8, 9, 11, 0.74) 0%, rgba(8, 9, 11, 0.9) 36%, rgba(8, 9, 11, 0.8) 68%, rgba(8, 9, 11, 0.5) 100%);
   }
 }
 
