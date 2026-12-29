@@ -45,13 +45,11 @@ function roleById(id: string) {
     :ghost="scenario.code"
     :toc="[]"
     hide-sidebar
+    hide-hero
   >
     <section id="run" class="panel run-panel">
       <div class="run-bar">
         <span class="tag-gold">场景 {{ scenario.code }}</span>
-        <a class="btn btn-outline btn-sm" href="interfaces.html">
-          查看完整界面演示 <GoldIcon name="arrow" :size="15" />
-        </a>
       </div>
       <h2>六位 AI 员工的详细分工</h2>
       <p class="panel-lead">前五位 AI 员工从各自专长切入研究与准备，最后由执行助理统一汇总成可直接使用的成果。</p>

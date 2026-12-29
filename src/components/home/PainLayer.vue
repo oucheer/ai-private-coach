@@ -9,9 +9,9 @@ import { PAIN_QUESTIONS } from '../../data/home'
         <div class="pain-intro">
           <p class="audience">如果您是企业主、创业者、管理者、职业转型探索者……</p>
           <h2 class="section-title">2027年来临之际，<br />您是不是也有以下困惑：</h2>
-          <p class="section-lead">这些困惑背后，不是缺一份 AI 工具清单，而是缺一套能落到您行业与生意里的判断框架。</p>
+          <p class="section-lead">这些困惑背后，不是缺一份 AI 工具清单，而是缺一套能落到您行业与生意里的判断框架</p>
           <div class="pain-tip gold-card">
-            <p>先看清真正困扰自己的经营问题，再拆解它可以被 AI 接管的环节。</p>
+            <p>先看清真正困扰自己的经营问题，再拆解它可以被 AI 接管的环节</p>
           </div>
         </div>
 

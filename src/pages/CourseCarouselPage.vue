@@ -224,11 +224,6 @@ onBeforeUnmount(() => {
         </nav>
         <span class="eyebrow mono">课程轮播 · 宣传海报</span>
         <h1>从一个人的工作室，到一座工厂的 AI 试点</h1>
-        <p class="lead">左右滑动即可切换上一张 / 下一张海报，支持触屏滑动、鼠标左右拖动、触控板横滑与键盘方向键；点击中间海报可全屏放大查看。</p>
-        <div class="hero-actions">
-          <a class="btn btn-outline btn-sm" href="index.html#scenarios">返回首页应用场景</a>
-          <a class="btn btn-gold btn-sm" href="interfaces.html">查看完整界面大图</a>
-        </div>
       </div>
     </section>
 
@@ -325,26 +320,11 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <section class="thumb-strip-section">
-          <h3 class="sub-title">全部海报索引</h3>
-          <div class="thumb-strip">
-            <button
-              v-for="(item, idx) in COURSE_POSTERS"
-              :key="item.id"
-              type="button"
-              class="ts-item"
-              :class="{ 'is-active': idx === activeIndex }"
-              @click="selectIndex(idx)"
-            >
-              <img :src="item.image" :alt="item.title" loading="lazy" decoding="async" />
-              <span>0{{ idx + 1 }} · {{ item.tag }}</span>
-            </button>
-          </div>
-        </section>
-
-        <div class="bottom-cta">
-          <a class="btn btn-outline" href="interfaces.html">查看 5 套工作台完整界面 <GoldIcon name="arrow" :size="16" /></a>
-          <a class="btn btn-gold" href="interview.html">预约一对一深度访谈 <GoldIcon name="arrow" :size="16" /></a>
+        <div class="back-zone">
+          <a class="back-large" href="index.html#scenarios">
+            <GoldIcon name="arrow" :size="20" class="back-arrow" />
+            <span>返回首页应用场景</span>
+          </a>
         </div>
       </div>
     </section>
@@ -426,21 +406,6 @@ onBeforeUnmount(() => {
   font-size: clamp(28px, 4.2vw, 48px);
   margin: 14px 0 16px;
   letter-spacing: 0.02em;
-}
-
-.lead {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.85;
-  color: var(--text-body);
-  max-width: 820px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 26px;
 }
 
 .cc-body {
@@ -675,120 +640,43 @@ onBeforeUnmount(() => {
   width: 44px;
   background: var(--gold-300);
 }
-
-.thumb-strip-section {
-  margin-top: 52px;
-}
-
-.sub-title {
-  font-size: 24px;
-  margin-bottom: 20px;
-}
-
-.thumb-strip {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.ts-item {
-  padding: 0 0 10px;
-  border-radius: 10px;
-  overflow: hidden;
-  background: rgba(38, 35, 30, 0.92);
-  border: 1px solid var(--gold-line);
-  color: var(--text-muted);
-  font-size: 12px;
-  cursor: pointer;
-  transition: border-color 0.2s, transform 0.2s;
-}
-
-.ts-item img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  margin-bottom: 8px;
-}
-
-.ts-item:hover,
-.ts-item.is-active {
-  border-color: var(--gold-400);
-  color: var(--gold-200);
-  transform: translateY(-3px);
-}
-
-.bottom-cta {
+.back-zone {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
-  margin-top: 56px;
+  margin-top: 34px;
 }
 
-.poster-lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 2200;
-  background: rgba(5, 5, 6, 0.95);
-  backdrop-filter: blur(12px);
-  display: flex;
-  flex-direction: column;
+.back-large {
+  display: inline-flex;
   align-items: center;
-  padding: 20px 24px 24px;
-  gap: 14px;
-  touch-action: pan-y;
-}
-
-.pl-toolbar {
-  width: 100%;
-  max-width: 900px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  color: var(--text-main);
+  gap: 12px;
+  min-height: 58px;
+  padding: 14px 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(207, 164, 88, 0.42);
+  background: linear-gradient(145deg, rgba(48, 40, 25, 0.9), rgba(18, 18, 21, 0.9));
+  color: var(--gold-100);
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  box-shadow: inset 0 1px 0 rgba(255, 238, 196, 0.12), 0 22px 50px -26px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.28s ease, background-color 0.28s ease, transform 0.3s var(--ease-out), box-shadow 0.3s ease;
 }
 
-.pl-actions {
-  display: flex;
-  gap: 10px;
+.back-large:hover {
+  border-color: var(--gold-300);
+  background: linear-gradient(145deg, rgba(64, 52, 30, 0.95), rgba(24, 23, 20, 0.94));
+  transform: translateY(-2px);
+  box-shadow: 0 26px 56px -26px rgba(207, 164, 88, 0.35), inset 0 1px 0 rgba(255, 238, 196, 0.2);
 }
 
-.pl-image {
-  max-height: calc(100vh - 150px);
-  max-width: min(92vw, 760px);
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border: 1px solid var(--gold-line-strong);
-  border-radius: 8px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
-  user-select: none;
+.back-arrow {
+  transform: rotate(180deg);
+  transition: transform 0.25s var(--ease-standard);
 }
 
-.pl-tip {
-  margin: 0;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.poster-fade-enter-active,
-.poster-fade-leave-active {
-  transition: opacity 0.2s ease;
-}
-.poster-fade-enter-from,
-.poster-fade-leave-to {
-  opacity: 0;
-}
-
-@media (max-width: 1024px) {
-  .thumb-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.back-large:hover .back-arrow {
+  transform: rotate(180deg) translateX(-4px);
 }
 
 @media (max-width: 860px) {

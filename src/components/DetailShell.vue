@@ -17,6 +17,8 @@ const props = defineProps<{
   toc: { id: string; label: string }[]
   /** 隐藏侧边栏（TOC + 价格卡），内容区独占整行 */
   hideSidebar?: boolean
+  /** 隐藏顶部大标题区（保留固定导航），页面直接从内容开始 */
+  hideHero?: boolean
 }>()
 
 const tocIds = computed(() => props.toc.map((item) => item.id))
@@ -26,7 +28,7 @@ const { activeId } = useActiveSection(tocIds)
 <template>
   <AppHeader mode="sub" :page-key="pageKey" />
   <main>
-    <section class="detail-hero">
+    <section v-if="!hideHero" class="detail-hero">
       <div class="detail-hero-gridlines" aria-hidden="true"></div>
       <GoldLight :angle="-16" :intensity="0.75" :box-style="{ top: '-34%', right: '-4%' }" />
       <div class="container detail-hero-grid">
@@ -49,7 +51,7 @@ const { activeId } = useActiveSection(tocIds)
       </div>
     </section>
 
-    <section class="section detail-body">
+    <section class="section detail-body" :class="{ 'no-hero': hideHero }">
       <div class="container detail-layout" :class="{ 'is-full': hideSidebar }">
         <aside v-if="!hideSidebar" class="detail-sidebar">
           <div class="side-card toc-card">
@@ -172,6 +174,11 @@ const { activeId } = useActiveSection(tocIds)
   padding-top: 44px;
   padding-bottom: 72px;
   background: linear-gradient(180deg, rgba(13, 14, 17, 0.64), rgba(8, 9, 11, 0.72));
+}
+
+/* 无 hero 时为固定导航留出空间 */
+.detail-body.no-hero {
+  padding-top: calc(var(--header-h) + 40px);
 }
 
 .detail-layout {

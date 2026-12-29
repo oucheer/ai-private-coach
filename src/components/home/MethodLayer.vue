@@ -11,7 +11,7 @@ import GoldIcon from '../GoldIcon.vue'
         <div class="time-head">
           <div>
             <h2 class="section-title">实现这一切，只需 1 个月</h2>
-            <p class="section-lead">无需提前学习编程，无需自行研究大量工具。我们的 AI 私人教练将根据您的实际情况，陪您完成从认知、操作到独立应用的全过程。</p>
+            <p class="section-lead">无需提前学习编程，无需自行研究大量工具。我们的 AI 私人教练将根据您的实际情况，陪您完成从认知、操作到独立应用的全过程</p>
           </div>
           <div class="month-stamp" aria-hidden="true">
             <span class="mono">1</span>
@@ -24,7 +24,7 @@ import GoldIcon from '../GoldIcon.vue'
       <!-- 团队 -->
       <div class="sub-block team-block hairline-top">
         <h2 class="section-title">因为我们是一支既懂技术也懂商业的团队</h2>
-        <p class="section-lead">AI技术导师 × 商业应用导师：一位把技术讲明白、带您亲手做通，一位帮您把场景对准真实生意。</p>
+        <p class="section-lead">AI技术导师 × 商业应用导师：一位把技术讲明白、带您亲手做通，一位帮您把场景对准真实生意</p>
 
         <div class="coach-grid">
           <article v-for="coach in COACHES" :key="coach.id" v-reveal v-spotlight class="coach-card gold-card gold-card--hover">
@@ -49,7 +49,7 @@ import GoldIcon from '../GoldIcon.vue'
       <!-- 课程安排 -->
       <div class="sub-block course-block hairline-top">
         <h2 class="section-title">我们将手把手带您打造您的专属AI工作台</h2>
-        <p class="section-lead">1 次深度访谈 + 4 次上门教学 + 2 次线上专项辅导 + 90 天陪跑服务，每一步都有明确的学习动作与阶段成果。</p>
+        <p class="section-lead">1 次深度访谈 + 4 次上门教学 + 2 次线上专项辅导 + 90 天陪跑服务，每一步都有明确的学习动作与阶段成果</p>
 
         <ol class="step-list">
           <li v-for="(item, idx) in COURSE_STEPS" :key="item.step" v-reveal="{ delay: idx * 45 }" class="step-card gold-card" :class="{ 'is-highlight': item.step === 1 || item.step === 7 }">
