@@ -30,6 +30,7 @@ defineProps<{
     <template v-else-if="name === 'print'"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 14h12v7H6z" /></template>
     <template v-else-if="name === 'copy'"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></template>
     <template v-else-if="name === 'menu'"><path d="M4 7h16M4 12h16M4 17h16" /></template>
+    <template v-else-if="name === 'question'"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.6-2.5 1.9-2.5 3.5M12 16.8h.01" /></template>
     <template v-else><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="2" /></template>
   </svg>
 </template>

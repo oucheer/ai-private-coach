@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { TEAM_SCENARIOS } from '../../data/home'
-import { COURSE_POSTERS } from '../../data/showcase'
 import GoldIcon from '../GoldIcon.vue'
-import LinkFeatureCard from '../LinkFeatureCard.vue'
 
 function scenarioHeading(item: (typeof TEAM_SCENARIOS)[number]) {
   return `场景${Number(item.code)}：${item.title}`
@@ -11,11 +9,6 @@ function scenarioHeading(item: (typeof TEAM_SCENARIOS)[number]) {
 function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
   return `scenario.html?id=${encodeURIComponent(item.id)}`
 }
-
-const posterPreviews = COURSE_POSTERS.slice(0, 3).map((item) => ({
-  src: item.image,
-  alt: item.title,
-}))
 </script>
 
 <template>
@@ -38,17 +31,10 @@ const posterPreviews = COURSE_POSTERS.slice(0, 3).map((item) => ({
         </a>
       </div>
 
-      <div class="carousel-entry" v-reveal>
-        <LinkFeatureCard
-          kicker="课程轮播"
-          title="从一个人的工作室，到一座工厂的 AI 试点"
-          description="6 张课程宣传海报完整收录。点击进入独立轮播专页，支持左右滑动切换上一张 / 下一张与全屏放大查看。"
-          href="course-carousel.html"
-          cta-label="进入课程轮播页"
-          badge="6 张宣传海报"
-          :tags="['课程总览', '老板个人', '一人公司', '自媒体矩阵', '工厂试点']"
-          :images="posterPreviews"
-        />
+      <div class="sc-links" v-reveal>
+        <a class="btn btn-outline pill-link" href="course-carousel.html">
+          <GoldIcon name="compass" :size="17" /> 课程轮播
+        </a>
       </div>
 
       <div class="manifesto" v-reveal>
@@ -139,8 +125,11 @@ const posterPreviews = COURSE_POSTERS.slice(0, 3).map((item) => ({
   transition: transform 0.2s ease;
 }
 
-.carousel-entry {
-  margin-top: 28px;
+.sc-links {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .manifesto {

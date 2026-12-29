@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import { BRAND, FAQS } from '../../data/site'
-import { WORKSPACE_INTERFACES } from '../../data/showcase'
+import { BRAND } from '../../data/site'
 import GoldIcon from '../GoldIcon.vue'
-import LinkFeatureCard from '../LinkFeatureCard.vue'
 
 const inclusions = [
   '深度需求访谈 1 次（60–120 分钟）',
@@ -12,12 +10,6 @@ const inclusions = [
   '个人 AI 工作台 + 学习成果复盘 + 企业初步建议',
   '90 天陪跑服务（含前 30 天集中服务期）',
 ]
-
-const interfacePreviews = WORKSPACE_INTERFACES.slice(0, 3).map((item) => ({
-  src: item.image,
-  alt: item.title,
-}))
-const faqPreviews = FAQS.slice(0, 3).map((item) => item.question)
 </script>
 
 <template>
@@ -28,9 +20,14 @@ const faqPreviews = FAQS.slice(0, 3).map((item) => item.question)
           <h2 class="section-title">把时间花在最值得学的 AI 应用上</h2>
           <p class="section-lead">每一分钱都对应清晰的次数、时长、工作台成果与陪跑服务。</p>
         </div>
-        <a class="btn btn-outline case-btn" href="interfaces.html">
-          <GoldIcon name="library" :size="17" /> 成果演示
-        </a>
+        <div class="pricing-pill-btns">
+          <a class="btn btn-outline case-btn" href="interfaces.html">
+            <GoldIcon name="library" :size="17" /> 成果演示
+          </a>
+          <a id="faq" class="btn btn-outline case-btn" href="faq.html">
+            <GoldIcon name="question" :size="17" /> 常见疑问
+          </a>
+        </div>
       </div>
 
       <div class="price-grid">
@@ -54,33 +51,6 @@ const faqPreviews = FAQS.slice(0, 3).map((item) => item.question)
       </div>
 
       <p class="price-note">注：标注【待确认】的事项不以预估价格预收费用，报名付款前以书面服务确认单明确；第三方平台账号或订阅费用约定另见服务确认单。</p>
-
-      <div class="pricing-entry-list">
-        <LinkFeatureCard
-          v-reveal
-          kicker="成果展示 · 完整界面"
-          title="五套专属 AI 工作台 · 完整界面展示"
-          description="从老板个人的日常决策，到一人公司、自媒体矩阵、工厂项目与小团队协作。点击进入独立展示页，以完整宽幅大图舒适查看。"
-          href="interfaces.html"
-          cta-label="进入成果展示页"
-          badge="5 套完整界面"
-          :tags="['老板个人', '一人公司', '自媒体矩阵', '工厂 AI 项目', '小团队协作']"
-          :images="interfacePreviews"
-        />
-
-        <div id="faq" class="faq-anchor" v-reveal>
-          <LinkFeatureCard
-            kicker="常见疑问"
-            title="报名前常见的 8 个疑问"
-            description="零基础能否跟上、上门与线上时间怎么排、差旅与续费怎么算、保密与退改怎么处理——点击进入独立解答页逐条查看。"
-            href="faq.html"
-            cta-label="进入常见疑问页"
-            badge="8 个常见问题"
-            :tags="['零基础入门', '时间安排', '费用说明', '保密与退改']"
-            :preview-lines="faqPreviews"
-          />
-        </div>
-      </div>
     </div>
   </section>
 </template>
@@ -103,8 +73,15 @@ const faqPreviews = FAQS.slice(0, 3).map((item) => item.question)
   margin-bottom: 44px;
 }
 
-.case-btn {
+.pricing-pill-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 22px;
+}
+
+.case-btn {
+  scroll-margin-top: calc(var(--header-h) + 20px);
 }
 
 .price-grid {
@@ -203,16 +180,6 @@ const faqPreviews = FAQS.slice(0, 3).map((item) => item.question)
   color: var(--text-muted);
 }
 
-.pricing-entry-list {
-  margin-top: 44px;
-  display: grid;
-  gap: 22px;
-}
-
-.faq-anchor {
-  scroll-margin-top: calc(var(--header-h) + 20px);
-}
-
 @media (max-width: 640px) {
   .pricing-section {
     padding-bottom: 136px;
@@ -223,9 +190,8 @@ const faqPreviews = FAQS.slice(0, 3).map((item) => item.question)
   .pf-list {
     grid-template-columns: 1fr;
   }
-  .pricing-entry-list {
-    margin-top: 32px;
-    gap: 18px;
+  .pricing-pill-btns {
+    margin-bottom: 0;
   }
 }
 </style>
