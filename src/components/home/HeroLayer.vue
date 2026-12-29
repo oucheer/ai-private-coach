@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
     <div class="container hero-inner">
       <div class="hero-copy">
         <h1 class="hero-rise">商务人士身边的<br />专属一对一 <span class="gold-word">AI 私教</span></h1>
-        <p class="hero-sub hero-rise hero-rise--2">用30天，为自己搭建一套专属的AI工作体系。<br />为您的真实业务，提供一对一的AI应用指导。</p>
+        <p class="hero-sub hero-rise hero-rise--2">用30天，为自己搭建一套专属的AI工作体系<br />为您的真实业务，提供一对一的AI应用指导</p>
 
         <div class="formula-card hero-rise hero-rise--3">
           <div class="formula-line">一对一上门教学 × 个性化定制 × 实际业务应用</div>

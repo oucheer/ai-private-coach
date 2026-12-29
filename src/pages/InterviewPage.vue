@@ -57,11 +57,11 @@ const allQuestionsText = computed(() =>
   >
     <section id="why" class="panel">
       <h2>为什么要把深度需求访谈单独作为第一步？</h2>
-      <p class="panel-lead">同样是学 AI，有人从写文案起步，有人从行业研究起步。访谈的作用就是先找准您的主战场，避免后续上门都在练您用不上的东西。</p>
+      <p class="panel-lead">同样是学 AI，有人从写文案起步，有人从行业研究起步。访谈的作用就是先找准您的主战场，避免后续上门都在练您用不上的东西</p>
       <div class="grid-3">
-        <div class="sub-card"><h3>不听通用答案</h3><p>不问「您想学什么功能」，而是问「您上次为了搞清这件事费了多少事」。</p></div>
-        <div class="sub-card"><h3>找高频场景</h3><p>优先挑一个月里反复发生、又占您精力的事，先收敛 1–2 个核心突破场景。</p></div>
-        <div class="sub-card"><h3>定验收标准</h3><p>在开始前说清您想要的产出长什么样，后面的练习才有标尺。</p></div>
+        <div class="sub-card"><h3>不听通用答案</h3><p>不问「您想学什么功能」，而是问「您上次为了搞清这件事费了多少事」</p></div>
+        <div class="sub-card"><h3>找高频场景</h3><p>优先挑一个月里反复发生、又占您精力的事，先收敛 1–2 个核心突破场景</p></div>
+        <div class="sub-card"><h3>定验收标准</h3><p>在开始前说清您想要的产出长什么样，后面的练习才有标尺</p></div>
       </div>
     </section>
 
@@ -69,7 +69,7 @@ const allQuestionsText = computed(() =>
       <div class="panel-head-row">
         <div>
           <h2>6 大访谈主题与 {{ totalQuestions }} 个核心问题</h2>
-          <p class="panel-lead" style="margin-bottom:0">访谈会根据您的回答自然追问，不做生硬问卷，也无需逐条问完。</p>
+          <p class="panel-lead" style="margin-bottom:0">访谈会根据您的回答自然追问，不做生硬问卷，也无需逐条问完</p>
         </div>
         <div class="head-btns no-print">
           <button type="button" class="btn btn-ghost btn-sm" @click="toggleAll">{{ allOpen ? '全部收起' : '全部展开' }}</button>
@@ -101,7 +101,7 @@ const allQuestionsText = computed(() =>
 
     <section id="extend" class="panel">
       <h2>把一句「我想提高效率」问出可训练的场景</h2>
-      <p class="panel-lead">访谈中我们会使用三种追问技巧，帮助您把模糊需求变成具体任务。</p>
+      <p class="panel-lead">访谈中我们会使用三种追问技巧，帮助您把模糊需求变成具体任务</p>
       <div class="grid-3">
         <div class="sub-card"><span class="code">追问法 01</span><h3>还原最近一次</h3><p>不聊「平时大概怎样」，只问「上一次发生是什么时候？第一步打开什么文件？最后卡在哪？」</p></div>
         <div class="sub-card"><span class="code">追问法 02</span><h3>拆解任务四要素</h3><p>这件事多久发生一次？每次花多久？输入材料是什么？什么样的结果算合格？</p></div>
@@ -111,7 +111,7 @@ const allQuestionsText = computed(() =>
 
     <section id="prepare" class="panel">
       <h2>访谈前准备清单</h2>
-      <p class="panel-lead">材料不需要多精美，越接近您真实的工作状态越有用。点击勾选可自测准备进度（自动保存在本机）。</p>
+      <p class="panel-lead">材料不需要多精美，越接近您真实的工作状态越有用。点击勾选可自测准备进度（自动保存在本机）</p>
       <div class="check-box">
         <div class="check-head"><span>访谈准备完成度</span><b class="mono">{{ doneCount }} / {{ INTERVIEW_CHECKLIST.length }}（{{ percent }}%）</b></div>
         <div class="check-bar"><div class="check-bar-fill" :style="{ transform: `scaleX(${percent / 100})` }"></div></div>
@@ -132,12 +132,12 @@ const allQuestionsText = computed(() =>
 
     <section id="output" class="panel">
       <h2>访谈结束后，您会得到什么？</h2>
-      <p class="panel-lead">访谈不是闲聊，结论会直接写进《个人AI应用需求分析及专属学习方案》。</p>
+      <p class="panel-lead">访谈不是闲聊，结论会直接写进《个人AI应用需求分析及专属学习方案》</p>
       <ul class="kv-list">
-        <li><b>个人起点画像</b>您当前的 AI 认知基础、常用工具与操作习惯结论。</li>
-        <li><b>优先场景清单</b>先共同筛选 1–2 个最值得优先解决的核心场景，并逐步扩展至 3–5 个可复用场景池。</li>
-        <li><b>专属 AI 助手方向</b>明确哪些场景适合做成长期可调用的 AI 助手，哪些用轻量提示模板即可。</li>
-        <li><b>风险边界清单</b>写明哪些数据不可上传、哪些结论必须人工复核。</li>
+        <li><b>个人起点画像</b>您当前的 AI 认知基础、常用工具与操作习惯结论</li>
+        <li><b>优先场景清单</b>先共同筛选 1–2 个最值得优先解决的核心场景，并逐步扩展至 3–5 个可复用场景池</li>
+        <li><b>专属 AI 助手方向</b>明确哪些场景适合做成长期可调用的 AI 助手，哪些用轻量提示模板即可</li>
+        <li><b>风险边界清单</b>写明哪些数据不可上传、哪些结论必须人工复核</li>
       </ul>
     </section>
 

@@ -12,11 +12,11 @@ const toc = [
 ]
 
 const fiveServices = [
-  { title: '已学内容及操作问题答疑', desc: '围绕课程已讲过的认知、工具配置与实操方法解答追问。' },
-  { title: '专属AI助手使用指导', desc: '帮助您在日常调用专属 AI 助手时理顺角色规则与使用方式。' },
-  { title: '已有工作流程的使用建议', desc: '针对已经跑通的工作流程，给出巩固与迭代建议。' },
-  { title: 'AI重要技术及产品更新资讯', desc: '筛选真正值得您关注的技术与产品动态，省去自己天天刷资讯的时间。' },
-  { title: '值得关注的新工具与应用案例分享', desc: '分享与您业务方向相关的新工具玩法与参考案例。' },
+  { title: '已学内容及操作问题答疑', desc: '围绕课程已讲过的认知、工具配置与实操方法解答追问' },
+  { title: '专属AI助手使用指导', desc: '帮助您在日常调用专属 AI 助手时理顺角色规则与使用方式' },
+  { title: '已有工作流程的使用建议', desc: '针对已经跑通的工作流程，给出巩固与迭代建议' },
+  { title: 'AI重要技术及产品更新资讯', desc: '筛选真正值得您关注的技术与产品动态，省去自己天天刷资讯的时间' },
+  { title: '值得关注的新工具与应用案例分享', desc: '分享与您业务方向相关的新工具玩法与参考案例' },
 ]
 
 const inScope = [
@@ -51,7 +51,7 @@ const { toastMessage, copyText } = useClipboard()
   >
     <section id="scope-service" class="panel">
       <h2>90 天陪跑包含的 5 项内容</h2>
-      <p class="panel-lead">按课程 Step 7 约定，围绕「已学内容、助手使用、工作流程与前沿更新」持续陪跑。</p>
+      <p class="panel-lead">按课程 Step 7 约定，围绕「已学内容、助手使用、工作流程与前沿更新」持续陪跑</p>
       <div class="grid-3">
         <div v-for="(s, idx) in fiveServices" :key="s.title" class="sub-card">
           <span class="code">0{{ idx + 1 }}</span>
@@ -63,7 +63,7 @@ const { toastMessage, copyText } = useClipboard()
 
     <section id="boundary" class="panel">
       <h2>答疑边界先说清：范围内认真答，范围外坦诚说</h2>
-      <p class="panel-lead">清晰的边界才能让 90 天陪跑真正专注在「教会您用」，避免把教学服务变成无限期代运营。</p>
+      <p class="panel-lead">清晰的边界才能让 90 天陪跑真正专注在「教会您用」，避免把教学服务变成无限期代运营</p>
       <div class="grid-2">
         <div class="scope-card ok">
           <h3>✓ 服务范围内</h3>
@@ -88,16 +88,16 @@ const { toastMessage, copyText } = useClipboard()
 
     <section id="params" class="panel">
       <h2>日常答疑量化参数</h2>
-      <p class="panel-lead">未明确的时效项统一以书面服务确认单为准，不口头随意承诺。</p>
+      <p class="panel-lead">未明确的时效项统一以书面服务确认单为准，不口头随意承诺</p>
       <div class="table-scroll">
         <table class="gold-table">
           <thead><tr><th>服务参数</th><th>标准</th><th>说明</th></tr></thead>
           <tbody>
             <tr><td><strong>陪跑服务期</strong></td><td>90 天（含前 30 天集中教学期）</td><td>自服务启动日起算：前 30 天为集中教学期，第 31—90 天持续陪跑答疑。具体起止日期写入服务确认单（<span class="todo">【待确认】</span>）。</td></tr>
-            <tr><td><strong>约定服务时段</strong></td><td><span class="todo">【待确认】</span></td><td>明确工作日/周末的可答疑时间段，避免非约定时段等待预期不一致。</td></tr>
-            <tr><td><strong>首次响应时限</strong></td><td><span class="todo">【待确认】</span></td><td>服务时段内首次回复的时间承诺，以及复杂问题的答复方式说明。</td></tr>
-            <tr><td><strong>答疑渠道</strong></td><td><span class="todo">【待确认】</span></td><td>专属沟通群或一对一私聊渠道。</td></tr>
-            <tr><td><strong>复杂问题处理</strong></td><td>文字梳理 + 必要时协调线上讲解</td><td>先用截图/录屏呈现问题；需要系统演示的，结合线上专项辅导机制协调。</td></tr>
+            <tr><td><strong>约定服务时段</strong></td><td><span class="todo">【待确认】</span></td><td>明确工作日/周末的可答疑时间段，避免非约定时段等待预期不一致</td></tr>
+            <tr><td><strong>首次响应时限</strong></td><td><span class="todo">【待确认】</span></td><td>服务时段内首次回复的时间承诺，以及复杂问题的答复方式说明</td></tr>
+            <tr><td><strong>答疑渠道</strong></td><td><span class="todo">【待确认】</span></td><td>专属沟通群或一对一私聊渠道</td></tr>
+            <tr><td><strong>复杂问题处理</strong></td><td>文字梳理 + 必要时协调线上讲解</td><td>先用截图/录屏呈现问题；需要系统演示的，结合线上专项辅导机制协调</td></tr>
           </tbody>
         </table>
       </div>

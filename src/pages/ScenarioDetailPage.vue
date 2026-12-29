@@ -52,7 +52,7 @@ function roleById(id: string) {
         <span class="tag-gold">场景 {{ scenario.code }}</span>
       </div>
       <h2>六位 AI 员工的详细分工</h2>
-      <p class="panel-lead">前五位 AI 员工从各自专长切入研究与准备，最后由执行助理统一汇总成可直接使用的成果。</p>
+      <p class="panel-lead">前五位 AI 员工从各自专长切入研究与准备，最后由执行助理统一汇总成可直接使用的成果</p>
 
       <Transition name="fade-swap" mode="out-in">
         <div :key="scenario.id" class="flow-demo" aria-hidden="false">

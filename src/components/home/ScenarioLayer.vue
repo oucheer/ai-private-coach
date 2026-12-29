@@ -41,7 +41,7 @@ function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
       <div class="manifesto" v-reveal>
         <div class="m-side">
           <span class="m-label">您要做的</span>
-          <p>你负责提出目标、做出判断、拍板决策。</p>
+          <p>你负责提出目标、做出判断、拍板决策</p>
         </div>
         <div class="m-divider" aria-hidden="true">
           <svg width="44" height="44" viewBox="0 0 44 44">
@@ -51,7 +51,7 @@ function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
         </div>
         <div class="m-side right">
           <span class="m-label">AI 团队要做的</span>
-          <p>你的AI员工负责研究、分析、准备和执行。</p>
+          <p>你的AI员工负责研究、分析、准备和执行</p>
         </div>
       </div>
     </div>

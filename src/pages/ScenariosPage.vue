@@ -31,19 +31,19 @@ const visibleItems = computed(() =>
   >
     <section id="criteria" class="panel">
       <h2>怎么选出最适合您的场景？</h2>
-      <p class="panel-lead">用四条标准从您的真实工作里筛出来，宁缺毋滥。</p>
+      <p class="panel-lead">用四条标准从您的真实工作里筛出来，宁缺毋滥</p>
       <div class="grid-2">
-        <div class="sub-card"><span class="code">01 · 高频发生</span><p>每周或每月都会做，学会一次就能反复用。</p></div>
-        <div class="sub-card"><span class="code">02 · 足够费时</span><p>原来要花不少搜集、整理或起草时间，节省空间明显。</p></div>
-        <div class="sub-card"><span class="code">03 · 规则能说清</span><p>输入材料明确、好坏标准讲得清，不完全靠玄学直觉。</p></div>
-        <div class="sub-card"><span class="code">04 · 结果可验收</span><p>产出对不对一眼能查，出错代价可控、有人把关。</p></div>
+        <div class="sub-card"><span class="code">01 · 高频发生</span><p>每周或每月都会做，学会一次就能反复用</p></div>
+        <div class="sub-card"><span class="code">02 · 足够费时</span><p>原来要花不少搜集、整理或起草时间，节省空间明显</p></div>
+        <div class="sub-card"><span class="code">03 · 规则能说清</span><p>输入材料明确、好坏标准讲得清，不完全靠玄学直觉</p></div>
+        <div class="sub-card"><span class="code">04 · 结果可验收</span><p>产出对不对一眼能查，出错代价可控、有人把关</p></div>
       </div>
-      <div class="callout"><b>不优先选的场景：</b>一年只做一次的临时杂事、涉及高度保密且无法脱敏的数据，以及结果对错必须依赖多年专业资质才能判断的事项。</div>
+      <div class="callout"><b>不优先选的场景：</b>一年只做一次的临时杂事、涉及高度保密且无法脱敏的数据，以及结果对错必须依赖多年专业资质才能判断的事项</div>
     </section>
 
     <section id="menu" class="panel">
       <h2>候选场景菜单（可按领域筛选）</h2>
-      <p class="panel-lead">以下 12 个方向供您和教练在访谈后挑选组合，也可以完全从您的行业自定义。</p>
+      <p class="panel-lead">以下 12 个方向供您和教练在访谈后挑选组合，也可以完全从您的行业自定义</p>
       <div class="filter-bar no-print" role="group" aria-label="按领域筛选场景">
         <button
           v-for="c in SCENARIO_CATEGORIES"
@@ -72,7 +72,7 @@ const visibleItems = computed(() =>
 
     <section id="anatomy" class="panel">
       <h2>两个场景的完整交付解剖（示例）</h2>
-      <p class="panel-lead">每个被纳入的场景，都会按「输入—AI 负责—人守住—验收标准」四列打磨清楚。</p>
+      <p class="panel-lead">每个被纳入的场景，都会按「输入—AI 负责—人守住—验收标准」四列打磨清楚</p>
       <div v-for="an in SCENARIO_ANATOMY" :key="an.id" class="anatomy-block">
         <h3>{{ an.label }} · {{ an.title }}</h3>
         <div class="table-scroll">
@@ -90,12 +90,12 @@ const visibleItems = computed(() =>
 
     <section id="steps" class="panel">
       <h2>一个场景从候选到「带走」的四步</h2>
-      <p class="panel-lead">确保交付的不只是一段提示词，而是您能稳定复用的工作能力。</p>
+      <p class="panel-lead">确保交付的不只是一段提示词，而是您能稳定复用的工作能力</p>
       <div class="grid-2">
-        <div class="sub-card"><span class="code">STEP 1</span><h3>定口径</h3><p>明确用什么材料、产出给谁看、多长篇幅。</p></div>
-        <div class="sub-card"><span class="code">STEP 2</span><h3>做样板</h3><p>教练示范跑通第一份样板，讲清每步为什么这样做。</p></div>
-        <div class="sub-card"><span class="code">STEP 3</span><h3>换料练</h3><p>换新材料由您独立操作，现场修正 AI 的错误。</p></div>
-        <div class="sub-card"><span class="code">STEP 4</span><h3>归档复用</h3><p>保存提示模板、操作说明与常见错误清单。</p></div>
+        <div class="sub-card"><span class="code">STEP 1</span><h3>定口径</h3><p>明确用什么材料、产出给谁看、多长篇幅</p></div>
+        <div class="sub-card"><span class="code">STEP 2</span><h3>做样板</h3><p>教练示范跑通第一份样板，讲清每步为什么这样做</p></div>
+        <div class="sub-card"><span class="code">STEP 3</span><h3>换料练</h3><p>换新材料由您独立操作，现场修正 AI 的错误</p></div>
+        <div class="sub-card"><span class="code">STEP 4</span><h3>归档复用</h3><p>保存提示模板、操作说明与常见错误清单</p></div>
       </div>
     </section>
 

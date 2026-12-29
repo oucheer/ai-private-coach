@@ -20,7 +20,7 @@ const seats = computed(() =>
   <section id="ai-team" class="section team-section">
     <div class="container">
       <div class="team-head">
-        <h2 class="section-title">不慌，我们将带您从「AI 对话框的使用者」，<br />转变为「AI 员工的管理者」。</h2>
+        <h2 class="section-title">不慌，我们将带您从「AI 对话框的使用者」，<br />转变为「AI 员工的管理者」</h2>
         <p class="section-lead">我们将根据您的行业、业务和个人工作习惯，通过一对一的指导，帮您搭建一支各司其职、协同工作、随时可以调用的 AI 团队</p>
       </div>
 

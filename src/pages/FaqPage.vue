@@ -61,7 +61,7 @@ function selectTopic(key: string) {
         </nav>
         <span class="eyebrow mono">常见疑问 · FAQ</span>
         <h1>报名前，您可能关心的 8 个问题</h1>
-        <p class="lead">关于零基础能否跟上、上门与线上辅导安排、差旅与后续费用、交付边界以及保密与退改规则，这里逐条说明。点击任意问题即可展开详细解答。</p>
+        <p class="lead">关于零基础能否跟上、上门与线上辅导安排、差旅与后续费用、交付边界以及保密与退改规则，这里逐条说明。点击任意问题即可展开详细解答</p>
         <div class="hero-actions">
           <a class="btn btn-outline btn-sm" href="index.html#pricing">返回首页价格方案</a>
           <a class="btn btn-gold btn-sm" href="interview.html">预约一对一咨询</a>
@@ -113,7 +113,7 @@ function selectTopic(key: string) {
         <div class="faq-foot gold-card">
           <div>
             <h3>还有其他想了解的细节？</h3>
-            <p>可以先做一次 60–120 分钟深度需求访谈，把您行业里的具体情况聊透。</p>
+            <p>可以先做一次 60–120 分钟深度需求访谈，把您行业里的具体情况聊透</p>
           </div>
           <a class="btn btn-gold" href="interview.html">
             了解深度访谈 <GoldIcon name="arrow" :size="16" />

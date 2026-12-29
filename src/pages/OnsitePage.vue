@@ -28,7 +28,7 @@ const activeSession = computed(() => ONSITE_SESSIONS.find((s) => s.id === active
   >
     <section id="sessions" class="panel">
       <h2>4 次上门教学主线（与首页 Step 2–5 对应）</h2>
-      <p class="panel-lead">建议顺序如下；深度需求访谈后，我们会根据您的行业与目标调整模块比重与具体顺序，不机械照表执行。</p>
+      <p class="panel-lead">建议顺序如下；深度需求访谈后，我们会根据您的行业与目标调整模块比重与具体顺序，不机械照表执行</p>
       <div class="visit-tabs" role="tablist" aria-label="四次上门教学">
         <button
           v-for="s in ONSITE_SESSIONS"
@@ -55,7 +55,7 @@ const activeSession = computed(() => ONSITE_SESSIONS.find((s) => s.id === active
 
     <section id="rhythm" class="panel">
       <h2>每次 120 分钟怎么用：标准课堂节奏</h2>
-      <p class="panel-lead">确保您有足够的时间亲手做，而不是听教练讲完 2 小时。</p>
+      <p class="panel-lead">确保您有足够的时间亲手做，而不是听教练讲完 2 小时</p>
       <div class="table-scroll">
         <table class="gold-table">
           <thead><tr><th>时间分配</th><th>教学环节</th><th>您和教练分别做什么</th></tr></thead>
@@ -72,22 +72,22 @@ const activeSession = computed(() => ONSITE_SESSIONS.find((s) => s.id === active
 
     <section id="scenes" class="panel">
       <h2>上门教学与个性化场景的关系</h2>
-      <p class="panel-lead">4 次上门是「练场景」的主阵地：围绕访谈收敛的 1–2 个核心场景做深做透，再逐步扩展到更多高频场景。</p>
+      <p class="panel-lead">4 次上门是「练场景」的主阵地：围绕访谈收敛的 1–2 个核心场景做深做透，再逐步扩展到更多高频场景</p>
       <div class="grid-3">
-        <div class="sub-card"><span class="code">现场带走</span><h3>场景操作模板</h3><p>每个场景沉淀输入材料要求、操作步骤、提示词框架与核验点。</p></div>
-        <div class="sub-card"><span class="code">当场验收</span><h3>换料独立重做</h3><p>教练给出一份新材料，您能独立跑通并发现需要人工修正的地方。</p></div>
-        <div class="sub-card"><span class="code">进度追踪</span><h3>学习进度记录</h3><p>记录每次已完成的场景、待解决的问题与下一步练习重点。</p></div>
+        <div class="sub-card"><span class="code">现场带走</span><h3>场景操作模板</h3><p>每个场景沉淀输入材料要求、操作步骤、提示词框架与核验点</p></div>
+        <div class="sub-card"><span class="code">当场验收</span><h3>换料独立重做</h3><p>教练给出一份新材料，您能独立跑通并发现需要人工修正的地方</p></div>
+        <div class="sub-card"><span class="code">进度追踪</span><h3>学习进度记录</h3><p>记录每次已完成的场景、待解决的问题与下一步练习重点</p></div>
       </div>
     </section>
 
     <section id="prepare" class="panel">
       <h2>上门当天的环境与材料建议</h2>
-      <p class="panel-lead">提前准备以下事项，让 120 分钟都花在有效练习上。</p>
+      <p class="panel-lead">提前准备以下事项，让 120 分钟都花在有效练习上</p>
       <div class="grid-2">
-        <div class="sub-card"><h3>设备与网络</h3><p>您日常使用的电脑（建议携带，操作习惯与您平时一致）、电源与稳定网络。</p></div>
-        <div class="sub-card"><h3>脱敏材料</h3><p>2—3 份与本次主题相关的真实材料，提前隐去客户姓名、电话、金额等敏感字段。</p></div>
+        <div class="sub-card"><h3>设备与网络</h3><p>您日常使用的电脑（建议携带，操作习惯与您平时一致）、电源与稳定网络</p></div>
+        <div class="sub-card"><h3>脱敏材料</h3><p>2—3 份与本次主题相关的真实材料，提前隐去客户姓名、电话、金额等敏感字段</p></div>
         <div class="sub-card"><h3>账号登录</h3><p>若课堂使用特定 AI 平台，提前完成账号登录与额度检查（账号费用承担：<span class="todo">【待确认】</span>）。</p></div>
-        <div class="sub-card"><h3>边界说明</h3><p>上门时间用于一对一教学与答疑，不包含替您批量代做公司日常行政工作。</p></div>
+        <div class="sub-card"><h3>边界说明</h3><p>上门时间用于一对一教学与答疑，不包含替您批量代做公司日常行政工作</p></div>
       </div>
     </section>
 

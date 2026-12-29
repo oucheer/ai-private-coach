@@ -211,7 +211,6 @@ p {
   font-size: 17px;
   line-height: 1.85;
   color: var(--text-body);
-  max-width: 760px;
 }
 
 /* 按钮：金属实金 / 玻璃描边胶囊 */
