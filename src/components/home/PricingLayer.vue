@@ -101,9 +101,11 @@ const inclusions = [
   position: relative;
   border-color: var(--gold-400);
   background:
-    radial-gradient(600px 300px at 90% 0%, rgba(198, 161, 91, 0.2), transparent 70%),
-    linear-gradient(150deg, #1c1811, #0f0e0c 60%);
-  box-shadow: 0 28px 80px -36px rgba(198, 161, 91, 0.38);
+    radial-gradient(620px 320px at 88% 0%, rgba(223, 185, 110, 0.24), transparent 70%),
+    linear-gradient(150deg, #32291c, #1f1d1c 62%);
+  box-shadow:
+    0 32px 90px -36px rgba(207, 164, 88, 0.36),
+    inset 0 1px 0 rgba(255, 242, 210, 0.18);
   overflow: hidden;
 }
 
@@ -133,7 +135,7 @@ const inclusions = [
   font-size: clamp(50px, 6vw, 72px);
   font-weight: 800;
   line-height: 1;
-  background: linear-gradient(115deg, #f7e5ba 0%, #d4ab5f 100%);
+  background: var(--gradient-gold-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

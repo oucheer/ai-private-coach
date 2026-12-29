@@ -78,8 +78,8 @@ const { activeId } = useActiveSection(tocIds)
 .detail-hero {
   padding: calc(var(--header-h) + 64px) 0 68px;
   background:
-    radial-gradient(860px 420px at 86% 12%, rgba(198, 161, 91, 0.13), transparent 66%),
-    linear-gradient(180deg, #0d0c0b 0%, #0a0a0b 100%);
+    radial-gradient(900px 440px at 84% 10%, rgba(207, 164, 88, 0.17), transparent 66%),
+    linear-gradient(180deg, #232125 0%, #17171a 100%);
   border-bottom: 1px solid var(--gold-line);
 }
 
@@ -129,11 +129,12 @@ const { activeId } = useActiveSection(tocIds)
 }
 
 .ghost-mark {
-  font-family: var(--font-mono);
+  font-family: var(--font-en-brand);
+  font-weight: 500;
   font-size: clamp(90px, 11vw, 150px);
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(198, 161, 91, 0.24);
+  -webkit-text-stroke: 1px rgba(229, 197, 126, 0.32);
   user-select: none;
 }
 
@@ -157,7 +158,8 @@ const { activeId } = useActiveSection(tocIds)
 }
 
 .side-card {
-  background: rgba(19, 18, 16, 0.85);
+  background: rgba(38, 35, 30, 0.86);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--gold-line);
   border-radius: 4px 16px 16px 16px;
   padding: 20px;
@@ -195,7 +197,7 @@ const { activeId } = useActiveSection(tocIds)
 }
 
 .price-card {
-  background: linear-gradient(160deg, rgba(198, 161, 91, 0.14), rgba(18, 17, 14, 0.96));
+  background: linear-gradient(160deg, rgba(207, 164, 88, 0.18), rgba(38, 33, 25, 0.96));
   border-color: var(--gold-line-strong);
 }
 
@@ -240,9 +242,10 @@ const { activeId } = useActiveSection(tocIds)
 
 /* 供插槽内子页面统一使用的局部样式（非 scoped 隔离由 :deep 控制） */
 .detail-content :deep(.panel) {
-  background: rgba(18, 17, 15, 0.9);
+  background: linear-gradient(162deg, rgba(44, 41, 35, 0.88), rgba(29, 28, 31, 0.94));
   border: 1px solid var(--gold-line);
-  border-radius: 6px 20px 20px 20px;
+  box-shadow: 0 28px 70px -42px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 238, 196, 0.09);
+  border-radius: 6px 22px 22px 22px;
   padding: 36px;
   margin-bottom: 28px;
   scroll-margin-top: 104px;

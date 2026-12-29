@@ -204,7 +204,7 @@ const currentPhase = computed(() => phases[activePhase.value])
   width: 100%;
   text-align: left;
   padding: 24px 28px;
-  background: rgba(20, 19, 16, 0.8);
+  background: rgba(42, 39, 33, 0.82);
   border: 1px solid var(--gold-line);
   border-radius: 12px;
   color: var(--text-body);
@@ -214,7 +214,7 @@ const currentPhase = computed(() => phases[activePhase.value])
 .phase-node:hover,
 .phase-node.is-active {
   border-color: var(--gold-400);
-  background: linear-gradient(120deg, rgba(198, 161, 91, 0.18), rgba(20, 18, 14, 0.95));
+  background: linear-gradient(120deg, rgba(223, 185, 110, 0.22), rgba(50, 41, 26, 0.95));
 }
 
 .phase-node strong {
@@ -364,7 +364,7 @@ const currentPhase = computed(() => phases[activePhase.value])
 
 .step-card.is-highlight {
   border-color: var(--gold-line-strong);
-  background: linear-gradient(155deg, rgba(198, 161, 91, 0.1), rgba(15, 15, 16, 0.96) 45%);
+  background: linear-gradient(155deg, rgba(207, 164, 88, 0.13), rgba(31, 29, 32, 0.96) 48%);
 }
 
 .step-rail {

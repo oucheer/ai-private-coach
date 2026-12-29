@@ -49,8 +49,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
       <a class="brand" href="index.html" aria-label="返回网站首页" @click="closeNav">
         <span class="brand-seal" aria-hidden="true">
           <svg viewBox="0 0 40 40" width="40" height="40">
-            <rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="none" stroke="#C6A15B" stroke-width="1.3" />
-            <circle cx="20" cy="20" r="3" fill="#E8CD92" />
+            <rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="none" stroke="#DFB96E" stroke-width="1.3" />
+            <circle cx="20" cy="20" r="3" fill="#F7E3B6" />
           </svg>
         </span>
         <span class="brand-text">
@@ -97,16 +97,16 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
   inset: 0 0 auto;
   z-index: 1000;
   height: var(--header-h);
-  background: rgba(10, 10, 11, 0.62);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(198, 161, 91, 0.1);
+  background: rgba(23, 23, 26, 0.7);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  border-bottom: 1px solid rgba(217, 177, 99, 0.14);
   transition: background-color 0.28s ease, border-color 0.28s ease;
 }
 
 .site-header.is-scrolled,
 .site-header.is-menu-open {
-  background: rgba(10, 10, 11, 0.94);
+  background: rgba(23, 23, 26, 0.92);
   border-bottom-color: var(--gold-line);
 }
 
@@ -137,17 +137,20 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 .brand-text small {
   display: block;
   margin-top: 3px;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.14em;
-  color: var(--gold-500);
+  font-family: var(--font-en-brand);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gold-300);
 }
 
 .site-nav {
   display: flex;
   align-items: center;
   gap: 28px;
-  font-size: 14px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  letter-spacing: 0.03em;
   color: var(--text-body);
 }
 
@@ -191,8 +194,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
   align-items: center;
   gap: 7px;
   height: 38px;
-  padding: 0 12px;
-  border-radius: 8px;
+  padding: 0 14px;
+  border-radius: 999px;
   background: transparent;
   border: 1px solid rgba(198, 161, 91, 0.2);
   color: var(--text-muted);
@@ -236,7 +239,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
     align-items: stretch;
     gap: 4px;
     padding: 18px;
-    background: rgba(16, 15, 13, 0.98);
+    background: rgba(30, 29, 32, 0.98);
     border: 1px solid var(--gold-line-strong);
     border-radius: 6px 18px 18px 18px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);

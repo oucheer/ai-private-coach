@@ -121,7 +121,7 @@ const activeSession = computed(() => ONSITE_SESSIONS.find((s) => s.id === active
 
 .visit-detail {
   padding: 26px;
-  background: rgba(10, 10, 11, 0.65);
+  background: rgba(32, 30, 28, 0.75);
   border: 1px solid rgba(198, 161, 91, 0.14);
   border-radius: 14px;
 }

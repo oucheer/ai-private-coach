@@ -1,33 +1,46 @@
 /* ==========================================================================
-   2027 专属 AI 私教课 · 黑金（Obsidian × Champagne Gold）设计系统
-   色板与动效集中管理，后续换肤或接入动画库只需调整 Token 与指令层
+   2027 专属 AI 私教课 · 曜石暗金（Lighter Obsidian × Champagne Aurum）设计系统
+   字体分工：
+   - 品牌英文标题：Playfair Display (--font-en-brand)
+   - 英文正文与导航：Satoshi (--font-sans 首选 / --font-en)
+   - 中文标题：思源宋体 Noto Serif SC Variable（--font-serif）
+   - 中文正文：思源黑体 Noto Sans SC Variable（--font-sans）
+   说明：CSS 字体族按书写系统逐字符回退，拉丁字母命中 Playfair / Satoshi，
+        汉字自动落到 Noto Serif SC / Noto Sans SC。
    ========================================================================== */
 :root {
-  --bg-void: #0a0a0b;
-  --bg-surface: #0f0f10;
-  --bg-warm: #131210;
-  --bg-elevated: #181713;
-  --bg-card: rgba(24, 23, 19, 0.72);
+  /* 提亮后的暖调炭曜石色板（非近纯黑） */
+  --bg-void: #17171a;
+  --bg-surface: #1d1c20;
+  --bg-warm: #1f1d1a;
+  --bg-elevated: #2b2823;
+  --bg-card: rgba(41, 39, 34, 0.78);
 
-  --gold-500: #c6a15b;
-  --gold-400: #d4b26e;
-  --gold-300: #e8cd92;
-  --gold-200: #f3e0b3;
-  --gold-deep: #8e6d32;
-  --gold-line: rgba(198, 161, 91, 0.2);
-  --gold-line-strong: rgba(198, 161, 91, 0.44);
-  --gold-soft: rgba(198, 161, 91, 0.08);
-  --gold-glow: rgba(198, 161, 91, 0.14);
+  /* 香槟金金属色阶 */
+  --gold-500: #cfa458;
+  --gold-400: #dfb96e;
+  --gold-300: #ecd093;
+  --gold-200: #f7e3b6;
+  --gold-100: #fcf1d7;
+  --gold-deep: #a37c38;
+  --gold-line: rgba(217, 177, 99, 0.22);
+  --gold-line-strong: rgba(229, 197, 126, 0.46);
+  --gold-soft: rgba(217, 177, 99, 0.09);
+  --gold-glow: rgba(229, 197, 126, 0.18);
+  --gradient-gold-text: linear-gradient(108deg, #fbf0d4 0%, #e8c87e 26%, #cda04c 50%, #f7e6bd 74%, #d7ae5e 100%);
+  --gradient-gold-btn: linear-gradient(115deg, #f8e8c2 0%, #deb86b 48%, #c29543 100%);
 
-  --text-main: #f2efe8;
-  --text-body: #c8c1b4;
-  --text-muted: #9d9587;
-  --text-dim: #6f685d;
-  --bronze-warn: #d8ad8c;
+  --text-main: #f5f1e8;
+  --text-body: #d1cabc;
+  --text-muted: #aca393;
+  --text-dim: #8b8375;
+  --bronze-warn: #e2bc98;
 
-  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-  --font-mono: "SFMono-Regular", "JetBrains Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-en-brand: "Playfair Display Variable", "Playfair Display", Georgia, serif;
+  --font-serif: "Playfair Display Variable", "Noto Serif SC Variable", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --font-sans: "Satoshi", "Noto Sans SC Variable", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-en: "Satoshi", sans-serif;
+  --font-mono: "Satoshi", "Noto Sans SC Variable", ui-monospace, monospace;
 
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -54,15 +67,37 @@ body {
   font-size: 16px;
   line-height: 1.8;
   color: var(--text-body);
-  background: var(--bg-void);
+  background:
+    radial-gradient(1200px 700px at 86% -4%, rgba(207, 164, 88, 0.07), transparent 62%),
+    var(--bg-void);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
+/* 细腻胶片颗粒，提升暗色金属表面的高级质感 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1990;
+  pointer-events: none;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+main {
+  animation: pageFadeIn 0.55s var(--ease-out) both;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 body::selection,
 ::selection {
-  background: rgba(198, 161, 91, 0.32);
+  background: rgba(207, 164, 88, 0.36);
   color: var(--text-main);
 }
 
@@ -96,7 +131,7 @@ h4 {
   font-weight: 600;
   line-height: 1.3;
   margin: 0;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.02em;
 }
 
 p {
@@ -121,12 +156,14 @@ p {
 }
 
 .section--surface {
-  background: var(--bg-surface);
+  background:
+    radial-gradient(900px 520px at 12% 0%, rgba(207, 164, 88, 0.06), transparent 65%),
+    var(--bg-surface);
 }
 
 .section--warm {
   background:
-    radial-gradient(900px 420px at 88% 0%, rgba(198, 161, 91, 0.07), transparent 65%),
+    radial-gradient(900px 420px at 88% 0%, rgba(207, 164, 88, 0.09), transparent 65%),
     var(--bg-warm);
 }
 
@@ -139,10 +176,11 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-family: var(--font-mono);
+  font-family: var(--font-en);
   font-size: 12px;
+  font-weight: 500;
   letter-spacing: 0.16em;
-  color: var(--gold-500);
+  color: var(--gold-400);
   margin-bottom: 22px;
 }
 
@@ -150,13 +188,13 @@ p {
   content: "";
   width: 28px;
   height: 1px;
-  background: var(--gold-500);
+  background: linear-gradient(90deg, transparent, var(--gold-300));
 }
 
 .section-title {
   font-size: clamp(28px, 3.5vw, 44px);
-  line-height: 1.3;
-  letter-spacing: 0.02em;
+  line-height: 1.34;
+  letter-spacing: 0.025em;
   margin-bottom: 18px;
 }
 
@@ -167,7 +205,7 @@ p {
   max-width: 760px;
 }
 
-/* 按钮：一个区域只保留一个主按钮 */
+/* 按钮：金属实金 / 玻璃描边胶囊 */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -177,13 +215,13 @@ p {
   padding: 12px 26px;
   font-family: var(--font-sans);
   font-size: 14.5px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   border: 1px solid transparent;
-  border-radius: 8px 20px 20px 8px;
+  border-radius: 999px;
   white-space: nowrap;
-  transition: transform 0.22s var(--ease-standard), background-color 0.22s var(--ease-standard),
-    color 0.22s var(--ease-standard), border-color 0.22s var(--ease-standard), box-shadow 0.25s ease;
+  transition: transform 0.25s var(--ease-out), background 0.25s var(--ease-standard),
+    color 0.22s var(--ease-standard), border-color 0.22s var(--ease-standard), box-shadow 0.28s ease;
 }
 
 .btn:active {
@@ -191,40 +229,50 @@ p {
 }
 
 .btn-gold {
-  background: linear-gradient(135deg, #e5c888 0%, #c69d51 100%);
-  color: #14110b;
-  box-shadow: inset 0 0 0 1px rgba(255, 240, 200, 0.55), 0 12px 32px -14px rgba(198, 161, 91, 0.55);
+  background: var(--gradient-gold-btn);
+  color: #1a1409;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 251, 236, 0.85),
+    inset 0 0 0 1px rgba(255, 240, 200, 0.4),
+    0 12px 32px -12px rgba(207, 164, 88, 0.48);
 }
 
 .btn-gold:hover {
-  background: linear-gradient(135deg, #efd69c 0%, #d3ac61 100%);
-  transform: translateY(-1px);
-  box-shadow: inset 0 0 0 1px rgba(255, 245, 215, 0.7), 0 16px 36px -14px rgba(198, 161, 91, 0.68);
+  background: linear-gradient(115deg, #fff0d0 0%, #e9c77e 48%, #cfa453 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 244, 0.95),
+    0 18px 38px -12px rgba(223, 185, 110, 0.6);
 }
 
 .btn-outline {
-  background: rgba(198, 161, 91, 0.03);
-  color: var(--gold-300);
+  background: linear-gradient(135deg, rgba(229, 197, 126, 0.07), rgba(229, 197, 126, 0.02));
+  color: var(--gold-200);
   border-color: var(--gold-line-strong);
-  border-radius: 20px 8px 8px 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 238, 196, 0.07);
 }
 
 .btn-outline:hover {
-  background: var(--gold-soft);
+  background: linear-gradient(135deg, rgba(229, 197, 126, 0.15), rgba(229, 197, 126, 0.05));
   border-color: var(--gold-400);
-  color: var(--gold-200);
+  color: var(--gold-100);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px -14px rgba(223, 185, 110, 0.42);
 }
 
 .btn-ghost {
   background: transparent;
   color: var(--text-body);
-  border-color: rgba(242, 239, 232, 0.14);
+  border-color: rgba(245, 241, 232, 0.16);
 }
 
 .btn-ghost:hover {
   color: var(--text-main);
   border-color: var(--gold-line-strong);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .btn-sm {
@@ -233,21 +281,29 @@ p {
   font-size: 13px;
 }
 
-/* 卡片与追光 */
+/* 卡片与追光：黑曜石半透玻璃 + 香槟金发丝边 + 顶面金属反光 */
 .gold-card {
   position: relative;
-  background: linear-gradient(165deg, rgba(26, 25, 21, 0.92), rgba(15, 15, 16, 0.95));
+  background: linear-gradient(162deg, rgba(48, 44, 37, 0.86), rgba(30, 29, 32, 0.94));
   border: 1px solid var(--gold-line);
-  border-radius: 6px 20px 20px 20px;
+  border-radius: 6px 22px 22px 22px;
+  box-shadow:
+    0 28px 70px -40px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 238, 196, 0.09);
   overflow: hidden;
 }
 
 .gold-card--hover {
-  transition: border-color 0.25s ease, transform 0.28s var(--ease-out);
+  transition: border-color 0.28s ease, transform 0.32s var(--ease-out), box-shadow 0.32s ease;
 }
 
 .gold-card--hover:hover {
   border-color: var(--gold-line-strong);
+  transform: translateY(-3px);
+  box-shadow:
+    0 34px 80px -38px rgba(0, 0, 0, 0.78),
+    0 0 36px -18px rgba(207, 164, 88, 0.32),
+    inset 0 1px 0 rgba(255, 240, 205, 0.14);
 }
 
 .has-spotlight::after {
@@ -257,7 +313,7 @@ p {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s ease;
-  background: radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--gold-glow), transparent 65%);
+  background: radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--gold-glow), transparent 65%);
   z-index: 0;
 }
 
@@ -275,11 +331,11 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 11px;
+  padding: 4px 12px;
   font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--gold-300);
-  background: rgba(198, 161, 91, 0.08);
+  letter-spacing: 0.05em;
+  color: var(--gold-200);
+  background: linear-gradient(120deg, rgba(217, 177, 99, 0.14), rgba(217, 177, 99, 0.06));
   border: 1px solid var(--gold-line);
   border-radius: 999px;
 }
@@ -289,12 +345,12 @@ p {
   color: var(--bronze-warn);
   font-size: 0.92em;
   font-weight: 500;
-  border-bottom: 1px dashed rgba(216, 173, 140, 0.55);
+  border-bottom: 1px dashed rgba(226, 188, 152, 0.55);
   padding-bottom: 1px;
 }
 
 .mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-en);
   font-variant-numeric: tabular-nums;
 }
 
@@ -322,7 +378,7 @@ p {
 
 /* 清单进度（子页共用） */
 .check-box {
-  background: rgba(198, 161, 91, 0.04);
+  background: rgba(44, 41, 35, 0.62);
   border: 1px solid var(--gold-line);
   border-radius: 14px;
   padding: 22px;
@@ -331,14 +387,14 @@ p {
 
 .check-bar {
   height: 4px;
-  background: rgba(198, 161, 91, 0.14);
+  background: rgba(207, 164, 88, 0.16);
   border-radius: 99px;
   overflow: hidden;
 }
 
 .check-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--gold-deep), var(--gold-300));
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-200));
   transition: transform 0.35s var(--ease-out);
   transform-origin: left center;
 }
@@ -351,9 +407,9 @@ p {
   text-align: left;
   padding: 15px 18px;
   margin-bottom: 10px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(198, 161, 91, 0.14);
-  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid rgba(217, 177, 99, 0.15);
+  border-radius: 12px;
   color: var(--text-body);
   font-size: 14.5px;
   line-height: 1.7;
@@ -365,7 +421,7 @@ p {
 }
 
 .check-item.is-done {
-  background: rgba(198, 161, 91, 0.09);
+  background: rgba(207, 164, 88, 0.11);
   border-color: var(--gold-line-strong);
   color: var(--text-main);
 }
@@ -379,7 +435,7 @@ p {
   border-radius: 5px;
   display: grid;
   place-items: center;
-  color: #14110b;
+  color: #1a1409;
 }
 
 .check-item.is-done .check-box-ui {
@@ -388,16 +444,18 @@ p {
 
 /* 手风琴 */
 details.gold-details {
-  background: rgba(20, 19, 17, 0.85);
+  background: linear-gradient(160deg, rgba(42, 39, 33, 0.84), rgba(29, 28, 31, 0.92));
   border: 1px solid var(--gold-line);
-  border-radius: 4px 14px 14px 14px;
+  border-radius: 6px 16px 16px 16px;
   margin-bottom: 12px;
   overflow: hidden;
-  transition: border-color 0.22s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 238, 196, 0.06);
+  transition: border-color 0.22s ease, box-shadow 0.25s ease;
 }
 
 details.gold-details[open] {
   border-color: var(--gold-line-strong);
+  box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 238, 196, 0.1);
 }
 
 details.gold-details summary {
@@ -423,8 +481,8 @@ details.gold-details summary::-webkit-details-marker {
 .table-scroll {
   overflow-x: auto;
   border: 1px solid var(--gold-line);
-  border-radius: 12px;
-  background: rgba(15, 15, 16, 0.8);
+  border-radius: 14px;
+  background: rgba(29, 28, 31, 0.86);
 }
 
 .gold-table {
@@ -435,7 +493,7 @@ details.gold-details summary::-webkit-details-marker {
 }
 
 .gold-table th {
-  background: rgba(198, 161, 91, 0.1);
+  background: rgba(207, 164, 88, 0.12);
   color: var(--gold-200);
   font-size: 13px;
   font-weight: 600;
@@ -449,7 +507,7 @@ details.gold-details summary::-webkit-details-marker {
   font-size: 14px;
   line-height: 1.8;
   color: var(--text-body);
-  border-bottom: 1px solid rgba(198, 161, 91, 0.11);
+  border-bottom: 1px solid rgba(217, 177, 99, 0.12);
   vertical-align: top;
 }
 
@@ -464,8 +522,8 @@ details.gold-details summary::-webkit-details-marker {
 /* 动效：指令显现与 Vue Transition */
 .motion-reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transform: translateY(26px);
+  transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out);
 }
 
 .motion-reveal.is-revealed {
@@ -475,12 +533,12 @@ details.gold-details summary::-webkit-details-marker {
 
 .fade-swap-enter-active,
 .fade-swap-leave-active {
-  transition: opacity 0.22s var(--ease-standard), transform 0.28s var(--ease-out);
+  transition: opacity 0.26s var(--ease-standard), transform 0.32s var(--ease-out);
 }
 
 .fade-swap-enter-from {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(12px);
 }
 
 .fade-swap-leave-to {
@@ -490,12 +548,12 @@ details.gold-details summary::-webkit-details-marker {
 
 .modal-fade-enter-active,
 .modal-fade-leave-active {
-  transition: opacity 0.24s ease;
+  transition: opacity 0.26s ease;
 }
 
 .modal-fade-enter-active .modal-panel,
 .modal-fade-leave-active .modal-panel {
-  transition: transform 0.3s var(--ease-out), opacity 0.24s ease;
+  transition: transform 0.34s var(--ease-out), opacity 0.26s ease;
 }
 
 .modal-fade-enter-from,
@@ -523,7 +581,7 @@ details.gold-details summary::-webkit-details-marker {
 @keyframes heroRise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -532,19 +590,19 @@ details.gold-details summary::-webkit-details-marker {
 }
 
 .hero-rise {
-  animation: heroRise 0.75s var(--ease-out) both;
+  animation: heroRise 0.85s var(--ease-out) both;
 }
 
 .hero-rise--2 {
-  animation-delay: 0.1s;
+  animation-delay: 0.12s;
 }
 
 .hero-rise--3 {
-  animation-delay: 0.2s;
+  animation-delay: 0.24s;
 }
 
 .hero-rise--4 {
-  animation-delay: 0.32s;
+  animation-delay: 0.38s;
 }
 
 /* 响应式 */
@@ -619,14 +677,21 @@ details.gold-details summary::-webkit-details-marker {
   h4,
   .section-title {
     color: #111 !important;
+    -webkit-text-fill-color: #111 !important;
   }
 
+  body::after,
+  .aurum-scene,
   .site-header,
   .no-print,
   .floating-actions,
   .mobile-cta-bar,
   .modal-backdrop {
     display: none !important;
+  }
+
+  main {
+    animation: none !important;
   }
 
   .section {
@@ -644,6 +709,7 @@ details.gold-details summary::-webkit-details-marker {
     background: #fff !important;
     border-color: #ccc !important;
     color: #222 !important;
+    box-shadow: none !important;
     break-inside: avoid;
   }
 

@@ -386,8 +386,8 @@ onBeforeUnmount(() => {
 .cc-hero {
   padding: calc(var(--header-h) + 56px) 0 54px;
   background:
-    radial-gradient(880px 420px at 82% 8%, rgba(198, 161, 91, 0.14), transparent 66%),
-    linear-gradient(180deg, #0e0d0c 0%, #0a0a0b 100%);
+    radial-gradient(920px 440px at 82% 8%, rgba(207, 164, 88, 0.18), transparent 66%),
+    linear-gradient(180deg, #232125 0%, #17171a 100%);
   border-bottom: 1px solid var(--gold-line);
 }
 
@@ -541,7 +541,7 @@ onBeforeUnmount(() => {
 .cc-slide {
   position: relative;
   padding: 0;
-  background: #0d0c0b;
+  background: #222024;
   border: 1px solid var(--gold-line);
   border-radius: 12px;
   overflow: hidden;
@@ -682,7 +682,7 @@ onBeforeUnmount(() => {
   padding: 0 0 10px;
   border-radius: 10px;
   overflow: hidden;
-  background: rgba(17, 16, 14, 0.9);
+  background: rgba(38, 35, 30, 0.92);
   border: 1px solid var(--gold-line);
   color: var(--text-muted);
   font-size: 12px;

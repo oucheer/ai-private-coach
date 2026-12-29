@@ -29,8 +29,10 @@ import { PAIN_QUESTIONS } from '../../data/home'
 
 <style scoped>
 .pain-section {
-  background: var(--bg-surface);
-  border-top: 1px solid rgba(198, 161, 91, 0.12);
+  background:
+    radial-gradient(780px 460px at 8% 18%, rgba(207, 164, 88, 0.09), transparent 66%),
+    var(--bg-surface);
+  border-top: 1px solid rgba(217, 177, 99, 0.14);
   scroll-margin-top: calc(var(--header-h) + 12px);
 }
 
@@ -75,8 +77,15 @@ import { PAIN_QUESTIONS } from '../../data/home'
 .pain-list {
   list-style: none;
   margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--gold-line);
+  padding: 10px 26px;
+  background: linear-gradient(160deg, rgba(44, 40, 34, 0.74), rgba(29, 28, 31, 0.88));
+  border: 1px solid var(--gold-line);
+  border-radius: 8px 24px 24px 24px;
+  box-shadow:
+    0 30px 80px -44px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 236, 190, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .pain-item {
@@ -84,8 +93,9 @@ import { PAIN_QUESTIONS } from '../../data/home'
   grid-template-columns: 44px minmax(0, 1fr);
   align-items: start;
   gap: 18px;
-  padding: 24px 14px;
-  border-bottom: 1px solid rgba(198, 161, 91, 0.16);
+  padding: 19px 10px;
+  border-bottom: 1px solid rgba(217, 177, 99, 0.13);
+  border-radius: 8px;
   transition: background-color 0.25s ease;
 }
 
@@ -93,10 +103,16 @@ import { PAIN_QUESTIONS } from '../../data/home'
   background: linear-gradient(90deg, rgba(198, 161, 91, 0.08), transparent 85%);
 }
 
+.pain-item:last-child {
+  border-bottom-color: transparent;
+}
+
 .pain-index {
   font-size: 13px;
-  color: var(--gold-500);
-  padding-top: 5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--gold-400);
+  padding-top: 6px;
 }
 
 .pain-text {
@@ -121,6 +137,9 @@ import { PAIN_QUESTIONS } from '../../data/home'
 }
 
 @media (max-width: 560px) {
+  .pain-list {
+    padding: 6px 12px;
+  }
   .pain-item {
     grid-template-columns: 32px minmax(0, 1fr);
     gap: 10px;

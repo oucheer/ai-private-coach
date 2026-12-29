@@ -65,7 +65,7 @@ function toTop() {
   height: 46px;
   border-radius: 50%;
   border: 1px solid var(--gold-line);
-  background: rgba(16, 15, 13, 0.92);
+  background: rgba(40, 37, 32, 0.94);
   color: var(--gold-300);
   display: grid;
   place-items: center;
@@ -100,7 +100,7 @@ function toTop() {
     justify-content: space-between;
     gap: 12px;
     padding: 8px 10px 8px 18px;
-    background: rgba(14, 14, 15, 0.96);
+    background: rgba(32, 30, 28, 0.96);
     backdrop-filter: blur(16px);
     border: 1px solid var(--gold-line-strong);
     border-radius: 999px;

@@ -44,7 +44,7 @@ function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
         </div>
         <div class="m-divider" aria-hidden="true">
           <svg width="44" height="44" viewBox="0 0 44 44">
-            <rect x="11" y="11" width="22" height="22" transform="rotate(45 22 22)" fill="#131210" stroke="#C6A15B" stroke-width="1.2" />
+            <rect x="11" y="11" width="22" height="22" transform="rotate(45 22 22)" fill="#26231f" stroke="#DFB96E" stroke-width="1.2" />
             <circle cx="22" cy="22" r="3" fill="#E8CD92" />
           </svg>
         </div>
@@ -60,7 +60,9 @@ function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
 
 <style scoped>
 .scenario-section {
-  background: var(--bg-warm);
+  background:
+    radial-gradient(860px 480px at 90% 12%, rgba(207, 164, 88, 0.08), transparent 66%),
+    var(--bg-warm);
   border-top: 1px solid rgba(198, 161, 91, 0.12);
   scroll-margin-top: calc(var(--header-h) + 12px);
 }
@@ -82,15 +84,17 @@ function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
   gap: 20px;
   width: 100%;
   padding: 24px 30px;
-  background: rgba(18, 17, 15, 0.78);
-  border: 1px solid rgba(198, 161, 91, 0.16);
-  border-radius: 4px 16px 16px 16px;
+  background: linear-gradient(120deg, rgba(44, 41, 35, 0.84), rgba(31, 30, 33, 0.88));
+  border: 1px solid rgba(217, 177, 99, 0.18);
+  border-radius: 6px 18px 18px 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 238, 196, 0.06);
   color: var(--text-body);
-  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-out);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-out), box-shadow 0.25s ease;
 }
 
 .sc-row:hover {
-  background: linear-gradient(120deg, rgba(198, 161, 91, 0.2), rgba(20, 18, 14, 0.96));
+  background: linear-gradient(120deg, rgba(217, 177, 99, 0.2), rgba(48, 40, 27, 0.94));
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.65), 0 0 28px -14px rgba(223, 185, 110, 0.3);
   border-color: var(--gold-400);
   transform: translateX(4px);
 }

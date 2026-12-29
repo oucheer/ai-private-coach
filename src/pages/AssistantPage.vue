@@ -117,7 +117,7 @@ const current = computed(() => ASSISTANT_PROTOTYPES.find((p) => p.id === activeI
 
 .proto-panel {
   padding: 24px;
-  background: rgba(10, 10, 11, 0.65);
+  background: rgba(32, 30, 28, 0.75);
   border: 1px solid rgba(198, 161, 91, 0.14);
   border-radius: 14px;
 }

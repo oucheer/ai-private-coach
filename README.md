@@ -1,6 +1,6 @@
 # 企业家专属 AI 私人教练 · 官方网站（Vue 3 + TypeScript 重构版）
 
-面向企业家、创业者与管理者的「2027 专属 AI 私教课」官网。依据《第一层 主题.docx》的品牌叙事层级重构信息架构，采用**玄黑 × 香槟金**视觉体系。
+面向企业家、创业者与管理者的「2027 专属 AI 私教课」官网。依据《第一层 主题.docx》的品牌叙事层级重构信息架构，采用**暖炭曜石 × 香槟金（Lighter Obsidian × Champagne Aurum）暗黑奢华视觉体系**，搭配 Three.js 3D 金属与粒子光效。
 
 - **在线预览（GitHub Pages）**：https://oucheer.github.io/ai-private-coach/ （推送至 `main` 分支后由 GitHub Actions 自动构建部署）
 - **静态构建包下载（Release）**：https://github.com/oucheer/ai-private-coach/releases
@@ -10,6 +10,8 @@
 - **Vue 3.5**（Composition API + `<script setup lang="ts">`）
 - **TypeScript 5.8** + **vue-tsc**（构建前强制类型检查）
 - **Vite 6** 多页应用（MPA）：12 个 HTML 入口（首页 + 7 个服务详情页 + 协同场景详细运行页 `scenario.html?id=...` + 完整界面展示页 `interfaces.html` + 课程轮播页 `course-carousel.html` + 常见疑问页 `faq.html`），各页面代码按需分包
+- **Three.js（WebGL）**：首屏香槟金金属纽结雕塑、三层轨道金环与 6 颗卫星球、粒子星云、体积辉光与鼠标/滚动视差（按需异步分包加载、异步并行编译着色器、离屏暂停渲染）
+- **本地字体打包**（不依赖境外 CDN）：Playfair Display Variable（品牌英文标题）、Satoshi（英文正文与导航，本地 woff2）、Noto Serif SC Variable 思源宋体（中文标题）、Noto Sans SC Variable 思源黑体（中文正文）
 - **server.js**：零第三方依赖的 Node 静态服务器，用于生产托管 `dist/` 产物
 
 ## 2. 环境要求与快速启动
@@ -70,9 +72,10 @@ npm start
 │   ├── directives/motion.ts     v-reveal 滚动显现、v-spotlight 金色追光（直写 CSS 变量）
 │   ├── components/
 │   │   ├── home/                首页六大内容模块组件
-│   │   ├── AppHeader.vue / DetailShell.vue / GoldIcon.vue ...
+│   │   ├── AppHeader.vue / DetailShell.vue / AurumHeroScene.vue / GoldIcon.vue ...
 │   ├── pages/                   12 个页面级 SFC（含场景详情、完整界面展示、课程轮播、常见疑问独立页）
-│   └── styles/main.css          黑金 Design Tokens、公共组件、Transition 过渡与打印样式
+│   ├── assets/fonts/            Satoshi 本地 woff2（400/500/700）
+│   └── styles/                  fonts.css 字体声明 + main.css 暗黑奢华 Design Tokens、材质卡片与动效
 ├── server.js                    零依赖 Node 静态服务器（托管 dist/）
 └── vite.config.ts               MPA 多入口与相对 base 配置（支持子目录部署）
 ```
@@ -80,7 +83,8 @@ npm start
 动效扩展建议：
 
 - 面板切换统一使用 `<Transition name="fade-swap" mode="out-in">`；列表筛选用 `<TransitionGroup name="list-fade">`；弹窗使用 `<Teleport>` + `modal-fade`。
-- 全局缓动与时长集中在 `:root` 的 `--ease-*` 与 CSS 变量；全站遵循 `prefers-reduced-motion` 降级，并在打印时自动转白底黑字、展开折叠面板。
+- 全局缓动与时长集中在 `:root` 的 `--ease-*` 与 CSS 变量；全站遵循 `prefers-reduced-motion` 降级（3D 场景仅渲染静态帧），并在打印时自动转白底黑字、隐藏 WebGL 层并展开折叠面板。
+- 首屏 `AurumHeroScene.vue` 在滚出视口或页面切至后台时自动暂停渲染循环，通过 `IntersectionObserver` 与 `visibilitychange` 双重节能；不支持 WebGL 时自动回退为纯 CSS 香槟金渐变背景。
 
 ## 6. 部署说明
 

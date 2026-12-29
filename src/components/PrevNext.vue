@@ -28,7 +28,7 @@ defineProps<{
 
 .pn-link {
   padding: 22px 24px;
-  background: rgba(19, 18, 16, 0.85);
+  background: rgba(40, 37, 32, 0.86);
   border: 1px solid var(--gold-line);
   border-radius: 12px;
   transition: border-color 0.2s, background-color 0.2s;

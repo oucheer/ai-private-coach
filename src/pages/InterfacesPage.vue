@@ -255,8 +255,8 @@ onBeforeUnmount(() => {
 .iface-hero {
   padding: calc(var(--header-h) + 56px) 0 54px;
   background:
-    radial-gradient(880px 420px at 82% 8%, rgba(198, 161, 91, 0.14), transparent 66%),
-    linear-gradient(180deg, #0e0d0c 0%, #0a0a0b 100%);
+    radial-gradient(920px 440px at 82% 8%, rgba(207, 164, 88, 0.18), transparent 66%),
+    linear-gradient(180deg, #232125 0%, #17171a 100%);
   border-bottom: 1px solid var(--gold-line);
 }
 
@@ -424,7 +424,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--gold-line-strong);
   border-radius: 10px;
   overflow: hidden;
-  background: #0a0a0b;
+  background: #1b1a1d;
 }
 
 .viewer-full-img {
