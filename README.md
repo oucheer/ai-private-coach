@@ -1,105 +1,86 @@
-# 企业家专属 AI 私人教练 · 官方网站
+# 企业家专属 AI 私人教练 · 官方网站（Vue 3 + TypeScript 重构版）
 
-面向企业家的「AI 私人教练」课程销售与介绍网站。纯 HTML + CSS + JavaScript 静态页面，配套零第三方依赖的 Node.js 静态服务器，支持 `npm run dev` 一键启动。
+面向企业家、创业者与管理者的「2027 专属 AI 私教课」官网。依据《第一层 主题.docx》的品牌叙事层级重构信息架构，采用**玄黑 × 香槟金**视觉体系。
 
-## 1. 环境要求
+## 1. 技术栈与架构
 
-- **Node.js >= 14**（推荐 18 或 20 LTS）
-- 无需执行 `npm install`：`server.js` 仅使用 Node 内置模块，无外部依赖，内网或断网环境也可直接运行。
+- **Vue 3.5**（Composition API + `<script setup lang="ts">`）
+- **TypeScript 5.8** + **vue-tsc**（构建前强制类型检查）
+- **Vite 6** 多页应用（MPA）：9 个 HTML 入口（首页 + 7 个服务详情页 + 协同场景详细运行页 `scenario.html?id=...`），各页面代码按需分包
+- **server.js**：零第三方依赖的 Node 静态服务器，用于生产托管 `dist/` 产物
 
-## 2. 快速启动
+## 2. 环境要求与快速启动
+
+- **Node.js >= 18**（推荐 Node 20 或 22 LTS）
 
 ```bash
-# 开发/预览启动（推荐）
+# 首次安装依赖
+npm install
+
+# 开发调试（Vite 开发服务器，支持热更新，默认 http://localhost:3000）
 npm run dev
 
-# 生产启动（与 npm run dev 等价）
+# 生产构建（先执行 vue-tsc 类型检查，再输出到 dist/）
+npm run build
+
+# 生产启动（零依赖 Node 服务，托管 dist/，默认 http://localhost:3000）
 npm start
 ```
 
-- 默认监听地址：`0.0.0.0`
-- 默认端口：`3000`
-- 本地访问：`http://localhost:3000`
+自定义端口：
 
-### 自定义端口
+- macOS / Linux：`PORT=8080 npm run dev` 或 `PORT=8080 npm start`
+- Windows PowerShell：`$env:PORT=8080; npm run dev` 或 `$env:PORT=8080; npm start`
 
-| 系统 / Shell | 命令 |
-| --- | --- |
-| Linux / macOS | `PORT=8080 npm run dev` |
-| Windows PowerShell | `$env:PORT=8080; npm run dev` |
-| Windows CMD | `set PORT=8080 && npm run dev` |
+> 注意：重构后页面由 Vue 渲染，需通过 HTTP 服务访问，不支持直接双击 HTML（`file://`）打开。执行 `npm start` 前请先运行 `npm run build` 生成 `dist/`。
 
-> 说明：本项目为纯静态站点，不需要打包编译；`npm run build` 仅输出提示信息。所有页面链接均为相对路径，支持部署在根目录或子目录下。
+## 3. 首页信息层级（按 Word 文档顺序）
 
-## 3. 部署到服务器
+| 顺序 | 锚点 ID | 对应文档层级 | 核心内容 |
+| --- | --- | --- | --- |
+| 1 | `#top` | 导航：品牌主题 | 「商务人士身边的专属一对一AI私教」、两行 slogan、导师公式与价格提示（主 CTA 已移除） |
+| 2 | `#questions` | 导航：痛点共鸣 | 目标人群、2027 年的 9 个经营困惑列表（员工协同芯片已移除），下方融合「常见疑问」8 条 FAQ 折叠面板 |
+| 3 | `#ai-team` | 导航：问题解决 | 「不慌……」标题文案后紧跟「您的私人 AI 团队席位图」+ 6 张同款席位式角色卡（名称带 AI、无 001 编号）+ 角色详情联动 |
+| 4 | `#scenarios` | 导航：应用场景 | 6 个完整 Word 场景标题整行单列显示，点击跳转到独立详情页 `scenario.html?id=<场景id>` 查看详细运行；下方保留协同宣言与案例演示入口 |
+| 5 | `#method` | 导航：怎么实现 | 「实现这一切，只需 1 个月」（5-1 时间标签及 DAY/WEEK 标签已移除，5 个阶段改为一行一张卡片）→ 5-2 团队（欧工、Jerry、YOYO）→ 课程介绍（5-3 标签已移除，Step 1–7） |
+| 6 | `#pricing` | 导航：价格方案 | 标准价 ¥12,800/人 vs 首期创始价 ¥9,800/人、「查看部分案例演示」弹窗（案例内容待后续提供；FAQ 已合并进 `#questions`） |
 
-### 方式一：通过 Git 拉取
+## 4. 保留的核心信息与参数对齐说明
 
-仓库为私有仓库时，请先配置服务器的 Git 访问凭证（或 Personal Access Token）：
+- **服务子页面保留并重构（7 个）**：`/interview.html`（18 问访谈库、准备清单）、`/onsite.html`（4 次教学与 120 分钟节奏）、`/online.html`（4 类卡点）、`/qa.html`（陪跑边界与参数）、`/scenarios.html`（12 个可筛选候选场景 + 2 个解剖示例）、`/assistant.html`（3 类助手原型）、`/deliverables.html`（复盘维度与验收自测）。
+- **已按需求移除的旧内容**：页脚栏（含服务说明与旧导航）、六大能力模块页及入口、首页六个经营维度价值桥、课堂节奏折叠条、场景筛选横条、额外常规/企业价格档、首屏限量招募徽章与「认识六位 AI 员工」按钮及底部四格指标，以及各层「第几层 · …」角标。
+- **与旧网页冲突的口径以 Word 文档为准**：
+  - 深度需求访谈：20 分钟 → **60–120 分钟**。
+  - 课后陪伴：180 天答疑 → **90 天陪跑服务**（含前 30 天集中服务期）。
+  - 价格：标准价 **¥12,800/人**、首期创始客户计划 **¥9,800/人**。
+- **场景数量的衔接**：Word 强调先筛 1–2 个优先场景，旧站为 3–5 个场景；现统一表述为「先共同筛选 1–2 个核心突破场景，逐步扩展至 3–5 个可复用场景池」。
+- **占位项**：文档中的 `XX` 品牌占位已自然化为「我们将带您……」；二维码、联系人、电话、签约主体等未提供信息继续以【待确认】展示，未做虚构。
 
-```bash
-git clone https://github.com/oucheer/ai-private-coach.git
-cd ai-private-coach
-npm run dev
-```
-
-### 方式二：上传压缩包（无需在服务器配置 Git 凭证）
-
-将项目全部 Web 文件（HTML、`assets/`、`server.js`、`package.json` 等）上传到服务器目录并解压，进入该目录执行 `npm run dev`。
-
-### 后台持续运行
-
-```bash
-# 简易后台运行
-PORT=3000 nohup npm run dev > app.log 2>&1 &
-
-# 或使用 PM2 守护进程（推荐长期运行）
-npm install -g pm2
-pm2 start server.js --name ai-private-coach
-pm2 save
-```
-
-### 让别人通过链接访问
-
-1. **放行端口**：在云服务器控制台安全组与系统防火墙中放行运行端口（默认 `3000`）。
-2. **直接分享**：访问 `http://<服务器公网IP>:3000`，子页面（如 `/interview.html`、`/onsite.html`）均可正常跳转；也支持无后缀路径（如 `/interview`）。
-3. **绑定域名（可选）**：如需使用 `http://域名` 不带端口号访问，可在服务器安装 Nginx 做反向代理：
-   ```nginx
-   server {
-       listen 80;
-       server_name 你的域名;
-
-       location / {
-           proxy_pass http://127.0.0.1:3000;
-           proxy_set_header Host $host;
-           proxy_set_header X-Real-IP $remote_addr;
-       }
-   }
-   ```
-   在中国大陆服务器绑定域名对外提供网站访问，需先完成 ICP 备案。
-
-## 4. 页面结构
-
-| 文件 | 说明 |
-| --- | --- |
-| `index.html` | 首页：Hero 首屏 + 一行一条目可跳转的服务交付清单、核心价值、六大模块、定价方案、FAQ |
-| `curriculum.html` | 六大课程模块详情（支持 `#m1`—`#m6` 选项卡直达） |
-| `interview.html` | 01 前期深度访谈（20 分钟访谈说明、参考问题库、访谈准备清单） |
-| `onsite.html` | 02 上门一对一教学（4 次教学主线切换、课堂节奏、现场准备） |
-| `online.html` | 03 线上专项辅导（4 类典型卡点切换、辅导结构、会前准备） |
-| `qa.html` | 04 日常答疑陪伴（180 天答疑边界与量化服务参数） |
-| `scenarios.html` | 05 个性化应用场景（筛选标准与候选场景分类浏览） |
-| `assistant.html` | 06 个人 AI 助手（助手构成要素、典型原型与搭建流程） |
-| `deliverables.html` | 07 完整交付闭环（方案、复盘与验收自测清单） |
-
-## 5. 目录文件
+## 5. 目录结构与动效扩展
 
 ```text
-├── index.html / 各子页面.html   9 个页面文件
-├── assets/
-│   ├── style.css                全站视觉样式、响应式（手机表格卡片化）与打印样式
-│   └── app.js                   全站交互脚本（选项卡、筛选、清单进度、动效）
-├── package.json                 npm run dev / start 脚本定义
-├── server.js                    零依赖 Node 静态服务器
-└── README.md                    项目说明与部署文档
+├── index.html / scenario.html / *.html   9 个 Vite MPA HTML 入口（body[data-page] 指定页面）
+├── src/
+│   ├── main.ts                  按页面键动态加载对应 SFC（自动分包）并注册全局指令
+│   ├── data/                    结构化内容（home.ts 对应 Word，library.ts 为子页详库）
+│   ├── composables/             可复用组合式函数：滚动进度、导航高亮、清单勾选、剪贴板
+│   ├── directives/motion.ts     v-reveal 滚动显现、v-spotlight 金色追光（直写 CSS 变量）
+│   ├── components/
+│   │   ├── home/                首页六大内容模块组件
+│   │   ├── AppHeader.vue / DetailShell.vue / CaseDemoModal.vue ...
+│   ├── pages/                   9 个页面级 SFC（含 ScenarioDetailPage.vue 场景详细运行页）
+│   └── styles/main.css          黑金 Design Tokens、公共组件、Transition 过渡与打印样式
+├── server.js                    零依赖 Node 静态服务器（托管 dist/）
+└── vite.config.ts               MPA 多入口与相对 base 配置（支持子目录部署）
 ```
+
+动效扩展建议：
+
+- 面板切换统一使用 `<Transition name="fade-swap" mode="out-in">`；列表筛选用 `<TransitionGroup name="list-fade">`；弹窗使用 `<Teleport>` + `modal-fade`。
+- 全局缓动与时长集中在 `:root` 的 `--ease-*` 与 CSS 变量；全站遵循 `prefers-reduced-motion` 降级，并在打印时自动转白底黑字、展开折叠面板。
+
+## 6. 部署说明
+
+1. 本地或 CI 执行 `npm ci && npm run build`，将 `dist/` 整个目录上传到服务器或静态托管平台。
+2. 若使用 Node 托管，将 `server.js`、`package.json` 与 `dist/` 放在同一目录，执行 `npm start`（或使用 PM2：`pm2 start server.js --name ai-private-coach`）。
+3. 无后缀路径（如 `/interview`、`/onsite`）在 `server.js` 中已支持自动映射到对应 `.html`。若部署在子目录下，`vite.config.ts` 的 `base: './'` 会生成相对资源路径，请勿使用带前导斜杠的手写资源引用。

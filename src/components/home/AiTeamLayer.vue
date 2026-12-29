@@ -1,0 +1,371 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { AI_ROLES } from '../../data/home'
+import GoldIcon from '../GoldIcon.vue'
+
+const activeRole = defineModel<string>('activeRole', { required: true })
+const currentRole = computed(() => AI_ROLES.find((r) => r.id === activeRole.value) || AI_ROLES[0])
+
+// 以 400×400 坐标系计算六个席位坐标，保证连线与席位严格对齐
+const seats = computed(() =>
+  AI_ROLES.map((role, index) => {
+    const angle = (Math.PI * 2 * index) / AI_ROLES.length - Math.PI / 2
+    const x = 200 + 146 * Math.cos(angle)
+    const y = 200 + 146 * Math.sin(angle)
+    return { role, x, y, left: `${(x / 400) * 100}%`, top: `${(y / 400) * 100}%` }
+  }),
+)
+</script>
+
+<template>
+  <section id="ai-team" class="section team-section">
+    <div class="container">
+      <div class="team-head">
+        <h2 class="section-title">不慌，我们将带您从「AI 对话框的使用者」，<br />转变为「AI 员工的管理者」。</h2>
+        <p class="section-lead">我们将根据您的行业、业务和个人工作习惯，通过一对一的指导，帮您搭建一支各司其职、协同工作、随时可以调用的 AI 团队。</p>
+      </div>
+
+      <div class="orbit-shell" v-reveal>
+        <div class="orbit-head">
+          <span>您的私人 AI 团队席位图</span>
+          <span class="mono orbit-status">6 SEATS · READY</span>
+        </div>
+
+        <div class="orbit-stage">
+          <svg class="orbit-svg" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="146" fill="none" stroke="rgba(198,161,91,0.22)" stroke-width="0.8" />
+            <circle cx="200" cy="200" r="112" fill="none" stroke="rgba(198,161,91,0.12)" stroke-width="0.8" stroke-dasharray="3 5" />
+            <circle class="pulse-ring" cx="200" cy="200" r="56" fill="none" stroke="rgba(198,161,91,0.35)" stroke-width="0.8" />
+            <template v-for="seat in seats" :key="seat.role.id">
+              <line
+                x1="200"
+                y1="200"
+                :x2="seat.x"
+                :y2="seat.y"
+                :stroke="activeRole === seat.role.id ? '#E8CD92' : 'rgba(198,161,91,0.18)'"
+                :stroke-width="activeRole === seat.role.id ? '1.4' : '0.8'"
+              />
+              <circle :cx="seat.x" :cy="seat.y" r="2.4" :fill="activeRole === seat.role.id ? '#E8CD92' : '#8E6D32'" />
+            </template>
+          </svg>
+
+          <div class="orbit-center">
+            <span class="center-kicker">决策者</span>
+            <strong>您</strong>
+            <span class="center-sub">目标 · 判断 · 拍板</span>
+          </div>
+
+          <button
+            v-for="seat in seats"
+            :key="seat.role.id"
+            type="button"
+            class="orbit-seat"
+            :class="{ 'is-active': activeRole === seat.role.id }"
+            :style="{ left: seat.left, top: seat.top }"
+            :aria-pressed="activeRole === seat.role.id"
+            @click="activeRole = seat.role.id"
+            @mouseenter="activeRole = seat.role.id"
+          >
+            <span class="seat-name">{{ seat.role.shortName }}</span>
+          </button>
+        </div>
+
+        <div class="seat-pad" aria-label="选择 AI 员工查看详情">
+          <button
+            v-for="role in AI_ROLES"
+            :key="role.id"
+            type="button"
+            class="seat-card"
+            :class="{ 'is-active': activeRole === role.id }"
+            :aria-pressed="activeRole === role.id"
+            @click="activeRole = role.id"
+          >
+            <span class="sc-top">
+              <span class="sc-icon"><GoldIcon :name="role.icon" :size="17" /></span>
+            </span>
+            <span class="sc-name">{{ role.shortName }}</span>
+          </button>
+        </div>
+
+        <div class="orbit-detail" aria-live="polite">
+          <Transition name="fade-swap" mode="out-in">
+            <div :key="currentRole.id" class="detail-inner">
+              <div class="od-top">
+                <b>{{ currentRole.name }}</b>
+                <span class="mono">{{ currentRole.enTag }}｜{{ currentRole.capability }}</span>
+              </div>
+              <p>{{ currentRole.description }}</p>
+              <div class="od-focus">{{ currentRole.focus }}</div>
+            </div>
+          </Transition>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.team-section {
+  background: var(--bg-void);
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+
+.team-head {
+  max-width: 920px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.team-head .section-lead {
+  margin: 0 auto;
+}
+
+.orbit-shell {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  background: linear-gradient(165deg, rgba(24, 22, 18, 0.88), rgba(11, 11, 12, 0.96));
+  border: 1px solid var(--gold-line-strong);
+  border-radius: 8px 32px 32px 32px;
+  padding: 26px 32px 30px;
+  box-shadow: 0 36px 90px -40px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(232, 205, 146, 0.08);
+}
+
+.orbit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--gold-200);
+  letter-spacing: 0.06em;
+}
+
+.orbit-status {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.orbit-stage {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  aspect-ratio: 1;
+  margin: 14px auto 20px;
+}
+
+.orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pulse-ring {
+  animation: ringBreath 4.5s ease-in-out infinite;
+  transform-origin: 200px 200px;
+}
+
+@keyframes ringBreath {
+  0%, 100% { transform: scale(1); opacity: 0.45; }
+  50% { transform: scale(1.08); opacity: 0.12; }
+}
+
+.orbit-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2c2518, #12100c 72%);
+  border: 1px solid var(--gold-line-strong);
+  box-shadow: 0 0 40px rgba(198, 161, 91, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.orbit-center strong {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  color: var(--gold-200);
+  line-height: 1.05;
+}
+
+.center-kicker,
+.center-sub {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.orbit-seat {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 122px;
+  padding: 9px 12px;
+  background: rgba(17, 16, 14, 0.96);
+  border: 1px solid rgba(198, 161, 91, 0.24);
+  border-radius: 6px 14px 14px 14px;
+  color: var(--text-body);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: transform 0.22s var(--ease-standard), background-color 0.2s, border-color 0.2s, color 0.2s;
+  z-index: 2;
+}
+
+.orbit-seat:hover,
+.orbit-seat.is-active {
+  background: linear-gradient(150deg, rgba(198, 161, 91, 0.24), rgba(24, 21, 15, 0.98));
+  border-color: var(--gold-400);
+  color: var(--text-main);
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.seat-name {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+/* 与席位图席位同款的可选角色卡 */
+.seat-pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.seat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px 16px;
+  background: rgba(17, 16, 14, 0.92);
+  border: 1px solid rgba(198, 161, 91, 0.24);
+  border-radius: 6px 16px 16px 16px;
+  color: var(--text-body);
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.seat-card:hover {
+  border-color: var(--gold-line-strong);
+  transform: translateY(-2px);
+}
+
+.seat-card.is-active {
+  background: linear-gradient(150deg, rgba(198, 161, 91, 0.24), rgba(24, 21, 15, 0.98));
+  border-color: var(--gold-400);
+  color: var(--text-main);
+  box-shadow: 0 12px 28px -18px rgba(198, 161, 91, 0.35);
+}
+
+.sc-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sc-icon {
+  color: var(--gold-400);
+  display: inline-flex;
+}
+
+.sc-name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--text-main);
+}
+
+.orbit-detail {
+  min-height: 150px;
+  padding: 20px 22px;
+  background: rgba(198, 161, 91, 0.05);
+  border: 1px solid rgba(198, 161, 91, 0.16);
+  border-radius: 12px;
+}
+
+.od-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.od-top b {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--gold-200);
+}
+
+.od-top span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.orbit-detail p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-body);
+}
+
+.od-focus {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(198, 161, 91, 0.12);
+  font-size: 12px;
+  color: var(--gold-300);
+}
+
+@media (max-width: 640px) {
+  .team-head {
+    text-align: left;
+    margin-bottom: 32px;
+  }
+  .orbit-shell {
+    padding: 18px 14px 20px;
+  }
+  .orbit-stage {
+    margin: 10px auto 16px;
+  }
+  .orbit-seat {
+    min-width: 88px;
+    padding: 6px 6px;
+  }
+  .seat-name {
+    font-size: 11px;
+  }
+  .orbit-center {
+    width: 84px;
+    height: 84px;
+  }
+  .orbit-center strong {
+    font-size: 27px;
+  }
+  .center-sub {
+    font-size: 8.5px;
+  }
+  .seat-pad {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .sc-name {
+    font-size: 14.5px;
+  }
+  .orbit-detail {
+    min-height: 0;
+    padding: 16px;
+  }
+}
+</style>

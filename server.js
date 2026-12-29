@@ -1,8 +1,14 @@
+/**
+ * 零第三方依赖的生产静态服务器
+ * 默认提供 npm run build 生成的 dist/ 目录（支持无后缀路径与子目录部署）
+ */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname;
+const DIST_DIR = path.join(ROOT, 'dist');
+const SERVE_ROOT = fs.existsSync(DIST_DIR) ? DIST_DIR : ROOT;
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 
@@ -25,7 +31,7 @@ const MIME_TYPES = {
   '.woff2': 'font/woff2'
 };
 
-function safeResolve(urlPath) {
+function safeResolve(urlPath, root) {
   let decoded;
   try {
     decoded = decodeURIComponent(urlPath);
@@ -33,10 +39,8 @@ function safeResolve(urlPath) {
     return null;
   }
   const clean = path.normalize(decoded).replace(/^([/\\])+/, '');
-  const full = path.resolve(ROOT, clean);
-  if (full !== ROOT && !full.startsWith(ROOT + path.sep)) {
-    return null;
-  }
+  const full = path.resolve(root, clean);
+  if (full !== root && !full.startsWith(root + path.sep)) return null;
   return full;
 }
 
@@ -47,11 +51,10 @@ function findFile(urlPath) {
     candidates.push(rel + '.html');
   }
   for (const c of candidates) {
-    const p = safeResolve(c);
+    const p = safeResolve(c, SERVE_ROOT);
     if (!p) continue;
     try {
-      const stat = fs.statSync(p);
-      if (stat.isFile()) return p;
+      if (fs.statSync(p).isFile()) return p;
     } catch (e) {}
   }
   return null;
@@ -73,17 +76,26 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (SERVE_ROOT === ROOT && pathname !== '/server.js') {
+    res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' });
+    const msg = '尚未生成构建产物。请先执行 npm install && npm run build，再运行 npm start；开发调试请使用 npm run dev。';
+    res.end(req.method === 'HEAD' ? undefined : msg);
+    return;
+  }
+
   const filePath = findFile(pathname);
   if (!filePath) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    if (req.method !== 'HEAD') res.end('404 Not Found');
-    else res.end();
+    res.end(req.method === 'HEAD' ? undefined : '404 Not Found');
     return;
   }
 
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-  const cacheControl = ext === '.html' ? 'no-cache' : 'public, max-age=3600';
+  const isHashedAsset = filePath.includes(path.sep + 'assets' + path.sep) && /\.[a-f0-9]{8}\./i.test(path.basename(filePath));
+  const cacheControl = ext === '.html'
+    ? 'no-cache'
+    : isHashedAsset ? 'public, max-age=31536000, immutable' : 'public, max-age=3600';
 
   res.writeHead(200, {
     'Content-Type': contentType,
@@ -105,7 +117,7 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log('企业家专属 AI 私人教练网站已启动：');
+  console.log('企业家专属 AI 私人教练网站已启动（目录：' + path.relative(ROOT, SERVE_ROOT) + '）：');
   console.log('  本机访问：http://localhost:' + PORT);
   console.log('  监听地址：' + HOST + ':' + PORT);
 });

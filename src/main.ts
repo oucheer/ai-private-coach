@@ -1,0 +1,64 @@
+import { createApp, nextTick, type Component } from 'vue'
+import './styles/main.css'
+import { vReveal, vSpotlight } from './directives/motion'
+import type { PageKey } from './types'
+
+const pageLoaders: Record<PageKey, () => Promise<{ default: Component }>> = {
+  home: () => import('./pages/HomePage.vue'),
+  interview: () => import('./pages/InterviewPage.vue'),
+  onsite: () => import('./pages/OnsitePage.vue'),
+  online: () => import('./pages/OnlinePage.vue'),
+  qa: () => import('./pages/QaPage.vue'),
+  scenarios: () => import('./pages/ScenariosPage.vue'),
+  scenario: () => import('./pages/ScenarioDetailPage.vue'),
+  assistant: () => import('./pages/AssistantPage.vue'),
+  deliverables: () => import('./pages/DeliverablesPage.vue'),
+}
+
+async function bootstrap() {
+  const raw = document.body.dataset.page as PageKey | undefined
+  const key: PageKey = raw && Object.prototype.hasOwnProperty.call(pageLoaders, raw) ? raw : 'home'
+  const { default: PageComponent } = await pageLoaders[key]()
+  const app = createApp(PageComponent)
+  app.directive('reveal', vReveal)
+  app.directive('spotlight', vSpotlight)
+  app.mount('#app')
+  await nextTick()
+
+  // 动态挂载完成后补一次哈希锚点定位（跨页面跳转 index.html#xxx 时原生滚动会早于渲染执行）
+  if (window.location.hash) {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    const target = document.getElementById(id)
+    if (target) {
+      const html = document.documentElement
+      const prevBehavior = html.style.scrollBehavior
+      html.style.scrollBehavior = 'auto'
+      const headerOffset = 96
+      const top = target.getBoundingClientRect().top + window.scrollY - headerOffset
+      window.scrollTo(0, top)
+      requestAnimationFrame(() => {
+        html.style.scrollBehavior = prevBehavior
+      })
+    }
+  }
+}
+
+bootstrap().catch((error) => {
+  console.error('页面初始化失败：', error)
+})
+
+// 打印 / 导出 PDF 时自动展开所有折叠面板，结束后恢复原状态
+let printOpenStates: boolean[] = []
+window.addEventListener('beforeprint', () => {
+  const details = Array.from(document.querySelectorAll('details'))
+  printOpenStates = details.map((d) => d.open)
+  details.forEach((d) => {
+    d.open = true
+  })
+})
+window.addEventListener('afterprint', () => {
+  const details = Array.from(document.querySelectorAll('details'))
+  details.forEach((d, index) => {
+    if (typeof printOpenStates[index] === 'boolean') d.open = printOpenStates[index]
+  })
+})

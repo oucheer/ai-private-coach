@@ -1,16 +1,27 @@
 {
   "name": "ai-private-coach",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "企业家专属 AI 私人教练 · 多页面静态营销网站",
+  "description": "2027 专属 AI 私教课 · 企业家身边的专属一对一 AI 私教（Vue 3 + TypeScript + Vite 多页应用）",
   "main": "server.js",
   "scripts": {
-    "dev": "node server.js",
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
     "start": "node server.js",
-    "build": "node -e \"console.log('纯静态站点无需打包构建，直接运行 npm start 即可启动服务。')\""
+    "preview": "node server.js"
   },
   "engines": {
-    "node": ">=14"
+    "node": ">=18"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "vue-tsc": "^2.2.10"
   },
   "license": "UNLICENSED"
 }
