@@ -1,12 +1,10 @@
 /* ==========================================================================
    2027 专属 AI 私教课 · 曜石暗金（Lighter Obsidian × Champagne Aurum）设计系统
-   字体分工：
-   - 品牌英文标题：Playfair Display (--font-en-brand)
-   - 英文正文与导航：Satoshi (--font-sans 首选 / --font-en)
-   - 中文标题：思源宋体 Noto Serif SC Variable（--font-serif）
-   - 中文正文：思源黑体 Noto Sans SC Variable（--font-sans）
-   说明：CSS 字体族按书写系统逐字符回退，拉丁字母命中 Playfair / Satoshi，
-        汉字自动落到 Noto Serif SC / Noto Sans SC。
+   字体规范（全站统一，仅靠字号与字重区分层级）：
+   - 英文 / 数字：Satoshi
+   - 中文：思源黑体 Noto Sans SC Variable
+   说明：所有 --font-* 变量统一指向同一字体栈，CSS 按书写系统逐字符回退，
+        拉丁字母命中 Satoshi，汉字自动落到 Noto Sans SC Variable。
    ========================================================================== */
 :root {
   /* Champagne Aurum 品牌原始色板（深空黑 + 香槟金 + 铂银） */
@@ -45,11 +43,12 @@
   --text-dim: #747067;
   --bronze-warn: #e2bc98;
 
-  --font-en-brand: "Playfair Display Variable", "Playfair Display", Georgia, serif;
-  --font-serif: "Playfair Display Variable", "Noto Serif SC Variable", "Source Han Serif SC", "Songti SC", Georgia, serif;
-  --font-sans: "Satoshi", "Noto Sans SC Variable", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-en: "Satoshi", sans-serif;
-  --font-mono: "Satoshi", "Noto Sans SC Variable", ui-monospace, monospace;
+  --font-stack: "Satoshi", "Noto Sans SC Variable", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-en-brand: var(--font-stack);
+  --font-serif: var(--font-stack);
+  --font-sans: var(--font-stack);
+  --font-en: var(--font-stack);
+  --font-mono: var(--font-stack);
 
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
