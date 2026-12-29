@@ -73,7 +73,6 @@ const seats = computed(() =>
             <div :key="currentRole.id" class="detail-inner">
               <div class="od-top">
                 <b>{{ currentRole.name }}</b>
-                <span class="mono">{{ currentRole.enTag }}｜{{ currentRole.capability }}</span>
               </div>
               <p>{{ currentRole.description }}</p>
               <div class="od-focus">{{ currentRole.focus }}</div>
@@ -236,11 +235,6 @@ const seats = computed(() =>
   font-family: var(--font-serif);
   font-size: 18px;
   color: var(--gold-200);
-}
-
-.od-top span {
-  font-size: 11px;
-  color: var(--text-muted);
 }
 
 .orbit-detail p {
