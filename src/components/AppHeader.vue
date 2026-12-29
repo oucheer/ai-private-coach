@@ -233,13 +233,14 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 
 .nav-toggle {
   display: none;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   place-items: center;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--gold-line);
-  background: rgba(198, 161, 91, 0.06);
+  background: rgba(207, 164, 88, 0.07);
   color: var(--gold-200);
+  flex-shrink: 0;
 }
 
 @media (max-width: 1100px) {

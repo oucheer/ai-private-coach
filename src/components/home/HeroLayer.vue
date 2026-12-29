@@ -238,7 +238,7 @@ onBeforeUnmount(() => {
 
   .hero-vignette {
     background:
-      linear-gradient(180deg, rgba(8, 9, 11, 0.74) 0%, rgba(8, 9, 11, 0.9) 36%, rgba(8, 9, 11, 0.8) 68%, rgba(8, 9, 11, 0.5) 100%);
+      linear-gradient(180deg, rgba(8, 9, 11, 0.72) 0%, rgba(8, 9, 11, 0.88) 34%, rgba(8, 9, 11, 0.32) 56%, rgba(8, 9, 11, 0.3) 80%, rgba(8, 9, 11, 0.58) 100%);
   }
 }
 

@@ -808,13 +808,14 @@ onBeforeUnmount(() => {
     place-items: center;
     position: absolute;
     top: 42%;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background: rgba(10, 10, 11, 0.78);
+    background: rgba(10, 10, 11, 0.86);
     border: 1px solid var(--gold-line-strong);
     color: var(--gold-200);
     z-index: 5;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
   }
   .mn-prev {
     left: 10px;

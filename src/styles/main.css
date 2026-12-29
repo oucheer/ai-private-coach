@@ -647,6 +647,19 @@ details.gold-details summary::-webkit-details-marker {
     min-height: 46px;
     padding: 11px 20px;
   }
+
+  .table-scroll {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(207, 164, 88, 0.4) transparent;
+    box-shadow: inset -18px 0 16px -18px rgba(207, 164, 88, 0.28);
+  }
+
+  .table-scroll .gold-table th,
+  .table-scroll .gold-table td {
+    padding: 14px 14px;
+    font-size: 13px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

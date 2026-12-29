@@ -300,11 +300,11 @@ onMounted(() => {
       camera.aspect = w / h
       camera.updateProjectionMatrix()
       if (w < 900) {
-        basePos.x = 0.75
-        basePos.y = -2.5
+        basePos.x = 1.05
+        basePos.y = -2.38
         basePos.z = -2.1
-        basePos.scale = 0.82
-        heroGroup.scale.setScalar(0.82)
+        basePos.scale = 0.8
+        heroGroup.scale.setScalar(0.8)
       } else {
         basePos.x = 3.55
         basePos.y = 0.05

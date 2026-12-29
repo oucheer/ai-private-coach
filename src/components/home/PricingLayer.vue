@@ -195,8 +195,17 @@ const inclusions = [
   .pf-list {
     grid-template-columns: 1fr;
   }
+  .pricing-head {
+    margin-bottom: 26px;
+    gap: 16px;
+  }
   .pricing-pill-btns {
     margin-bottom: 0;
+    width: 100%;
+  }
+  .case-btn {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 }
 </style>
