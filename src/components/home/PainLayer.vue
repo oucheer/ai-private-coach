@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { FAQS } from '../../data/site'
 import { PAIN_QUESTIONS } from '../../data/home'
 </script>
 
@@ -23,20 +22,6 @@ import { PAIN_QUESTIONS } from '../../data/home'
             <p class="pain-text">{{ item.text }}</p>
           </li>
         </ol>
-      </div>
-
-      <!-- 常见疑问融合进困惑章节，以常见疑问折叠形式展示 -->
-      <div id="faq" class="faq-block">
-        <div class="faq-head">
-          <h3>常见疑问</h3>
-          <p>报名前，您可能关心的 8 个问题。</p>
-        </div>
-        <div class="faq-list">
-          <details v-for="(item, idx) in FAQS" :key="item.question" class="gold-details" :open="idx === 0">
-            <summary><span>{{ item.question }}</span></summary>
-            <p class="faq-answer">{{ item.answer }}</p>
-          </details>
-        </div>
       </div>
     </div>
   </section>
@@ -122,35 +107,6 @@ import { PAIN_QUESTIONS } from '../../data/home'
   color: var(--text-main);
 }
 
-.faq-block {
-  margin-top: 88px;
-  padding-top: 64px;
-  border-top: 1px solid var(--gold-line-strong);
-  scroll-margin-top: calc(var(--header-h) + 16px);
-}
-
-.faq-head {
-  margin-bottom: 28px;
-}
-
-.faq-head h3 {
-  font-size: clamp(26px, 3vw, 34px);
-  color: var(--text-main);
-}
-
-.faq-head p {
-  margin-top: 10px;
-  font-size: 14.5px;
-  color: var(--text-muted);
-}
-
-.faq-answer {
-  padding: 0 24px 22px;
-  font-size: 14.5px;
-  line-height: 1.85;
-  color: var(--text-body);
-}
-
 @media (max-width: 960px) {
   .pain-grid {
     grid-template-columns: 1fr;
@@ -161,10 +117,6 @@ import { PAIN_QUESTIONS } from '../../data/home'
   }
   .pain-tip {
     display: none;
-  }
-  .faq-block {
-    margin-top: 64px;
-    padding-top: 44px;
   }
 }
 

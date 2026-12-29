@@ -9,7 +9,7 @@
 
 - **Vue 3.5**（Composition API + `<script setup lang="ts">`）
 - **TypeScript 5.8** + **vue-tsc**（构建前强制类型检查）
-- **Vite 6** 多页应用（MPA）：9 个 HTML 入口（首页 + 7 个服务详情页 + 协同场景详细运行页 `scenario.html?id=...`），各页面代码按需分包
+- **Vite 6** 多页应用（MPA）：12 个 HTML 入口（首页 + 7 个服务详情页 + 协同场景详细运行页 `scenario.html?id=...` + 完整界面展示页 `interfaces.html` + 课程轮播页 `course-carousel.html` + 常见疑问页 `faq.html`），各页面代码按需分包
 - **server.js**：零第三方依赖的 Node 静态服务器，用于生产托管 `dist/` 产物
 
 ## 2. 环境要求与快速启动
@@ -42,11 +42,11 @@ npm start
 | 顺序 | 锚点 ID | 对应文档层级 | 核心内容 |
 | --- | --- | --- | --- |
 | 1 | `#top` | 导航：品牌主题 | 「商务人士身边的专属一对一AI私教」、两行 slogan、导师公式与价格提示（主 CTA 已移除） |
-| 2 | `#questions` | 导航：痛点共鸣 | 目标人群、2027 年的 9 个经营困惑列表（员工协同芯片已移除），下方融合「常见疑问」8 条 FAQ 折叠面板 |
+| 2 | `#questions` | 导航：痛点共鸣 | 目标人群、2027 年的 9 个经营困惑列表（常见疑问已移至价格区下方的独立入口卡片） |
 | 3 | `#ai-team` | 导航：问题解决 | 「不慌……」标题文案后紧跟「您的私人 AI 团队席位图」+ 6 张同款席位式角色卡（名称带 AI、无 001 编号）+ 角色详情联动 |
-| 4 | `#scenarios` | 导航：应用场景 | 6 个完整 Word 场景标题整行单列显示，点击跳转到独立详情页 `scenario.html?id=<场景id>` 查看详细运行；下方保留协同宣言与案例演示入口 |
-| 5 | `#method` | 导航：怎么实现 | 「实现这一切，只需 1 个月」（5-1 时间标签及 DAY/WEEK 标签已移除，5 个阶段改为一行一张卡片）→ 5-2 团队（欧工、Jerry、YOYO）→ 课程介绍（5-3 标签已移除，Step 1–7） |
-| 6 | `#pricing` | 导航：价格方案 | 标准价 ¥12,800/人 vs 首期创始价 ¥9,800/人、「查看部分案例演示」弹窗（案例内容待后续提供；FAQ 已合并进 `#questions`） |
+| 4 | `#scenarios` | 导航：应用场景 | 6 个完整 Word 场景标题整行单列显示，点击跳转 `scenario.html?id=<场景id>`；下方为课程轮播入口卡片（点击跳转 `course-carousel.html`，支持左右滑动切换与全屏放大）与协同宣言 |
+| 5 | `#method` | 导航：怎么实现 | 「实现这一切，只需 1 个月」（5 个阶段一行一张卡片）→ 5-2 团队（欧工、Jerry、YOYO）→ 课程介绍（Step 1–7） |
+| 6 | `#pricing` | 导航：价格方案 | 首期创始价 ¥9,800/人单张价格卡（不再内嵌 5 套界面缩略网格与弹窗）；下方依次为「成果展示」卡片（跳转 `interfaces.html`）与同款「常见疑问」卡片（跳转 `faq.html`） |
 
 ## 4. 保留的核心信息与参数对齐说明
 
@@ -62,7 +62,7 @@ npm start
 ## 5. 目录结构与动效扩展
 
 ```text
-├── index.html / scenario.html / *.html   9 个 Vite MPA HTML 入口（body[data-page] 指定页面）
+├── index.html / scenario.html / *.html   12 个 Vite MPA HTML 入口（body[data-page] 指定页面）
 ├── src/
 │   ├── main.ts                  按页面键动态加载对应 SFC（自动分包）并注册全局指令
 │   ├── data/                    结构化内容（home.ts 对应 Word，library.ts 为子页详库）
@@ -70,8 +70,8 @@ npm start
 │   ├── directives/motion.ts     v-reveal 滚动显现、v-spotlight 金色追光（直写 CSS 变量）
 │   ├── components/
 │   │   ├── home/                首页六大内容模块组件
-│   │   ├── AppHeader.vue / DetailShell.vue / CaseDemoModal.vue ...
-│   ├── pages/                   9 个页面级 SFC（含 ScenarioDetailPage.vue 场景详细运行页）
+│   │   ├── AppHeader.vue / DetailShell.vue / LinkFeatureCard.vue ...
+│   ├── pages/                   12 个页面级 SFC（含场景详情、完整界面展示、课程轮播、常见疑问独立页）
 │   └── styles/main.css          黑金 Design Tokens、公共组件、Transition 过渡与打印样式
 ├── server.js                    零依赖 Node 静态服务器（托管 dist/）
 └── vite.config.ts               MPA 多入口与相对 base 配置（支持子目录部署）

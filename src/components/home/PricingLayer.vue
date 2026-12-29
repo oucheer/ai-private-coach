@@ -1,17 +1,8 @@
 <script setup lang="ts">
-import { shallowRef } from 'vue'
-import { BRAND } from '../../data/site'
+import { BRAND, FAQS } from '../../data/site'
 import { WORKSPACE_INTERFACES } from '../../data/showcase'
-import CaseDemoModal from '../CaseDemoModal.vue'
 import GoldIcon from '../GoldIcon.vue'
-
-const caseModalOpen = shallowRef(false)
-const demoStartIndex = shallowRef(0)
-
-function openDemo(index: number) {
-  demoStartIndex.value = index
-  caseModalOpen.value = true
-}
+import LinkFeatureCard from '../LinkFeatureCard.vue'
 
 const inclusions = [
   '深度需求访谈 1 次（60–120 分钟）',
@@ -21,6 +12,12 @@ const inclusions = [
   '个人 AI 工作台 + 学习成果复盘 + 企业初步建议',
   '90 天陪跑服务（含前 30 天集中服务期）',
 ]
+
+const interfacePreviews = WORKSPACE_INTERFACES.slice(0, 3).map((item) => ({
+  src: item.image,
+  alt: item.title,
+}))
+const faqPreviews = FAQS.slice(0, 3).map((item) => item.question)
 </script>
 
 <template>
@@ -31,9 +28,9 @@ const inclusions = [
           <h2 class="section-title">把时间花在最值得学的 AI 应用上</h2>
           <p class="section-lead">每一分钱都对应清晰的次数、时长、工作台成果与陪跑服务。</p>
         </div>
-        <button type="button" class="btn btn-outline case-btn" @click="openDemo(0)">
+        <a class="btn btn-outline case-btn" href="interfaces.html">
           <GoldIcon name="library" :size="17" /> 成果演示
-        </button>
+        </a>
       </div>
 
       <div class="price-grid">
@@ -58,36 +55,33 @@ const inclusions = [
 
       <p class="price-note">注：标注【待确认】的事项不以预估价格预收费用，报名付款前以书面服务确认单明确；第三方平台账号或订阅费用约定另见服务确认单。</p>
 
-      <div class="outcome-demo">
-        <div class="od-head">
-          <div>
-            <span class="od-kicker mono">成果演示</span>
-            <h3>五套专属 AI 工作台 · 完整界面展示</h3>
-            <p>从老板个人的日常决策，到一人公司、自媒体矩阵、工厂项目与小团队协作，点击查看高清完整界面。</p>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm" @click="openDemo(0)">大图浏览全部 <GoldIcon name="arrow" :size="15" /></button>
-        </div>
-        <div class="od-grid">
-          <button
-            v-for="(item, idx) in WORKSPACE_INTERFACES"
-            :key="item.id"
-            type="button"
-            class="od-card"
-            @click="openDemo(idx)"
-          >
-            <span class="od-thumb">
-              <img :src="item.image" :alt="item.title" loading="lazy" decoding="async" />
-            </span>
-            <span class="od-info">
-              <span class="od-tag">0{{ idx + 1 }} · {{ item.tag }}</span>
-              <strong>{{ item.title }}</strong>
-            </span>
-          </button>
+      <div class="pricing-entry-list">
+        <LinkFeatureCard
+          v-reveal
+          kicker="成果展示 · 完整界面"
+          title="五套专属 AI 工作台 · 完整界面展示"
+          description="从老板个人的日常决策，到一人公司、自媒体矩阵、工厂项目与小团队协作。点击进入独立展示页，以完整宽幅大图舒适查看。"
+          href="interfaces.html"
+          cta-label="进入成果展示页"
+          badge="5 套完整界面"
+          :tags="['老板个人', '一人公司', '自媒体矩阵', '工厂 AI 项目', '小团队协作']"
+          :images="interfacePreviews"
+        />
+
+        <div id="faq" class="faq-anchor" v-reveal>
+          <LinkFeatureCard
+            kicker="常见疑问"
+            title="报名前常见的 8 个疑问"
+            description="零基础能否跟上、上门与线上时间怎么排、差旅与续费怎么算、保密与退改怎么处理——点击进入独立解答页逐条查看。"
+            href="faq.html"
+            cta-label="进入常见疑问页"
+            badge="8 个常见问题"
+            :tags="['零基础入门', '时间安排', '费用说明', '保密与退改']"
+            :preview-lines="faqPreviews"
+          />
         </div>
       </div>
     </div>
-
-    <CaseDemoModal v-model="caseModalOpen" :initial-index="demoStartIndex" />
   </section>
 </template>
 
@@ -209,102 +203,14 @@ const inclusions = [
   color: var(--text-muted);
 }
 
-@media (max-width: 1024px) {
-  .pf-list {
-    grid-template-columns: 1fr 1fr;
-  }
-  .od-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.outcome-demo {
-  margin-top: 52px;
-  padding-top: 40px;
-  border-top: 1px solid var(--gold-line);
-}
-
-.od-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 18px;
-  margin-bottom: 24px;
-}
-
-.od-kicker {
-  display: block;
-  font-size: 12px;
-  color: var(--gold-400);
-  letter-spacing: 0.14em;
-  margin-bottom: 8px;
-}
-
-.od-head h3 {
-  font-size: clamp(21px, 2.5vw, 28px);
-  margin-bottom: 8px;
-}
-
-.od-head p {
-  font-size: 14px;
-  color: var(--text-muted);
-}
-
-.od-grid {
+.pricing-entry-list {
+  margin-top: 44px;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  gap: 22px;
 }
 
-.od-card {
-  padding: 0;
-  background: rgba(17, 16, 14, 0.92);
-  border: 1px solid var(--gold-line);
-  border-radius: 10px;
-  overflow: hidden;
-  text-align: left;
-  cursor: zoom-in;
-  transition: transform 0.22s ease, border-color 0.22s ease;
-}
-
-.od-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--gold-400);
-}
-
-.od-thumb {
-  display: block;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-bottom: 1px solid var(--gold-line);
-}
-
-.od-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top left;
-  display: block;
-}
-
-.od-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 12px 14px;
-}
-
-.od-tag {
-  font-size: 11px;
-  color: var(--gold-400);
-}
-
-.od-info strong {
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--text-main);
-  font-weight: 600;
+.faq-anchor {
+  scroll-margin-top: calc(var(--header-h) + 20px);
 }
 
 @media (max-width: 640px) {
@@ -314,11 +220,12 @@ const inclusions = [
   .pf-content {
     padding: 26px 20px;
   }
-  .od-grid {
-    grid-template-columns: 1fr;
-  }
   .pf-list {
     grid-template-columns: 1fr;
+  }
+  .pricing-entry-list {
+    margin-top: 32px;
+    gap: 18px;
   }
 }
 </style>

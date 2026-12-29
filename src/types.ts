@@ -8,6 +8,9 @@ export type PageKey =
   | 'scenario'
   | 'assistant'
   | 'deliverables'
+  | 'interfaces'
+  | 'course-carousel'
+  | 'faq'
 
 export interface NavLink {
   label: string

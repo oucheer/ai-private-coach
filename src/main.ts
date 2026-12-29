@@ -13,6 +13,9 @@ const pageLoaders: Record<PageKey, () => Promise<{ default: Component }>> = {
   scenario: () => import('./pages/ScenarioDetailPage.vue'),
   assistant: () => import('./pages/AssistantPage.vue'),
   deliverables: () => import('./pages/DeliverablesPage.vue'),
+  interfaces: () => import('./pages/InterfacesPage.vue'),
+  'course-carousel': () => import('./pages/CourseCarouselPage.vue'),
+  faq: () => import('./pages/FaqPage.vue'),
 }
 
 async function bootstrap() {

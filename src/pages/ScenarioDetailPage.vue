@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { computed, shallowRef } from 'vue'
+import { computed } from 'vue'
 import { AI_ROLES, TEAM_SCENARIOS } from '../data/home'
 import DetailShell from '../components/DetailShell.vue'
-import CaseDemoModal from '../components/CaseDemoModal.vue'
 import GoldIcon from '../components/GoldIcon.vue'
 import PrevNext from '../components/PrevNext.vue'
 
@@ -26,8 +25,6 @@ const nextScenario = computed(() =>
     ? TEAM_SCENARIOS[currentIdx.value + 1]
     : null,
 )
-
-const caseModalOpen = shallowRef(false)
 
 function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
   return `scenario.html?id=${encodeURIComponent(item.id)}`
@@ -55,9 +52,9 @@ function roleById(id: string) {
     <section id="run" class="panel run-panel">
       <div class="run-bar">
         <span class="tag-gold">场景 {{ scenario.code }}</span>
-        <button type="button" class="btn btn-outline btn-sm" @click="caseModalOpen = true">
-          查看部分案例演示 <GoldIcon name="arrow" :size="15" />
-        </button>
+        <a class="btn btn-outline btn-sm" href="interfaces.html">
+          查看完整界面演示 <GoldIcon name="arrow" :size="15" />
+        </a>
       </div>
       <h2>六位 AI 员工的详细分工</h2>
       <p class="panel-lead">前五位 AI 员工从各自专长切入研究与准备，最后由执行助理统一汇总成可直接使用的成果。</p>
@@ -104,8 +101,6 @@ function roleById(id: string) {
       :prev="prevScenario ? { href: scenarioHref(prevScenario), label: '场景' + Number(prevScenario.code) + ' · ' + prevScenario.shortTitle } : undefined"
       :next="nextScenario ? { href: scenarioHref(nextScenario), label: '场景' + Number(nextScenario.code) + ' · ' + nextScenario.shortTitle } : undefined"
     />
-
-    <CaseDemoModal v-model="caseModalOpen" />
   </DetailShell>
 </template>
 
