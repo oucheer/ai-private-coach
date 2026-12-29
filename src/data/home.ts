@@ -5,6 +5,9 @@ import type {
   PainQuestion,
   TeamScenario,
 } from '../types'
+import oliverPhoto from '../assets/coaches/oliver.webp'
+import jerryPhoto from '../assets/coaches/jerry.webp'
+import yoyoPhoto from '../assets/coaches/yoyo.webp'
 
 export const PAIN_QUESTIONS: PainQuestion[] = [
   { index: '01', text: '现在AI到底发展到什么程度了？我的同行已经在用它做什么了？', roleIds: ['researcher'] },
@@ -187,6 +190,7 @@ export const COACHES: CoachProfile[] = [
     roleTitle: 'AI技术教练',
     category: 'AI技术教练',
     monogram: 'OL',
+    photo: oliverPhoto,
     tagline: '算法研发一线出身，把复杂技术拆成企业家能直接用的工作流。',
     highlights: [
       '深圳上市硬科技大厂算法工程师',
@@ -201,6 +205,7 @@ export const COACHES: CoachProfile[] = [
     roleTitle: 'AI技术教练',
     category: 'AI技术教练',
     monogram: 'JR',
+    photo: jerryPhoto,
     tagline: '兼顾工程落地与前线业务部署，擅长把 AI Agent 真正接进业务。',
     highlights: [
       '500强企业研发工程师',
@@ -215,6 +220,7 @@ export const COACHES: CoachProfile[] = [
     roleTitle: '商业教练',
     category: '商业教练',
     monogram: 'YO',
+    photo: yoyoPhoto,
     tagline: '从真实生意与品牌经营出发，确保每个 AI 场景都服务于商业结果。',
     highlights: [
       '211管理学硕士，连续创业者',

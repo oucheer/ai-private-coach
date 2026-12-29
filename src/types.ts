@@ -55,6 +55,7 @@ export interface CoachProfile {
   roleTitle: string
   category: 'AI技术教练' | '商业教练'
   monogram: string
+  photo: string
   tagline: string
   highlights: string[]
 }

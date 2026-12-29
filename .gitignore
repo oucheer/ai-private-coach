@@ -20,3 +20,6 @@ dist/
 *.pdf
 *.rar
 *.7z
+
+# Original coach photos (optimized webp live in src/assets/coaches/)
+photo/

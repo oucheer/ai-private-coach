@@ -62,30 +62,27 @@ const currentPhase = computed(() => phases[activePhase.value])
         </div>
       </div>
 
-      <!-- 5-2 团队 -->
+      <!-- 团队 -->
       <div class="sub-block team-block hairline-top">
-        <span class="sub-code mono">5-2　团队</span>
         <h2 class="section-title">因为我们是一支既懂技术也懂商业的团队</h2>
         <p class="section-lead">AI技术导师 × 商业应用导师：一位把技术讲明白、带您亲手做通，一位帮您把场景对准真实生意。</p>
 
         <div class="coach-grid">
           <article v-for="coach in COACHES" :key="coach.id" v-reveal v-spotlight class="coach-card gold-card gold-card--hover">
-            <div class="coach-top">
-              <div class="avatar-monogram" aria-hidden="true">
-                <svg viewBox="0 0 80 80" width="76" height="76">
-                  <rect x="14" y="14" width="52" height="52" transform="rotate(45 40 40)" fill="rgba(198,161,91,0.06)" stroke="rgba(198,161,91,0.45)" stroke-width="1" />
-                  <text x="40" y="45" text-anchor="middle" fill="#E8CD92" font-size="19" font-family="monospace">{{ coach.monogram }}</text>
-                </svg>
-              </div>
-              <div>
+            <div class="coach-portrait">
+              <img :src="coach.photo" :alt="`${coach.name} · ${coach.roleTitle}`" loading="lazy" decoding="async" />
+              <span class="coach-monogram mono" aria-hidden="true">{{ coach.monogram }}</span>
+            </div>
+            <div class="coach-body">
+              <div class="coach-top">
                 <span class="tag-gold">{{ coach.roleTitle }}</span>
                 <h3 class="coach-name">{{ coach.name }}</h3>
               </div>
+              <p class="coach-tagline">{{ coach.tagline }}</p>
+              <ul class="coach-list">
+                <li v-for="h in coach.highlights" :key="h"><GoldIcon name="check" :size="15" /><span>{{ h }}</span></li>
+              </ul>
             </div>
-            <p class="coach-tagline">{{ coach.tagline }}</p>
-            <ul class="coach-list">
-              <li v-for="h in coach.highlights" :key="h"><GoldIcon name="check" :size="15" /><span>{{ h }}</span></li>
-            </ul>
           </article>
         </div>
       </div>
@@ -145,14 +142,6 @@ const currentPhase = computed(() => phases[activePhase.value])
 
 .hairline-top {
   padding-top: 84px;
-}
-
-.sub-code {
-  display: block;
-  font-size: 13px;
-  color: var(--gold-400);
-  letter-spacing: 0.08em;
-  margin-bottom: 14px;
 }
 
 .time-head {
@@ -300,14 +289,70 @@ const currentPhase = computed(() => phases[activePhase.value])
 }
 
 .coach-card {
-  padding: 30px 28px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.coach-portrait {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #2b3946;
+  border-bottom: 1px solid var(--gold-line);
+}
+
+.coach-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: saturate(0.88) contrast(1.03) brightness(0.96);
+  transition: transform 0.6s var(--ease-out), filter 0.4s ease;
+}
+
+.coach-card:hover .coach-portrait img {
+  transform: scale(1.045);
+  filter: saturate(0.98) contrast(1.04) brightness(1);
+}
+
+.coach-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(23, 23, 26, 0) 42%, rgba(29, 28, 32, 0.38) 78%, rgba(29, 28, 32, 0.88) 100%);
+}
+
+.coach-monogram {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--gold-200);
+  background: rgba(23, 23, 26, 0.56);
+  border: 1px solid var(--gold-line-strong);
+  border-radius: 6px;
+  backdrop-filter: blur(4px);
+}
+
+.coach-body {
+  padding: 24px 28px 30px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .coach-top {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .coach-name {
