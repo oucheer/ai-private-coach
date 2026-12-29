@@ -22,8 +22,6 @@ const lightboxOpen = shallowRef(false)
 const viewerAnchor = shallowRef<HTMLElement | null>(null)
 
 const currentItem = computed(() => items[activeIndex.value])
-const prevItem = computed(() => items[(activeIndex.value - 1 + items.length) % items.length])
-const nextItem = computed(() => items[(activeIndex.value + 1) % items.length])
 
 function syncUrl() {
   const url = new URL(window.location.href)
@@ -109,11 +107,6 @@ onBeforeUnmount(() => {
         </nav>
         <span class="eyebrow mono">成果展示 · 完整界面</span>
         <h1>专属 AI 工作台与技能市场 · 完整界面展示</h1>
-        <p class="lead">独立整页展示高清完整界面，不再受弹窗小窗口限制。使用标签、左右按钮、键盘方向键或左右滑动切换查看。</p>
-        <div class="hero-actions">
-          <a class="btn btn-outline btn-sm" href="index.html#pricing">返回首页价格方案</a>
-          <a class="btn btn-gold btn-sm" href="interview.html">预约一对一咨询</a>
-        </div>
       </div>
     </section>
 
@@ -179,43 +172,11 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <div class="prev-next-row">
-          <button type="button" class="pn-card gold-card" @click="selectIndex(activeIndex - 1, true)">
-            <span class="pn-label">← 上一套</span>
-            <strong>{{ prevItem.title }}</strong>
-          </button>
-          <button type="button" class="pn-card next gold-card" @click="selectIndex(activeIndex + 1, true)">
-            <span class="pn-label">下一套 →</span>
-            <strong>{{ nextItem.title }}</strong>
-          </button>
-        </div>
-
-        <section class="all-grid-section">
-          <h2 class="sub-title">全部界面速览</h2>
-          <p class="sub-lead">点击任意卡片直接切换到对应完整界面。</p>
-          <div class="all-grid">
-            <button
-              v-for="(item, idx) in items"
-              :key="item.id"
-              type="button"
-              class="all-card"
-              :class="{ 'is-active': idx === activeIndex }"
-              @click="selectIndex(idx, true)"
-            >
-              <span class="all-thumb">
-                <img :src="item.image" :alt="item.title" loading="lazy" decoding="async" />
-              </span>
-              <span class="all-info">
-                <span class="mono all-num">0{{ idx + 1 }} · {{ item.tag }}</span>
-                <strong>{{ item.title }}</strong>
-              </span>
-            </button>
-          </div>
-        </section>
-
-        <div class="bottom-cta">
-          <a class="btn btn-outline" href="course-carousel.html">查看课程轮播海报 <GoldIcon name="arrow" :size="16" /></a>
-          <a class="btn btn-gold" href="interview.html">预约一对一深度访谈 <GoldIcon name="arrow" :size="16" /></a>
+        <div class="back-zone">
+          <a class="back-large" href="index.html#pricing">
+            <GoldIcon name="arrow" :size="20" class="back-arrow" />
+            <span>返回首页价格方案</span>
+          </a>
         </div>
       </div>
     </section>
@@ -295,21 +256,6 @@ onBeforeUnmount(() => {
   font-size: clamp(30px, 4.4vw, 50px);
   margin: 14px 0 16px;
   letter-spacing: 0.02em;
-}
-
-.lead {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.85;
-  color: var(--text-body);
-  max-width: 780px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 26px;
 }
 
 .iface-body {
@@ -458,130 +404,43 @@ onBeforeUnmount(() => {
   color: var(--text-muted);
 }
 
-.prev-next-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 20px;
+.back-zone {
+  display: flex;
+  justify-content: center;
+  margin-top: 34px;
 }
 
-.pn-card {
-  padding: 20px 24px;
-  text-align: left;
-  cursor: pointer;
-  display: grid;
-  gap: 6px;
-  transition: border-color 0.2s ease;
-}
-
-.pn-card.next {
-  text-align: right;
-}
-
-.pn-card:hover {
-  border-color: var(--gold-400);
-}
-
-.pn-label {
-  font-size: 12px;
-  color: var(--gold-400);
-}
-
-.pn-card strong {
+.back-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 14px 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(207, 164, 88, 0.42);
+  background: linear-gradient(145deg, rgba(48, 40, 25, 0.9), rgba(18, 18, 21, 0.9));
+  color: var(--gold-100);
   font-family: var(--font-serif);
   font-size: 17px;
-  color: var(--text-main);
+  letter-spacing: 0.06em;
+  box-shadow: inset 0 1px 0 rgba(255, 238, 196, 0.12), 0 22px 50px -26px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.28s ease, background-color 0.28s ease, transform 0.3s var(--ease-out), box-shadow 0.3s ease;
 }
 
-.all-grid-section {
-  margin-top: 56px;
+.back-large:hover {
+  border-color: var(--gold-300);
+  background: linear-gradient(145deg, rgba(64, 52, 30, 0.95), rgba(24, 23, 20, 0.94));
+  transform: translateY(-2px);
+  box-shadow: 0 26px 56px -26px rgba(207, 164, 88, 0.35), inset 0 1px 0 rgba(255, 238, 196, 0.2);
 }
 
-.sub-title {
-  font-size: 26px;
-  margin-bottom: 8px;
+.back-arrow {
+  transform: rotate(180deg);
+  transition: transform 0.25s var(--ease-standard);
 }
 
-.sub-lead {
-  font-size: 14px;
-  color: var(--text-muted);
-  margin: 0 0 22px;
-}
-
-.all-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.all-card {
-  padding: 0;
-  background: linear-gradient(165deg, rgba(28, 26, 22, 0.96), rgba(13, 13, 16, 0.96));
-  border: 1px solid var(--gold-line);
-  border-radius: 10px;
-  overflow: hidden;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.28s var(--ease-out), border-color 0.25s ease, box-shadow 0.28s ease;
-}
-
-.all-card:hover {
-  box-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.85);
-}
-
-.all-card.is-active {
-  box-shadow: 0 0 0 1px rgba(233, 208, 154, 0.4), 0 18px 40px -24px rgba(207, 164, 88, 0.3);
-}
-
-.all-card:hover,
-.all-card.is-active {
-  transform: translateY(-3px);
-  border-color: var(--gold-400);
-}
-
-.all-card.is-active {
-  box-shadow: 0 0 0 1px rgba(198, 161, 91, 0.35);
-}
-
-.all-thumb {
-  display: block;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-bottom: 1px solid var(--gold-line);
-}
-
-.all-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top left;
-  display: block;
-}
-
-.all-info {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 12px;
-}
-
-.all-num {
-  font-size: 11px;
-  color: var(--gold-400);
-}
-
-.all-info strong {
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--text-main);
-}
-
-.bottom-cta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 60px;
+.back-large:hover .back-arrow {
+  transform: rotate(180deg) translateX(-4px);
 }
 
 .iface-lightbox {
@@ -659,15 +518,6 @@ onBeforeUnmount(() => {
   .iface-tab {
     padding: 7px 11px;
     font-size: 12px;
-  }
-  .prev-next-row {
-    grid-template-columns: 1fr;
-  }
-  .pn-card.next {
-    text-align: left;
-  }
-  .all-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .il-scroll {
     padding: 10px;

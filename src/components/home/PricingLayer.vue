@@ -5,7 +5,7 @@ import GoldIcon from '../GoldIcon.vue'
 import wechatQr from '../../assets/qr/wechat-qr.webp'
 
 const inclusions = [
-  '深度需求访谈 1 次（60–120 分钟）',
+  '深度需求访谈 1 次（120 分钟）',
   '上门一对一教学 4 次（每次 120 分钟）',
   '线上专项辅导 2 次（每次 60 分钟）',
   '90 天线上陪跑服务（含前 30 天集中服务期）',

@@ -27,7 +27,6 @@ const seats = computed(() =>
       <div class="orbit-shell" v-reveal>
         <div class="orbit-head">
           <span>您的私人 AI 团队席位图</span>
-          <span class="mono orbit-status">6 SEATS · READY</span>
         </div>
 
         <div class="orbit-stage">
@@ -125,11 +124,6 @@ const seats = computed(() =>
   font-size: 13px;
   color: var(--gold-200);
   letter-spacing: 0.06em;
-}
-
-.orbit-status {
-  font-size: 10.5px;
-  color: var(--text-muted);
 }
 
 .orbit-stage {

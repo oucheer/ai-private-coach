@@ -11,7 +11,6 @@ import { PAIN_QUESTIONS } from '../../data/home'
           <h2 class="section-title">2027年来临之际，<br />您是不是也有以下困惑：</h2>
           <p class="section-lead">这些困惑背后，不是缺一份 AI 工具清单，而是缺一套能落到您行业与生意里的判断框架。</p>
           <div class="pain-tip gold-card">
-            <span class="mono tip-num">09 QUESTIONS</span>
             <p>先看清真正困扰自己的经营问题，再拆解它可以被 AI 接管的环节。</p>
           </div>
         </div>
@@ -59,14 +58,6 @@ import { PAIN_QUESTIONS } from '../../data/home'
   margin-top: 34px;
   padding: 20px 22px;
   border-radius: 4px 16px 16px 16px;
-}
-
-.tip-num {
-  display: block;
-  font-size: 11px;
-  color: var(--gold-500);
-  letter-spacing: 0.14em;
-  margin-bottom: 6px;
 }
 
 .pain-tip p {
