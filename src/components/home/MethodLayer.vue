@@ -352,8 +352,8 @@ const currentPhase = computed(() => phases[activePhase.value])
   margin: 42px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
 }
 
 .step-card {

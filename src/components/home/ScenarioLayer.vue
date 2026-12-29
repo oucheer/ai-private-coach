@@ -1,10 +1,7 @@
 <script setup lang="ts">
-import { shallowRef } from 'vue'
 import { TEAM_SCENARIOS } from '../../data/home'
-import CaseDemoModal from '../CaseDemoModal.vue'
+import CourseCarousel from '../CourseCarousel.vue'
 import GoldIcon from '../GoldIcon.vue'
-
-const caseModalOpen = shallowRef(false)
 
 function scenarioHeading(item: (typeof TEAM_SCENARIOS)[number]) {
   return `场景${Number(item.code)}：${item.title}`
@@ -35,12 +32,7 @@ function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
         </a>
       </div>
 
-      <div class="sc-foot-bar">
-        <span class="sc-foot-hint">点击任一场景，进入独立的详细运行页面查看 6 位 AI 员工分工。</span>
-        <button type="button" class="btn btn-outline btn-sm" @click="caseModalOpen = true">
-          查看部分案例演示 <GoldIcon name="arrow" :size="15" />
-        </button>
-      </div>
+      <CourseCarousel v-reveal />
 
       <div class="manifesto" v-reveal>
         <div class="m-side">
@@ -60,7 +52,6 @@ function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
       </div>
     </div>
 
-    <CaseDemoModal v-model="caseModalOpen" />
   </section>
 </template>
 
@@ -129,20 +120,6 @@ function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
 
 .sc-row-go svg {
   transition: transform 0.2s ease;
-}
-
-.sc-foot-bar {
-  margin-top: 20px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-}
-
-.sc-foot-hint {
-  font-size: 12.5px;
-  color: var(--text-muted);
 }
 
 .manifesto {

@@ -1,10 +1,17 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue'
 import { BRAND } from '../../data/site'
+import { WORKSPACE_INTERFACES } from '../../data/showcase'
 import CaseDemoModal from '../CaseDemoModal.vue'
 import GoldIcon from '../GoldIcon.vue'
 
 const caseModalOpen = shallowRef(false)
+const demoStartIndex = shallowRef(0)
+
+function openDemo(index: number) {
+  demoStartIndex.value = index
+  caseModalOpen.value = true
+}
 
 const inclusions = [
   '深度需求访谈 1 次（60–120 分钟）',
@@ -24,27 +31,12 @@ const inclusions = [
           <h2 class="section-title">把时间花在最值得学的 AI 应用上</h2>
           <p class="section-lead">每一分钱都对应清晰的次数、时长、工作台成果与陪跑服务。</p>
         </div>
-        <button type="button" class="btn btn-outline case-btn" @click="caseModalOpen = true">
-          <GoldIcon name="library" :size="17" /> 查看部分案例演示
+        <button type="button" class="btn btn-outline case-btn" @click="openDemo(0)">
+          <GoldIcon name="library" :size="17" /> 成果演示
         </button>
       </div>
 
       <div class="price-grid">
-        <article class="price-standard gold-card">
-          <div class="ps-top">
-            <span class="ps-tag">标准课程</span>
-            <h3>{{ BRAND.courseName }}</h3>
-            <p>常规标准价格 · 适合后续批次一对一私教</p>
-          </div>
-          <div class="ps-price mono">¥{{ BRAND.priceStandard.toLocaleString() }} <small>/ 人</small></div>
-          <ul class="ps-list">
-            <li>一对一上门教学与个性化定制</li>
-            <li>面向真实业务的 AI 应用指导</li>
-            <li>具体开课批次与排期以正式公告为准</li>
-          </ul>
-          <p class="ps-foot">具体开课批次与排期以正式公告为准。</p>
-        </article>
-
         <article class="price-founder gold-card">
           <div class="pf-content">
             <div class="pf-top">
@@ -66,9 +58,36 @@ const inclusions = [
 
       <p class="price-note">注：标注【待确认】的事项不以预估价格预收费用，报名付款前以书面服务确认单明确；第三方平台账号或订阅费用约定另见服务确认单。</p>
 
+      <div class="outcome-demo">
+        <div class="od-head">
+          <div>
+            <span class="od-kicker mono">成果演示</span>
+            <h3>五套专属 AI 工作台 · 完整界面展示</h3>
+            <p>从老板个人的日常决策，到一人公司、自媒体矩阵、工厂项目与小团队协作，点击查看高清完整界面。</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" @click="openDemo(0)">大图浏览全部 <GoldIcon name="arrow" :size="15" /></button>
+        </div>
+        <div class="od-grid">
+          <button
+            v-for="(item, idx) in WORKSPACE_INTERFACES"
+            :key="item.id"
+            type="button"
+            class="od-card"
+            @click="openDemo(idx)"
+          >
+            <span class="od-thumb">
+              <img :src="item.image" :alt="item.title" loading="lazy" decoding="async" />
+            </span>
+            <span class="od-info">
+              <span class="od-tag">0{{ idx + 1 }} · {{ item.tag }}</span>
+              <strong>{{ item.title }}</strong>
+            </span>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <CaseDemoModal v-model="caseModalOpen" />
+    <CaseDemoModal v-model="caseModalOpen" :initial-index="demoStartIndex" />
   </section>
 </template>
 
@@ -96,69 +115,15 @@ const inclusions = [
 
 .price-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: 26px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 820px);
+  justify-content: center;
 }
 
-.price-standard {
-  padding: 38px 34px;
-  display: flex;
-  flex-direction: column;
-}
-
-.ps-tag {
-  font-size: 12px;
-  color: var(--text-muted);
-  letter-spacing: 0.1em;
-}
-
-.ps-top h3 {
-  font-size: 26px;
-  margin: 12px 0 10px;
-}
-
-.ps-top p {
-  font-size: 14px;
-  color: var(--text-muted);
-}
-
-.ps-price {
-  margin: 34px 0 28px;
-  font-size: clamp(38px, 4vw, 50px);
-  font-weight: 700;
-  color: var(--text-body);
-}
-
-.ps-price small,
 .pf-price small {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 400;
-  color: var(--text-muted);
-}
-
-.ps-list {
-  list-style: none;
-  padding: 24px 0 0;
-  margin: 0;
-  border-top: 1px solid var(--gold-line);
-  display: grid;
-  gap: 12px;
-  font-size: 14px;
-}
-
-.ps-list li::before {
-  content: "·";
-  color: var(--gold-500);
-  margin-right: 8px;
-}
-
-.ps-foot {
-  margin-top: auto;
-  padding-top: 28px;
-  font-size: 12.5px;
-  color: var(--text-dim);
+  color: var(--gold-200);
 }
 
 .price-founder {
@@ -245,21 +210,112 @@ const inclusions = [
 }
 
 @media (max-width: 1024px) {
-  .price-grid {
-    grid-template-columns: 1fr;
-  }
   .pf-list {
     grid-template-columns: 1fr 1fr;
   }
+  .od-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.outcome-demo {
+  margin-top: 52px;
+  padding-top: 40px;
+  border-top: 1px solid var(--gold-line);
+}
+
+.od-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.od-kicker {
+  display: block;
+  font-size: 12px;
+  color: var(--gold-400);
+  letter-spacing: 0.14em;
+  margin-bottom: 8px;
+}
+
+.od-head h3 {
+  font-size: clamp(21px, 2.5vw, 28px);
+  margin-bottom: 8px;
+}
+
+.od-head p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.od-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.od-card {
+  padding: 0;
+  background: rgba(17, 16, 14, 0.92);
+  border: 1px solid var(--gold-line);
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
+  cursor: zoom-in;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.od-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-400);
+}
+
+.od-thumb {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--gold-line);
+}
+
+.od-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  display: block;
+}
+
+.od-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 12px 14px;
+}
+
+.od-tag {
+  font-size: 11px;
+  color: var(--gold-400);
+}
+
+.od-info strong {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-main);
+  font-weight: 600;
 }
 
 @media (max-width: 640px) {
   .pricing-section {
     padding-bottom: 136px;
   }
-  .pf-content,
-  .price-standard {
+  .pf-content {
     padding: 26px 20px;
+  }
+  .od-grid {
+    grid-template-columns: 1fr;
   }
   .pf-list {
     grid-template-columns: 1fr;
