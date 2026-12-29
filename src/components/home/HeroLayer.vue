@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { BRAND } from '../../data/site'
 import AurumHeroScene from '../AurumHeroScene.vue'
 
 const sectionRef = ref<HTMLElement | null>(null)
@@ -39,17 +38,11 @@ onBeforeUnmount(() => {
     <div class="container hero-inner">
       <div class="hero-copy">
         <h1 class="hero-rise">商务人士身边的<br />专属一对一 <span class="gold-word">AI 私教</span></h1>
-        <p class="hero-sub hero-rise hero-rise--2">用30天，为自己搭建一套专属的AI工作体系<br />为您的真实业务，提供一对一的AI应用指导</p>
+        <p class="hero-sub hero-rise hero-rise--2">30天，带您亲自搭建一套专属的AI工作体系<br />针对您的真实业务，提供一对一的AI应用指导</p>
 
         <div class="formula-card hero-rise hero-rise--3">
           <div class="formula-line">一对一上门教学 × 个性化定制 × 实际业务应用</div>
           <div class="formula-line gold">AI技术导师 × 商业应用导师</div>
-        </div>
-
-        <div class="hero-price-note hero-rise hero-rise--4">
-          <span class="p-label">2027专属AI私教课</span>
-          <span class="p-orig mono">¥{{ BRAND.priceStandard.toLocaleString() }}</span>
-          <span class="p-now mono">首期 ¥{{ BRAND.priceFounder.toLocaleString() }} <small>/ 人</small></span>
         </div>
       </div>
     </div>
@@ -186,45 +179,6 @@ onBeforeUnmount(() => {
   color: transparent;
 }
 
-.hero-price-note {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 16px;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.p-label {
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-}
-
-.p-orig {
-  font-family: var(--font-en);
-  font-size: 15px;
-  text-decoration: line-through;
-  color: var(--text-dim);
-}
-
-.p-now {
-  font-family: var(--font-en);
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  background: linear-gradient(115deg, #fcefc9, #d4ab5b);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.p-now small {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 400;
-  -webkit-text-fill-color: var(--gold-300);
-}
-
 @media (max-width: 960px) {
   .hero {
     min-height: 840px;
@@ -268,10 +222,6 @@ onBeforeUnmount(() => {
     font-size: 12.5px;
     letter-spacing: 0.03em;
   }
-
-  .p-now {
-    font-size: 25px;
-  }
 }
 
 @media print {
@@ -279,7 +229,6 @@ onBeforeUnmount(() => {
     transform: none !important;
   }
   .gold-word,
-  .p-now,
   .formula-line.gold {
     color: #8a6420 !important;
     -webkit-text-fill-color: #8a6420 !important;
