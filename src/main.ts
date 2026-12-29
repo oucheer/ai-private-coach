@@ -1,4 +1,5 @@
 import { createApp, nextTick, type Component } from 'vue'
+import ScrollMoreHint from './components/ScrollMoreHint.vue'
 import '@fontsource-variable/playfair-display/wght.css'
 import '@fontsource-variable/playfair-display/wght-italic.css'
 import '@fontsource-variable/noto-serif-sc/index.css'
@@ -31,6 +32,13 @@ async function bootstrap() {
   app.directive('reveal', vReveal)
   app.directive('spotlight', vSpotlight)
   app.mount('#app')
+
+  // 全局挂载「下方还有内容」向下箭头提示（所有页面共用）
+  const hintHost = document.createElement('div')
+  hintHost.id = 'scroll-more-hint-root'
+  document.body.appendChild(hintHost)
+  createApp(ScrollMoreHint).mount(hintHost)
+
   await nextTick()
 
   // 动态挂载完成后补一次哈希锚点定位（跨页面跳转 index.html#xxx 时原生滚动会早于渲染执行）

@@ -183,10 +183,10 @@ export const TEAM_SCENARIOS: TeamScenario[] = [
 export const COACHES: CoachProfile[] = [
   {
     id: 'ou',
-    name: '欧工',
+    name: 'Oliver',
     roleTitle: 'AI技术教练',
     category: 'AI技术教练',
-    monogram: 'OU',
+    monogram: 'OL',
     tagline: '算法研发一线出身，把复杂技术拆成企业家能直接用的工作流。',
     highlights: [
       '深圳上市硬科技大厂算法工程师',
