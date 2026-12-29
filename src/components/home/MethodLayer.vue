@@ -9,6 +9,7 @@ const phases = [
   { label: '上门二 · 场景实操', detail: '用您的真实业务材料做第二次上门实操（120 分钟）；同步穿插第一次线上专项辅导，纠偏独立练习卡点。' },
   { label: '上门三 · 助手搭建', detail: '第三次上门（120 分钟）整理个人或企业知识资料，配置专属 AI 助手的角色、规则与输出标准，并完成第二次线上辅导。' },
   { label: '上门四 · 独立验收', detail: '第四次上门（120 分钟）完善 AI 工作台，由您独立完成任务，完成学习成果复盘并梳理企业内部后续 AI 应用方向。' },
+  { label: '线上专项辅导', detail: '2 次｜每次 60 分钟：穿插安排在实际学习及使用过程中，针对您独立操作时遇到的问题进行指导、纠偏和优化。' },
 ]
 
 const activePhase = shallowRef(0)
@@ -26,8 +27,8 @@ const currentPhase = computed(() => phases[activePhase.value])
             <p class="section-lead">无需提前学习编程，无需自行研究大量工具。我们的 AI 私人教练将根据您的实际情况，陪您完成从认知、操作到独立应用的全过程。</p>
           </div>
           <div class="month-stamp" aria-hidden="true">
-            <span class="mono">30</span>
-            <small>DAYS</small>
+            <span class="mono">1</span>
+            <small>MONTH</small>
           </div>
         </div>
 
@@ -52,14 +53,6 @@ const currentPhase = computed(() => phases[activePhase.value])
             <p><b>{{ currentPhase.label }}：</b>{{ currentPhase.detail }}</p>
           </div>
         </Transition>
-
-        <div class="follow-bar">
-          <div class="fb-left">
-            <span class="mono">+90 DAYS</span>
-            <b>30 天集中教学之后，再延续 90 天陪跑服务</b>
-          </div>
-          <span class="fb-note">课堂结束不是终点，使用习惯与 AI 更新都有人接着带您走</span>
-        </div>
       </div>
 
       <!-- 团队 -->
@@ -94,14 +87,10 @@ const currentPhase = computed(() => phases[activePhase.value])
 
         <ol class="step-list">
           <li v-for="(item, idx) in COURSE_STEPS" :key="item.step" v-reveal="{ delay: idx * 45 }" class="step-card gold-card" :class="{ 'is-highlight': item.step === 1 || item.step === 7 }">
-            <div class="step-rail">
-              <span class="step-num mono">0{{ item.step }}</span>
-              <span class="step-connector" aria-hidden="true"></span>
-            </div>
             <div class="step-main">
               <div class="step-meta-row">
                 <span class="tag-gold">{{ item.code }}</span>
-                <span class="step-meta">{{ item.meta }}</span>
+                <span class="step-time">{{ item.meta }}</span>
               </div>
               <h3>{{ item.title }}</h3>
               <p v-if="item.description" class="step-desc">{{ item.description }}</p>
@@ -113,10 +102,6 @@ const currentPhase = computed(() => phases[activePhase.value])
                 <span>阶段成果</span>
                 <b>{{ item.outcome }}</b>
               </div>
-
-              <a v-if="item.link" :href="item.link.href" class="text-link step-link">
-                {{ item.link.label }} <GoldIcon name="arrow" :size="14" />
-              </a>
             </div>
           </li>
         </ol>
@@ -135,7 +120,7 @@ const currentPhase = computed(() => phases[activePhase.value])
 }
 
 .sub-block {
-  margin-top: 64px;
+  margin-top: 44px;
 }
 
 .sub-block:first-of-type {
@@ -275,41 +260,6 @@ const currentPhase = computed(() => phases[activePhase.value])
   color: var(--text-main);
 }
 
-.follow-bar {
-  margin-top: 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 20px 24px;
-  background: rgba(198, 161, 91, 0.14);
-  border: 1px solid var(--gold-line-strong);
-  border-radius: 14px;
-}
-
-.fb-left {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.fb-left span {
-  font-size: 12px;
-  color: var(--gold-300);
-  letter-spacing: 0.08em;
-}
-
-.fb-left b {
-  font-size: 15px;
-  color: var(--text-main);
-}
-
-.fb-note {
-  font-size: 12.5px;
-  color: var(--gold-200);
-}
-
 /* 团队卡 */
 .coach-grid {
   margin-top: 40px;
@@ -326,7 +276,7 @@ const currentPhase = computed(() => phases[activePhase.value])
 
 .coach-portrait {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   background: #2b3946;
   border-bottom: 1px solid var(--gold-line);
@@ -337,7 +287,7 @@ const currentPhase = computed(() => phases[activePhase.value])
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center;
   filter: saturate(0.88) contrast(1.03) brightness(0.96);
   transition: transform 0.6s var(--ease-out), filter 0.4s ease;
 }
@@ -433,8 +383,8 @@ const currentPhase = computed(() => phases[activePhase.value])
 
 .step-card {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
-  padding: 28px 28px 26px 20px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 26px 30px 26px 28px;
 }
 
 .step-card.is-highlight {
@@ -442,36 +392,20 @@ const currentPhase = computed(() => phases[activePhase.value])
   background: linear-gradient(155deg, rgba(207, 164, 88, 0.13), rgba(31, 29, 32, 0.96) 48%);
 }
 
-.step-rail {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.step-num {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--gold-400);
-}
-
-.step-connector {
-  flex: 1;
-  width: 1px;
-  margin-top: 12px;
-  background: linear-gradient(180deg, var(--gold-line-strong), transparent);
-}
-
 .step-meta-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
   margin-bottom: 12px;
 }
 
-.step-meta {
-  font-size: 13px;
-  color: var(--gold-300);
+.step-time {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold-200);
 }
 
 .step-main h3 {
@@ -534,10 +468,6 @@ const currentPhase = computed(() => phases[activePhase.value])
   line-height: 1.65;
 }
 
-.step-link {
-  margin-top: 16px;
-}
-
 /* 课堂节奏与能力模块 */
 @media (max-width: 1024px) {
   .coach-grid {
@@ -559,17 +489,11 @@ const currentPhase = computed(() => phases[activePhase.value])
     display: none;
   }
 
-  .fb-left {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
   .step-card {
-    grid-template-columns: 34px minmax(0, 1fr);
-    padding: 22px 18px 22px 12px;
+    padding: 20px 18px;
   }
-  .step-num {
-    font-size: 18px;
+  .step-time {
+    font-size: 15px;
   }
 }
 </style>

@@ -14,7 +14,6 @@ const scenario = computed(
 const heading = computed(() => `场景${Number(scenario.value.code)}：${scenario.value.title}`)
 const prepItems = computed(() => scenario.value.contributions.slice(0, -1))
 const finalItem = computed(() => scenario.value.contributions[scenario.value.contributions.length - 1])
-const otherScenarios = computed(() => TEAM_SCENARIOS.filter((item) => item.id !== scenario.value.id))
 
 const currentIdx = computed(() => TEAM_SCENARIOS.findIndex((item) => item.id === scenario.value.id))
 const prevScenario = computed(() =>
@@ -44,10 +43,8 @@ function roleById(id: string) {
     :crumb="`场景 ${scenario.code}`"
     :chips="['6 位 AI 员工协同', '详细运行拆解', '执行助理汇总']"
     :ghost="scenario.code"
-    :toc="[
-      { id: 'run', label: '详细运行分工' },
-      { id: 'others', label: '其他应用场景' },
-    ]"
+    :toc="[]"
+    hide-sidebar
   >
     <section id="run" class="panel run-panel">
       <div class="run-bar">
@@ -60,40 +57,45 @@ function roleById(id: string) {
       <p class="panel-lead">前五位 AI 员工从各自专长切入研究与准备，最后由执行助理统一汇总成可直接使用的成果。</p>
 
       <Transition name="fade-swap" mode="out-in">
-        <div :key="scenario.id">
-          <div class="flow-grid">
-            <div v-for="(c, idx) in prepItems" :key="c.roleId" v-reveal="{ delay: idx * 55 }" v-spotlight class="flow-card">
-              <div class="fc-top">
-                <span class="fc-icon"><GoldIcon :name="roleById(c.roleId).icon" :size="18" /></span>
-                <span class="fc-role">{{ roleById(c.roleId).shortName }}</span>
-                <span class="fc-step mono">{{ String(idx + 1).padStart(2, '0') }}</span>
-              </div>
-              <p>{{ c.action }}</p>
+        <div :key="scenario.id" class="flow-demo" aria-hidden="false">
+          <div
+            v-for="(c, idx) in prepItems"
+            :key="c.roleId"
+            v-reveal="{ delay: idx * 55 }"
+            v-spotlight
+            class="flow-card"
+            :style="{ '--i': idx }"
+          >
+            <div class="fc-top">
+              <span class="fc-icon"><GoldIcon :name="roleById(c.roleId).icon" :size="18" /></span>
+              <span class="fc-role">{{ roleById(c.roleId).shortName }}</span>
+              <span class="fc-step mono">{{ String(idx + 1).padStart(2, '0') }}</span>
             </div>
+            <p>{{ c.action }}</p>
           </div>
 
-          <div v-if="finalItem" class="flow-final">
-            <div class="ff-badge">
-              <GoldIcon :name="roleById(finalItem.roleId).icon" :size="20" />
-              <span>最终整合 · {{ roleById(finalItem.roleId).name }}</span>
+          <div
+            v-if="finalItem"
+            :key="finalItem.roleId"
+            v-spotlight
+            class="flow-card flow-card--final"
+            :style="{ '--i': prepItems.length }"
+          >
+            <div class="fc-top">
+              <span class="fc-icon"><GoldIcon :name="roleById(finalItem.roleId).icon" :size="18" /></span>
+              <span class="fc-role">最终整合 · {{ roleById(finalItem.roleId).name }}</span>
+              <span class="fc-step mono">{{ String(prepItems.length + 1).padStart(2, '0') }}</span>
             </div>
             <p>{{ finalItem.action }}</p>
           </div>
         </div>
       </Transition>
-    </section>
 
-    <section id="others" class="panel">
-      <h2>继续查看其他应用场景</h2>
-      <p class="panel-lead">每个场景都可以进入对应的详细运行页面。</p>
-      <div class="other-list">
-        <a v-for="item in otherScenarios" :key="item.id" :href="scenarioHref(item)" class="other-item">
-          <span>场景{{ Number(item.code) }}：{{ item.title }}</span>
-          <GoldIcon name="arrow" :size="16" />
+      <div class="back-zone">
+        <a class="back-large" href="index.html#scenarios">
+          <GoldIcon name="arrow" :size="20" class="back-arrow" />
+          <span>返回场景选择</span>
         </a>
-      </div>
-      <div class="back-row">
-        <a class="btn btn-outline btn-sm" href="index.html#scenarios">返回首页应用场景列表</a>
       </div>
     </section>
 
@@ -118,50 +120,51 @@ function roleById(id: string) {
   margin-bottom: 18px;
 }
 
-.flow-grid {
+/* 分工流程：每张卡片独占一行，按序自动点亮形成演示动画 */
+.flow-demo {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 
 .flow-card {
   position: relative;
-  padding: 22px 22px 22px 24px;
+  padding: 22px 24px;
   background: linear-gradient(150deg, rgba(34, 32, 27, 0.84), rgba(15, 15, 18, 0.9));
   border: 1px solid rgba(207, 164, 88, 0.16);
   border-radius: 6px 14px 14px 14px;
   box-shadow: inset 0 1px 0 rgba(233, 208, 154, 0.08), 0 20px 44px -32px rgba(0, 0, 0, 0.8);
   overflow: hidden;
-  transition: border-color 0.28s ease, transform 0.32s var(--ease-out), box-shadow 0.32s ease;
+  transition: border-color 0.28s ease, box-shadow 0.32s ease;
 }
 
 .flow-card:hover {
   border-color: rgba(233, 208, 154, 0.38);
-  transform: translateY(-3px);
   box-shadow: 0 26px 52px -30px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(233, 208, 154, 0.14);
 }
 
 .fc-top {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin-bottom: 12px;
 }
 
 .fc-icon {
   color: var(--gold-300);
   display: inline-flex;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: 9px;
   background: rgba(207, 164, 88, 0.1);
   border: 1px solid rgba(207, 164, 88, 0.24);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease, color 0.4s ease;
 }
 
 .fc-role {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--gold-200);
 }
@@ -175,38 +178,104 @@ function roleById(id: string) {
 
 .flow-card p {
   margin: 0;
-  font-size: 14px;
+  font-size: 14.5px;
   line-height: 1.8;
   color: var(--text-body);
+  max-width: 880px;
 }
 
-/* 五位前置节点向最终输出汇聚的视觉光带（纯 CSS 伪元素，不改结构） */
-.flow-final {
-  position: relative;
-  margin-top: 44px;
-  padding: 24px 26px;
-  background:
-    radial-gradient(420px 160px at 8% 0%, rgba(233, 208, 154, 0.2), transparent 70%),
-    linear-gradient(120deg, rgba(60, 48, 26, 0.78), rgba(26, 22, 17, 0.92));
-  border: 1px solid rgba(207, 164, 88, 0.5);
-  border-radius: 6px 18px 18px 18px;
-  box-shadow: 0 28px 64px -34px rgba(207, 164, 88, 0.28), inset 0 1px 0 rgba(255, 242, 210, 0.18);
+/* 演示动画：卡片按序依次点亮，最后汇聚到最终整合（不改动 transform，与进场动画无冲突） */
+.flow-demo .flow-card {
+  animation: flowDemo 12.5s var(--ease-standard) infinite;
+  animation-delay: calc(var(--i) * 1.75s);
 }
 
-.flow-final::before {
+@keyframes flowDemo {
+  0% {
+    border-color: rgba(207, 164, 88, 0.16);
+  }
+  3% {
+    border-color: rgba(233, 208, 154, 0.72);
+    background: linear-gradient(150deg, rgba(56, 46, 27, 0.9), rgba(19, 18, 21, 0.92));
+    box-shadow: 0 22px 48px -30px rgba(207, 164, 88, 0.3), inset 0 1px 0 rgba(255, 242, 210, 0.16);
+  }
+  4% {
+    border-color: rgba(233, 208, 154, 0.72);
+  }
+  13% {
+    border-color: rgba(233, 208, 154, 0.72);
+    background: linear-gradient(150deg, rgba(56, 46, 27, 0.9), rgba(19, 18, 21, 0.92));
+    box-shadow: 0 22px 48px -30px rgba(207, 164, 88, 0.3), inset 0 1px 0 rgba(255, 242, 210, 0.16);
+  }
+  17% {
+    border-color: rgba(207, 164, 88, 0.16);
+    background: linear-gradient(150deg, rgba(34, 32, 27, 0.84), rgba(15, 15, 18, 0.9));
+    box-shadow: inset 0 1px 0 rgba(233, 208, 154, 0.08), 0 20px 44px -32px rgba(0, 0, 0, 0.8);
+  }
+  100% {
+    border-color: rgba(207, 164, 88, 0.16);
+    background: linear-gradient(150deg, rgba(34, 32, 27, 0.84), rgba(15, 15, 18, 0.9));
+    box-shadow: inset 0 1px 0 rgba(233, 208, 154, 0.08), 0 20px 44px -32px rgba(0, 0, 0, 0.8);
+  }
+}
+
+/* 点亮时图标同步提亮（与卡片同一周期、同一延迟） */
+.flow-demo .fc-icon {
+  animation: flowIconDemo 12.5s var(--ease-standard) infinite;
+  animation-delay: calc(var(--i) * 1.75s);
+}
+
+@keyframes flowIconDemo {
+  0% {
+    background: rgba(207, 164, 88, 0.1);
+    color: var(--gold-300);
+    box-shadow: none;
+  }
+  4% {
+    background: rgba(233, 208, 154, 0.32);
+    color: var(--gold-100);
+    box-shadow: 0 0 18px rgba(233, 208, 154, 0.35);
+  }
+  13% {
+    background: rgba(233, 208, 154, 0.32);
+    color: var(--gold-100);
+    box-shadow: 0 0 18px rgba(233, 208, 154, 0.35);
+  }
+  17% {
+    background: rgba(207, 164, 88, 0.1);
+    color: var(--gold-300);
+    box-shadow: none;
+  }
+  100% {
+    background: rgba(207, 164, 88, 0.1);
+    color: var(--gold-300);
+    box-shadow: none;
+  }
+}
+
+.fc-step {
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+.flow-card--final {
+  margin-top: 34px;
+}
+
+/* 汇流连接线：前序卡片流向最终整合（纯装饰） */
+.flow-card--final::before {
   content: "";
   position: absolute;
-  top: -32px;
+  top: -35px;
   left: 50%;
   width: 1px;
-  height: 32px;
-  background: linear-gradient(180deg, rgba(207, 164, 88, 0.1), rgba(233, 208, 154, 0.85));
+  height: 35px;
+  background: linear-gradient(180deg, rgba(207, 164, 88, 0.08), rgba(233, 208, 154, 0.8));
 }
 
-.flow-final::after {
+.flow-card--final::after {
   content: "";
   position: absolute;
-  top: -8px;
+  top: -6px;
   left: calc(50% - 4px);
   width: 8px;
   height: 8px;
@@ -215,66 +284,53 @@ function roleById(id: string) {
   box-shadow: 0 0 14px rgba(233, 208, 154, 0.6);
 }
 
-.ff-badge {
+.back-zone {
   display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.back-large {
+  display: inline-flex;
   align-items: center;
-  gap: 9px;
-  color: var(--gold-200);
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.flow-final p {
-  margin: 0;
+  gap: 12px;
+  min-height: 58px;
+  padding: 14px 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(207, 164, 88, 0.42);
+  background: linear-gradient(145deg, rgba(48, 40, 25, 0.9), rgba(18, 18, 21, 0.9));
+  color: var(--gold-100);
   font-family: var(--font-serif);
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--text-main);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  box-shadow: inset 0 1px 0 rgba(255, 238, 196, 0.12), 0 22px 50px -26px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.28s ease, background-color 0.28s ease, transform 0.3s var(--ease-out), box-shadow 0.3s ease;
 }
 
-.other-list {
-  display: grid;
-  gap: 10px;
+.back-large:hover {
+  border-color: var(--gold-300);
+  background: linear-gradient(145deg, rgba(64, 52, 30, 0.95), rgba(24, 23, 20, 0.94));
+  transform: translateY(-2px);
+  box-shadow: 0 26px 56px -26px rgba(207, 164, 88, 0.35), inset 0 1px 0 rgba(255, 238, 196, 0.2);
 }
 
-.other-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 16px 20px;
-  background: rgba(255, 255, 255, 0.022);
-  border: 1px solid rgba(198, 161, 91, 0.16);
-  border-radius: 10px;
-  font-family: var(--font-serif);
-  font-size: 16px;
-  color: var(--text-main);
-  transition: border-color 0.2s, background-color 0.2s;
+.back-arrow {
+  transform: rotate(180deg);
+  transition: transform 0.25s var(--ease-standard);
 }
 
-.other-item:hover {
-  border-color: var(--gold-400);
-  background: rgba(198, 161, 91, 0.08);
-  color: var(--gold-200);
+.back-large:hover .back-arrow {
+  transform: rotate(180deg) translateX(-4px);
 }
 
-.other-item svg {
-  flex-shrink: 0;
-  color: var(--gold-400);
-}
-
-.back-row {
-  margin-top: 22px;
-}
-
-@media (max-width: 680px) {
-  .flow-grid {
-    grid-template-columns: 1fr;
+@media (prefers-reduced-motion: reduce) {
+  .flow-demo .flow-card,
+  .flow-demo .fc-icon {
+    animation: none;
   }
-  .other-item {
-    font-size: 15px;
-    padding: 14px 16px;
+
+  .flow-card--final {
+    border-color: rgba(233, 208, 154, 0.4);
   }
 }
 </style>

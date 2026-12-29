@@ -18,7 +18,7 @@ import { PAIN_QUESTIONS } from '../../data/home'
 
         <ol class="pain-list" v-reveal>
           <li v-for="(item, idx) in PAIN_QUESTIONS" :key="item.index" class="pain-item" v-reveal="{ delay: idx * 55 }">
-            <span class="pain-index mono">{{ item.index }}</span>
+            <span class="pain-dot" aria-hidden="true"></span>
             <p class="pain-text">{{ item.text }}</p>
           </li>
         </ol>
@@ -39,7 +39,7 @@ import { PAIN_QUESTIONS } from '../../data/home'
 .pain-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-  gap: 72px;
+  gap: 48px;
   align-items: start;
 }
 
@@ -91,7 +91,7 @@ import { PAIN_QUESTIONS } from '../../data/home'
 .pain-item {
   position: relative;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 22px minmax(0, 1fr);
   align-items: start;
   gap: 18px;
   padding: 20px 12px;
@@ -126,12 +126,13 @@ import { PAIN_QUESTIONS } from '../../data/home'
   border-bottom-color: transparent;
 }
 
-.pain-index {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--gold-400);
-  padding-top: 6px;
+.pain-dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 13px;
+  border-radius: 50%;
+  background: var(--gold-400);
+  box-shadow: 0 0 8px rgba(207, 164, 88, 0.45);
 }
 
 .pain-text {
@@ -160,7 +161,7 @@ import { PAIN_QUESTIONS } from '../../data/home'
     padding: 6px 12px;
   }
   .pain-item {
-    grid-template-columns: 32px minmax(0, 1fr);
+    grid-template-columns: 20px minmax(0, 1fr);
     gap: 10px;
     padding: 20px 6px;
   }

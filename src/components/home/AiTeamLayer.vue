@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { AI_ROLES } from '../../data/home'
-import GoldIcon from '../GoldIcon.vue'
 
 const activeRole = defineModel<string>('activeRole', { required: true })
 const currentRole = computed(() => AI_ROLES.find((r) => r.id === activeRole.value) || AI_ROLES[0])
@@ -70,23 +69,6 @@ const seats = computed(() =>
           </button>
         </div>
 
-        <div class="seat-pad" aria-label="选择 AI 员工查看详情">
-          <button
-            v-for="role in AI_ROLES"
-            :key="role.id"
-            type="button"
-            class="seat-card"
-            :class="{ 'is-active': activeRole === role.id }"
-            :aria-pressed="activeRole === role.id"
-            @click="activeRole = role.id"
-          >
-            <span class="sc-top">
-              <span class="sc-icon"><GoldIcon :name="role.icon" :size="17" /></span>
-            </span>
-            <span class="sc-name">{{ role.shortName }}</span>
-          </button>
-        </div>
-
         <div class="orbit-detail" aria-live="polite">
           <Transition name="fade-swap" mode="out-in">
             <div :key="currentRole.id" class="detail-inner">
@@ -114,7 +96,7 @@ const seats = computed(() =>
 
 .team-head {
   max-width: 920px;
-  margin: 0 auto 44px;
+  margin: 0 auto 28px;
   text-align: center;
 }
 
@@ -239,59 +221,6 @@ const seats = computed(() =>
   white-space: nowrap;
 }
 
-/* 与席位图席位同款的可选角色卡 */
-.seat-pad {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.seat-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 15px 12px 17px;
-  background: linear-gradient(150deg, rgba(40, 36, 29, 0.92), rgba(22, 21, 20, 0.95));
-  border: 1px solid rgba(207, 164, 88, 0.22);
-  border-radius: 6px 16px 16px 16px;
-  box-shadow: inset 0 1px 0 rgba(233, 208, 154, 0.08);
-  color: var(--text-body);
-  text-align: center;
-  transition: border-color 0.24s ease, background-color 0.24s ease, transform 0.28s var(--ease-out), box-shadow 0.28s ease;
-}
-
-.seat-card:hover {
-  border-color: rgba(233, 208, 154, 0.42);
-  transform: translateY(-3px);
-  box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.85);
-}
-
-.seat-card.is-active {
-  background: linear-gradient(150deg, rgba(223, 185, 110, 0.26), rgba(44, 35, 21, 0.96));
-  border-color: var(--gold-400);
-  color: var(--text-main);
-  box-shadow: 0 16px 34px -20px rgba(207, 164, 88, 0.4), inset 0 1px 0 rgba(255, 238, 196, 0.2);
-}
-
-.sc-top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.sc-icon {
-  color: var(--gold-400);
-  display: inline-flex;
-}
-
-.sc-name {
-  font-family: var(--font-serif);
-  font-size: 16px;
-  color: var(--text-main);
-}
-
 .orbit-detail {
   min-height: 150px;
   padding: 20px 22px;
@@ -361,13 +290,6 @@ const seats = computed(() =>
   }
   .center-sub {
     font-size: 8.5px;
-  }
-  .seat-pad {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .sc-name {
-    font-size: 14.5px;
   }
   .orbit-detail {
     min-height: 0;

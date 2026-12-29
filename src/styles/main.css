@@ -161,7 +161,7 @@ p {
 
 .section {
   position: relative;
-  padding: 112px 0;
+  padding: 72px 0;
 }
 
 .section--surface {
@@ -617,7 +617,7 @@ details.gold-details summary::-webkit-details-marker {
 /* 响应式 */
 @media (max-width: 1080px) {
   .section {
-    padding: 88px 0;
+    padding: 60px 0;
   }
 }
 
@@ -631,7 +631,7 @@ details.gold-details summary::-webkit-details-marker {
   }
 
   .section {
-    padding: 68px 0;
+    padding: 48px 0;
   }
 
   .section-lead {

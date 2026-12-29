@@ -15,6 +15,8 @@ const props = defineProps<{
   chips: string[]
   ghost: string
   toc: { id: string; label: string }[]
+  /** 隐藏侧边栏（TOC + 价格卡），内容区独占整行 */
+  hideSidebar?: boolean
 }>()
 
 const tocIds = computed(() => props.toc.map((item) => item.id))
@@ -48,8 +50,8 @@ const { activeId } = useActiveSection(tocIds)
     </section>
 
     <section class="section detail-body">
-      <div class="container detail-layout">
-        <aside class="detail-sidebar">
+      <div class="container detail-layout" :class="{ 'is-full': hideSidebar }">
+        <aside v-if="!hideSidebar" class="detail-sidebar">
           <div class="side-card toc-card">
             <h4>本页内容导航</h4>
             <ul>
@@ -81,7 +83,7 @@ const { activeId } = useActiveSection(tocIds)
 .detail-hero {
   position: relative;
   overflow: hidden;
-  padding: calc(var(--header-h) + 76px) 0 78px;
+  padding: calc(var(--header-h) + 56px) 0 56px;
   background:
     radial-gradient(980px 480px at 82% 12%, rgba(207, 164, 88, 0.13), transparent 66%),
     radial-gradient(680px 380px at 8% 90%, rgba(207, 164, 88, 0.05), transparent 68%),
@@ -167,8 +169,8 @@ const { activeId } = useActiveSection(tocIds)
 }
 
 .detail-body {
-  padding-top: 64px;
-  padding-bottom: 104px;
+  padding-top: 44px;
+  padding-bottom: 72px;
   background: linear-gradient(180deg, rgba(13, 14, 17, 0.64), rgba(8, 9, 11, 0.72));
 }
 
@@ -177,6 +179,10 @@ const { activeId } = useActiveSection(tocIds)
   grid-template-columns: 264px minmax(0, 1fr);
   gap: 40px;
   align-items: start;
+}
+
+.detail-layout.is-full {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .detail-sidebar {
@@ -286,8 +292,8 @@ const { activeId } = useActiveSection(tocIds)
   border: 1px solid rgba(207, 164, 88, 0.18);
   box-shadow: 0 32px 76px -44px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(233, 208, 154, 0.09);
   border-radius: 6px 22px 22px 22px;
-  padding: 38px;
-  margin-bottom: 28px;
+  padding: 32px;
+  margin-bottom: 20px;
   scroll-margin-top: 104px;
 }
 

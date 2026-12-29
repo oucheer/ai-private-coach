@@ -31,10 +31,6 @@ function closeNav() {
   navOpen.value = false
 }
 
-function printPage() {
-  window.print()
-}
-
 function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') closeNav()
 }
@@ -76,10 +72,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
       </nav>
 
       <div class="header-actions">
-        <button class="print-btn" type="button" aria-label="打印或导出 PDF" title="打印 / 导出 PDF" @click="printPage">
-          <GoldIcon name="print" :size="17" />
-          <span>导出 PDF</span>
-        </button>
         <button
           class="nav-toggle"
           type="button"
@@ -212,25 +204,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
   gap: 10px;
 }
 
-.print-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 38px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: transparent;
-  border: 1px solid rgba(198, 161, 91, 0.2);
-  color: var(--text-muted);
-  font-size: 12.5px;
-  transition: color 0.2s, border-color 0.2s;
-}
-
-.print-btn:hover {
-  color: var(--gold-200);
-  border-color: var(--gold-line-strong);
-}
-
 .nav-toggle {
   display: none;
   width: 44px;
@@ -246,9 +219,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 @media (max-width: 1100px) {
   .site-nav {
     gap: 20px;
-  }
-  .print-btn span {
-    display: none;
   }
 }
 

@@ -59,11 +59,11 @@ onBeforeUnmount(() => {
 <style scoped>
 .hero {
   position: relative;
-  min-height: min(980px, 100svh);
+  min-height: min(880px, 100svh);
   display: flex;
   align-items: center;
   overflow: hidden;
-  padding: calc(var(--header-h) + 76px) 0 96px;
+  padding: calc(var(--header-h) + 56px) 0 72px;
   background:
     radial-gradient(1080px 700px at 78% 44%, rgba(207, 164, 88, 0.14), transparent 66%),
     radial-gradient(680px 460px at 12% 12%, rgba(207, 164, 88, 0.05), transparent 66%),

@@ -16,7 +16,6 @@ function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
     <div class="container">
       <div class="sc-head">
         <h2 class="section-title">当这些 AI 员工开始协同工作时……</h2>
-        <p class="section-lead">单个 AI 助手只是工具，六个角色围绕同一目标协同，才会形成从调研、测算到方案成稿的完整工作流。点击场景查看对应的详细运行。</p>
       </div>
 
       <div class="sc-row-list" aria-label="AI 团队协同场景列表">
@@ -70,7 +69,7 @@ function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
 }
 
 .sc-head {
-  margin-bottom: 40px;
+  margin-bottom: 26px;
 }
 
 .sc-row-list {
@@ -159,7 +158,7 @@ function scenarioHref(item: (typeof TEAM_SCENARIOS)[number]) {
 }
 
 .manifesto {
-  margin-top: 56px;
+  margin-top: 36px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;

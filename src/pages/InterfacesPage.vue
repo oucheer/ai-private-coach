@@ -108,7 +108,7 @@ onBeforeUnmount(() => {
           <span class="cur">成果展示</span>
         </nav>
         <span class="eyebrow mono">成果展示 · 完整界面</span>
-        <h1>五套专属 AI 工作台 · 完整界面展示</h1>
+        <h1>专属 AI 工作台与技能市场 · 完整界面展示</h1>
         <p class="lead">独立整页展示高清完整界面，不再受弹窗小窗口限制。使用标签、左右按钮、键盘方向键或左右滑动切换查看。</p>
         <div class="hero-actions">
           <a class="btn btn-outline btn-sm" href="index.html#pricing">返回首页价格方案</a>
@@ -191,7 +191,7 @@ onBeforeUnmount(() => {
         </div>
 
         <section class="all-grid-section">
-          <h2 class="sub-title">五套工作台速览</h2>
+          <h2 class="sub-title">全部界面速览</h2>
           <p class="sub-lead">点击任意卡片直接切换到对应完整界面。</p>
           <div class="all-grid">
             <button
