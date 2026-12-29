@@ -2,6 +2,9 @@
 
 面向企业家、创业者与管理者的「2027 专属 AI 私教课」官网。依据《第一层 主题.docx》的品牌叙事层级重构信息架构，采用**玄黑 × 香槟金**视觉体系。
 
+- **在线预览（GitHub Pages）**：https://oucheer.github.io/ai-private-coach/ （推送至 `main` 分支后由 GitHub Actions 自动构建部署）
+- **静态构建包下载（Release）**：https://github.com/oucheer/ai-private-coach/releases
+
 ## 1. 技术栈与架构
 
 - **Vue 3.5**（Composition API + `<script setup lang="ts">`）
