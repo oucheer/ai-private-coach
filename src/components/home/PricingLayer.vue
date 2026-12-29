@@ -8,9 +8,7 @@ const inclusions = [
   '深度需求访谈 1 次（60–120 分钟）',
   '上门一对一教学 4 次（每次 120 分钟）',
   '线上专项辅导 2 次（每次 60 分钟）',
-  '专属 AI 助手、知识资料与个人提示词模板',
-  '个人 AI 工作台 + 学习成果复盘 + 企业初步建议',
-  '90 天陪跑服务（含前 30 天集中服务期）',
+  '90 天线上陪跑服务（含前 30 天集中服务期）',
 ]
 
 const qrOpen = shallowRef(false)
@@ -48,9 +46,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
               <div class="pf-secondary">
                 <a class="btn btn-outline case-btn" href="interfaces.html">
                   <GoldIcon name="library" :size="17" /> 成果演示
-                </a>
-                <a id="faq" class="btn btn-outline case-btn" href="faq.html">
-                  <GoldIcon name="question" :size="17" /> 常见疑问
                 </a>
               </div>
               <button type="button" class="btn btn-gold pf-cta" @click="qrOpen = true">

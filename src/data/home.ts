@@ -302,8 +302,8 @@ export const COURSE_STEPS: CourseStep[] = [
   {
     step: 6,
     code: 'Step 6',
-    title: '线上专项辅导',
-    meta: '2次｜每次60分钟',
+    title: '2次线上一对一辅导',
+    meta: '每次60分钟',
     bullets: [],
     description: '穿插安排在实际学习及使用过程中，针对您独立操作时遇到的问题进行指导、纠偏和优化',
     link: { href: 'online.html', label: '查看线上辅导的 4 类典型卡点' },

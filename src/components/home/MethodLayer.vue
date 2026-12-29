@@ -1,19 +1,6 @@
 <script setup lang="ts">
-import { computed, shallowRef } from 'vue'
 import { COACHES, COURSE_STEPS } from '../../data/home'
 import GoldIcon from '../GoldIcon.vue'
-
-const phases = [
-  { label: '深度访谈定方案', detail: '用 60–120 分钟把行业背景、经营情况、工作习惯与 AI 基础聊透，共同筛选 1–2 个优先应用场景，形成专属学习方案。' },
-  { label: '上门一 · 认知与工具', detail: '完成第一次上门教学（120 分钟）：认识前沿模型能力差异，配好适合您的工具，掌握人机沟通与结果核验。' },
-  { label: '上门二 · 场景实操', detail: '用您的真实业务材料做第二次上门实操（120 分钟）；同步穿插第一次线上专项辅导，纠偏独立练习卡点。' },
-  { label: '上门三 · 助手搭建', detail: '第三次上门（120 分钟）整理个人或企业知识资料，配置专属 AI 助手的角色、规则与输出标准，并完成第二次线上辅导。' },
-  { label: '上门四 · 独立验收', detail: '第四次上门（120 分钟）完善 AI 工作台，由您独立完成任务，完成学习成果复盘并梳理企业内部后续 AI 应用方向。' },
-  { label: '线上专项辅导', detail: '2 次｜每次 60 分钟：穿插安排在实际学习及使用过程中，针对您独立操作时遇到的问题进行指导、纠偏和优化。' },
-]
-
-const activePhase = shallowRef(0)
-const currentPhase = computed(() => phases[activePhase.value])
 </script>
 
 <template>
@@ -32,27 +19,6 @@ const currentPhase = computed(() => phases[activePhase.value])
           </div>
         </div>
 
-        <div class="phase-track" role="tablist" aria-label="30 天阶段进度">
-          <button
-            v-for="(p, idx) in phases"
-            :key="p.label"
-            type="button"
-            role="tab"
-            :aria-selected="activePhase === idx"
-            class="phase-node"
-            :class="{ 'is-active': activePhase === idx }"
-            @click="activePhase = idx"
-          >
-            <strong>{{ p.label }}</strong>
-            <span class="pn-arrow"><GoldIcon name="arrow" :size="18" /></span>
-          </button>
-        </div>
-
-        <Transition name="fade-swap" mode="out-in">
-          <div :key="activePhase" class="phase-detail">
-            <p><b>{{ currentPhase.label }}：</b>{{ currentPhase.detail }}</p>
-          </div>
-        </Transition>
       </div>
 
       <!-- 团队 -->
@@ -163,101 +129,6 @@ const currentPhase = computed(() => phases[activePhase.value])
   font-size: 11px;
   letter-spacing: 0.2em;
   color: var(--gold-500);
-}
-
-.phase-track {
-  margin-top: 44px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
-}
-
-.phase-track {
-  position: relative;
-}
-
-.phase-node {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-  text-align: left;
-  padding: 24px 28px 24px 34px;
-  background: linear-gradient(120deg, rgba(34, 32, 27, 0.86), rgba(16, 16, 19, 0.9));
-  border: 1px solid var(--gold-line);
-  border-radius: 6px 16px 16px 16px;
-  box-shadow: inset 0 1px 0 rgba(233, 208, 154, 0.07);
-  color: var(--text-body);
-  transition: border-color 0.24s ease, background 0.28s ease, transform 0.28s var(--ease-out), box-shadow 0.28s ease;
-}
-
-.phase-node::before {
-  content: "";
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  transform: translateY(-50%) rotate(45deg);
-  background: rgba(207, 164, 88, 0.3);
-  transition: background-color 0.24s ease, box-shadow 0.24s ease;
-}
-
-.phase-node:hover {
-  transform: translateX(4px);
-  border-color: rgba(233, 208, 154, 0.36);
-}
-
-.phase-node:hover,
-.phase-node.is-active {
-  border-color: var(--gold-400);
-  background: linear-gradient(120deg, rgba(207, 164, 88, 0.2), rgba(38, 31, 19, 0.94));
-}
-
-.phase-node.is-active::before {
-  background: var(--gold-200);
-  box-shadow: 0 0 12px rgba(233, 208, 154, 0.65);
-}
-
-.phase-node strong {
-  font-family: var(--font-serif);
-  font-size: 19px;
-  font-weight: 600;
-  color: var(--text-main);
-}
-
-.pn-arrow {
-  flex-shrink: 0;
-  display: inline-flex;
-  color: var(--gold-400);
-  transition: transform 0.2s ease;
-}
-
-.phase-node:hover .pn-arrow,
-.phase-node.is-active .pn-arrow {
-  transform: translateX(4px);
-  color: var(--gold-200);
-}
-
-.phase-detail {
-  margin-top: 26px;
-  display: flex;
-  align-items: baseline;
-  gap: 22px;
-  padding: 20px 24px;
-  background: linear-gradient(90deg, rgba(198, 161, 91, 0.12), rgba(198, 161, 91, 0.03));
-  border-left: 2px solid var(--gold-400);
-}
-
-.phase-detail p {
-  font-size: 15px;
-  color: var(--text-body);
-}
-
-.phase-detail b {
-  color: var(--text-main);
 }
 
 /* 团队卡 */
