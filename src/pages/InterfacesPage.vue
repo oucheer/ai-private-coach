@@ -145,12 +145,6 @@ onBeforeUnmount(() => {
               <span class="tag-gold">0{{ activeIndex + 1 }} · {{ currentItem.tag }}</span>
               <h2>{{ currentItem.title }}</h2>
             </div>
-            <div class="vb-actions">
-              <button type="button" class="btn btn-outline btn-sm" @click="openLightbox">全屏沉浸查看</button>
-              <a :href="currentItem.image" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
-                原图新窗口打开 ↗
-              </a>
-            </div>
           </div>
 
           <div class="viewer-image-wrap">
@@ -366,12 +360,6 @@ onBeforeUnmount(() => {
 .viewer-bar h2 {
   font-size: clamp(21px, 2.4vw, 28px);
   margin: 10px 0 0;
-}
-
-.vb-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
 }
 
 .viewer-image-wrap {

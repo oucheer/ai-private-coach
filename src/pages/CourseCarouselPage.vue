@@ -542,7 +542,8 @@ onBeforeUnmount(() => {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 4;
-  object-fit: cover;
+  object-fit: contain;
+  background: #0d0e11;
   pointer-events: none;
 }
 
@@ -578,7 +579,8 @@ onBeforeUnmount(() => {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 4;
-  object-fit: cover;
+  object-fit: contain;
+  background: #0d0e11;
   pointer-events: none;
 }
 
@@ -640,6 +642,57 @@ onBeforeUnmount(() => {
   width: 44px;
   background: var(--gold-300);
 }
+
+.poster-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  background: rgba(5, 5, 6, 0.95);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 24px 24px;
+  gap: 14px;
+  touch-action: pan-y;
+}
+
+.pl-toolbar {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--text-main);
+  font-family: var(--font-serif);
+  font-size: 18px;
+}
+
+.pl-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.pl-image {
+  max-height: calc(100vh - 150px);
+  max-width: min(92vw, 1100px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--gold-line-strong);
+  border-radius: 8px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+  user-select: none;
+}
+
+.pl-tip {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
 .back-zone {
   display: flex;
   justify-content: center;
