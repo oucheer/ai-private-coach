@@ -1,5 +1,27 @@
 <script setup lang="ts">
+import { computed, nextTick, ref } from 'vue'
 import { PAIN_QUESTIONS } from '../../data/home'
+
+const selected = ref<string[]>([])
+const submitted = ref(false)
+const resultEl = ref<HTMLElement | null>(null)
+
+const selectedQuestions = computed(() =>
+  PAIN_QUESTIONS.filter((item) => selected.value.includes(item.index)),
+)
+
+async function submit() {
+  if (!selected.value.length) return
+  submitted.value = true
+  try {
+    localStorage.setItem('coach_selected_questions', JSON.stringify(selected.value))
+  } catch {
+    // 隐私模式下 localStorage 不可用时，仅保留本次页面内的选择结果
+  }
+  await nextTick()
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  resultEl.value?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' })
+}
 </script>
 
 <template>
@@ -10,16 +32,46 @@ import { PAIN_QUESTIONS } from '../../data/home'
           <p class="audience">如果您是企业主、创业者、管理者、职业转型探索者……</p>
           <h2 class="section-title">2027年来临之际，<br />您是不是也有以下困惑：</h2>
           <div class="pain-tip gold-card">
-            <p>先看清真正困扰自己的经营问题，再拆解它可以被 AI 接管的环节</p>
+            <p>勾选最困扰您的经营问题，提交后可带着这份清单与顾问一对一沟通</p>
           </div>
         </div>
 
-        <ol class="pain-list" v-reveal>
-          <li v-for="(item, idx) in PAIN_QUESTIONS" :key="item.index" class="pain-item" v-reveal="{ delay: idx * 55 }">
-            <span class="pain-dot" aria-hidden="true"></span>
-            <p class="pain-text">{{ item.text }}</p>
-          </li>
-        </ol>
+        <div class="pain-column">
+          <ol class="pain-list" v-reveal>
+            <li v-for="(item, idx) in PAIN_QUESTIONS" :key="item.index" class="pain-item" v-reveal="{ delay: idx * 55 }">
+              <label class="pain-choice" :class="{ 'is-selected': selected.includes(item.index) }">
+                <input
+                  v-model="selected"
+                  class="pain-input"
+                  type="checkbox"
+                  :value="item.index"
+                  @change="submitted = false"
+                />
+                <span class="pain-box" aria-hidden="true">
+                  <svg viewBox="0 0 14 14" width="12" height="12" fill="none">
+                    <path d="M2.5 7.2L5.6 10.2L11.5 3.9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="pain-text">{{ item.text }}</span>
+              </label>
+            </li>
+          </ol>
+
+          <div class="pain-submit no-print">
+            <span class="pain-hint">可多选，选出您最想先解决的问题</span>
+            <button type="button" class="btn btn-gold btn-sm" :disabled="!selected.length" @click="submit">
+              提交
+            </button>
+          </div>
+
+          <div v-if="submitted" ref="resultEl" class="pain-result gold-card no-print">
+            <p class="pain-result-title">已提交，您选择了 {{ selectedQuestions.length }} 项困惑</p>
+            <ul class="pain-result-list">
+              <li v-for="item in selectedQuestions" :key="item.index">{{ item.text }}</li>
+            </ul>
+            <a class="btn btn-gold btn-sm" href="#pricing">前往咨询与报名</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -79,6 +131,10 @@ import { PAIN_QUESTIONS } from '../../data/home'
 }
 
 .pain-item {
+  list-style: none;
+}
+
+.pain-choice {
   position: relative;
   display: grid;
   grid-template-columns: 22px minmax(0, 1fr);
@@ -87,10 +143,11 @@ import { PAIN_QUESTIONS } from '../../data/home'
   padding: 20px 12px;
   border-bottom: 1px solid rgba(207, 164, 88, 0.12);
   border-radius: 8px;
+  cursor: pointer;
   transition: background-color 0.28s ease, transform 0.32s var(--ease-out);
 }
 
-.pain-item::before {
+.pain-choice::before {
   content: "";
   position: absolute;
   left: -6px;
@@ -103,26 +160,63 @@ import { PAIN_QUESTIONS } from '../../data/home'
   transition: opacity 0.28s ease;
 }
 
-.pain-item:hover {
+.pain-choice:hover {
   background: linear-gradient(90deg, rgba(207, 164, 88, 0.1), transparent 85%);
   transform: translateX(4px);
 }
 
-.pain-item:hover::before {
+.pain-choice:hover::before,
+.pain-choice.is-selected::before {
   opacity: 1;
 }
 
-.pain-item:last-child {
+.pain-choice.is-selected {
+  background: linear-gradient(90deg, rgba(207, 164, 88, 0.12), transparent 85%);
+}
+
+.pain-item:last-child .pain-choice {
   border-bottom-color: transparent;
 }
 
-.pain-dot {
-  width: 10px;
-  height: 10px;
-  margin-top: 13px;
-  border-radius: 50%;
+.pain-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pain-box {
+  width: 18px;
+  height: 18px;
+  margin-top: 10px;
+  border: 1px solid rgba(207, 164, 88, 0.55);
+  border-radius: 4px;
+  background: rgba(20, 19, 17, 0.7);
+  color: #1a1409;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.pain-box svg {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.pain-choice.is-selected .pain-box {
   background: var(--gold-400);
-  box-shadow: 0 0 8px rgba(207, 164, 88, 0.45);
+  border-color: var(--gold-400);
+  box-shadow: 0 0 12px rgba(207, 164, 88, 0.4);
+}
+
+.pain-choice.is-selected .pain-box svg {
+  opacity: 1;
+}
+
+.pain-input:focus-visible + .pain-box {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 3px;
 }
 
 .pain-text {
@@ -131,6 +225,67 @@ import { PAIN_QUESTIONS } from '../../data/home'
   font-size: 18px;
   line-height: 1.65;
   color: var(--text-main);
+}
+
+.pain-submit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 0 12px;
+}
+
+.pain-hint {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.pain-submit .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.pain-result {
+  margin-top: 18px;
+  padding: 20px 22px;
+  border-radius: 6px 20px 20px 20px;
+}
+
+.pain-result-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gold-300);
+}
+
+.pain-result-list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.pain-result-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.pain-result-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-400);
 }
 
 @media (max-width: 960px) {
@@ -150,13 +305,27 @@ import { PAIN_QUESTIONS } from '../../data/home'
   .pain-list {
     padding: 6px 12px;
   }
-  .pain-item {
+  .pain-choice {
     grid-template-columns: 20px minmax(0, 1fr);
     gap: 10px;
     padding: 20px 6px;
   }
+  .pain-box {
+    width: 16px;
+    height: 16px;
+    margin-top: 5px;
+  }
   .pain-text {
     font-size: 16px;
+  }
+  .pain-submit {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 0 4px;
+  }
+  .pain-submit .btn {
+    align-self: flex-end;
   }
 }
 </style>

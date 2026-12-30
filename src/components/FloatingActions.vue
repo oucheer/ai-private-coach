@@ -90,23 +90,17 @@ function toTop() {
 
   .mobile-cta-bar {
     position: fixed;
-    left: 12px;
     right: 12px;
     bottom: 12px;
     z-index: 950;
     display: flex;
     align-items: center;
-    justify-content: center;
     padding: 8px 10px;
     background: rgba(32, 30, 28, 0.96);
     backdrop-filter: blur(16px);
     border: 1px solid var(--gold-line-strong);
     border-radius: 999px;
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
-  }
-
-  .mobile-cta-bar .btn {
-    flex: 1;
   }
 }
 </style>
