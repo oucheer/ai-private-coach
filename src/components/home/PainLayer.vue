@@ -37,6 +37,10 @@ async function submit() {
         </div>
 
         <div class="pain-column">
+          <div class="pain-prompt gold-card">
+            <p>可多选，选出您最想先解决的问题</p>
+          </div>
+
           <ol class="pain-list" v-reveal>
             <li v-for="(item, idx) in PAIN_QUESTIONS" :key="item.index" class="pain-item" v-reveal="{ delay: idx * 55 }">
               <label class="pain-choice" :class="{ 'is-selected': selected.includes(item.index) }">
@@ -58,7 +62,6 @@ async function submit() {
           </ol>
 
           <div class="pain-submit no-print">
-            <span class="pain-hint">可多选，选出您最想先解决的问题</span>
             <button type="button" class="btn btn-gold btn-sm" :disabled="!selected.length" @click="submit">
               提交
             </button>
@@ -114,6 +117,20 @@ async function submit() {
 .pain-tip p {
   font-size: 13.5px;
   color: var(--text-body);
+}
+
+.pain-prompt {
+  margin-bottom: 16px;
+  padding: 18px 22px;
+  border-radius: 4px 16px 16px 16px;
+}
+
+.pain-prompt p {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--gold-200);
 }
 
 .pain-list {
@@ -230,15 +247,9 @@ async function submit() {
 .pain-submit {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-end;
   margin-top: 18px;
   padding: 0 12px;
-}
-
-.pain-hint {
-  font-size: 13px;
-  color: var(--text-muted);
 }
 
 .pain-submit .btn:disabled {
@@ -318,14 +329,14 @@ async function submit() {
   .pain-text {
     font-size: 16px;
   }
-  .pain-submit {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    padding: 0 4px;
+  .pain-prompt {
+    padding: 16px 18px;
   }
-  .pain-submit .btn {
-    align-self: flex-end;
+  .pain-prompt p {
+    font-size: 15.5px;
+  }
+  .pain-submit {
+    padding: 0 4px;
   }
 }
 </style>
