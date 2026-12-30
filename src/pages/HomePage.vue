@@ -22,5 +22,5 @@ const activeRoleId = shallowRef('researcher')
     <MethodLayer />
     <PricingLayer />
   </main>
-  <FloatingActions cta-href="#pricing" cta-label="价格与报名" />
+  <FloatingActions cta-href="#pricing" cta-label="咨询与报名" />
 </template>

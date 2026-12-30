@@ -8,7 +8,7 @@ withDefaults(
     ctaHref?: string
     ctaLabel?: string
   }>(),
-  { ctaHref: '#pricing', ctaLabel: '申请名额' },
+  { ctaHref: '#pricing', ctaLabel: '咨询与报名' },
 )
 
 const { progress } = useScrollProgress()
@@ -46,7 +46,6 @@ function toTop() {
   </div>
 
   <div class="mobile-cta-bar no-print">
-    <div class="price">¥9,800 <small>/ 人 · 首期创始价</small></div>
     <a :href="ctaHref" class="btn btn-gold btn-sm">{{ ctaLabel }}</a>
   </div>
 </template>
@@ -97,9 +96,8 @@ function toTop() {
     z-index: 950;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 8px 10px 8px 18px;
+    justify-content: center;
+    padding: 8px 10px;
     background: rgba(32, 30, 28, 0.96);
     backdrop-filter: blur(16px);
     border: 1px solid var(--gold-line-strong);
@@ -107,19 +105,8 @@ function toTop() {
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
   }
 
-  .mobile-cta-bar .price {
-    font-family: var(--font-mono);
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--gold-300);
-  }
-
-  .mobile-cta-bar .price small {
-    display: block;
-    font-family: var(--font-sans);
-    font-size: 10.5px;
-    font-weight: 400;
-    color: var(--text-muted);
+  .mobile-cta-bar .btn {
+    flex: 1;
   }
 }
 </style>

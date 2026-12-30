@@ -122,7 +122,7 @@ function selectTopic(key: string) {
       </div>
     </section>
   </main>
-  <FloatingActions cta-href="index.html#pricing" cta-label="价格方案" />
+  <FloatingActions cta-href="index.html#pricing" cta-label="咨询与报名" />
 </template>
 
 <style scoped>
